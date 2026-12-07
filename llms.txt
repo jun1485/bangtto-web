@@ -1,6 +1,6 @@
 # 방또
 
-> 전국 방탈출 테마 1843개(매장 411곳)의 예약 오픈 시각, 빈자리 알림, 인원·시간·가격·난이도·공포도, 이용자 후기를 모은 방탈출 정보 서비스입니다. (2026-12-07 기준)
+> 전국 방탈출 테마 1842개(매장 411곳)의 예약 오픈 시각, 빈자리 알림, 인원·시간·가격·난이도·공포도, 이용자 후기를 모은 방탈출 정보 서비스입니다. (2026-12-07 기준)
 
 방또 정보 안내:
 - 테마 페이지마다 예약 오픈 규칙(예: 매주 월요일 10:00 오픈 · 14일 뒤까지), 인원별 가격, 플레이 시간, 난이도·공포도, 매장 주소, 방또 이용자 후기·평점이 있습니다.
@@ -11,7 +11,7 @@
 
 ## 지역별 방탈출
 - [홍대 방탈출](https://bangtto.com/region/hongdae): 매장 53곳, 테마 187개
-- [강남 방탈출](https://bangtto.com/region/gangnam): 매장 46곳, 테마 164개
+- [강남 방탈출](https://bangtto.com/region/gangnam): 매장 46곳, 테마 163개
 - [수원 방탈출](https://bangtto.com/region/suwon): 매장 25곳, 테마 113개
 - [대구 방탈출](https://bangtto.com/region/daegu): 매장 19곳, 테마 110개
 - [광주 방탈출](https://bangtto.com/region/gwangju): 매장 19곳, 테마 100개
@@ -44,10 +44,10 @@
 
 ## 장르별 방탈출
 - [공포 방탈출 추천](https://bangtto.com/genre/horror): 테마 219개
-- [스릴러 방탈출 추천](https://bangtto.com/genre/thriller): 테마 256개
+- [스릴러 방탈출 추천](https://bangtto.com/genre/thriller): 테마 255개
 - [추리 방탈출 추천](https://bangtto.com/genre/mystery): 테마 257개
 - [판타지 방탈출 추천](https://bangtto.com/genre/fantasy): 테마 202개
-- [드라마·감성 방탈출 추천](https://bangtto.com/genre/drama): 테마 275개
+- [드라마·감성 방탈출 추천](https://bangtto.com/genre/drama): 테마 274개
 - [코믹 방탈출 추천](https://bangtto.com/genre/comic): 테마 122개
 - [잠입·탈옥 방탈출 추천](https://bangtto.com/genre/infiltration): 테마 121개
 - [모험·액션 방탈출 추천](https://bangtto.com/genre/adventure): 테마 145개
