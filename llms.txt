@@ -1,6 +1,6 @@
 # 방또
 
-> 전국 방탈출 테마 1842개(매장 411곳)의 예약 오픈 시각, 빈자리 알림, 인원·시간·가격·난이도·공포도, 이용자 후기를 모은 방탈출 정보 서비스입니다. (2026-12-07 기준)
+> 전국 방탈출 테마 1842개(매장 411곳)의 예약 오픈 시각, 빈자리 알림, 인원·시간·가격·난이도·공포도, 이용자 후기를 모은 방탈출 정보 서비스입니다. (2026-12-08 기준)
 
 방또 정보 안내:
 - 테마 페이지마다 예약 오픈 규칙(예: 매주 월요일 10:00 오픈 · 14일 뒤까지), 인원별 가격, 플레이 시간, 난이도·공포도, 매장 주소, 방또 이용자 후기·평점이 있습니다.
@@ -56,6 +56,8 @@
 
 ## 후기가 많은 방탈출 테마
 - [강남목욕탕 (비트포비아 던전 강남던전)](https://bangtto.com/theme/bitphobia-gangnam-2): 강남, 방또 후기 4개 평균 ★4.6
+- [3일 (비트포비아 던전 던전루나)](https://bangtto.com/theme/bitphobia-luna-49): 강남, 방또 후기 3개 평균 ★3.7
+- [검은 운명의 밤 (비트포비아 던전 던전루나)](https://bangtto.com/theme/bitphobia-luna-8): 강남, 방또 후기 3개 평균 ★4
 - [네드 (키이스케이프 더오름)](https://bangtto.com/theme/keyescape-theorum-26): 강남, 방또 후기 3개 평균 ★4.8
 - [러너웨이 (싸인이스케이프 강남시티점)](https://bangtto.com/theme/signescape-gangnam-a): 강남, 방또 후기 3개 평균 ★4.5
 - [스위티 (지구별 방탈출 홍대라스트시티점)](https://bangtto.com/theme/jigu-hongdae-lastcity-13): 홍대, 방또 후기 3개 평균 ★3.8
@@ -71,6 +73,7 @@
 - [태초의 신부 (판타스트릭 1호점)](https://bangtto.com/theme/fantastrick-1-firstfoundbride): 강남, 방또 후기 2개 평균 ★3.8
 - [호텔 레토 (호텔레토)](https://bangtto.com/theme/hotelletoh-seongsu-1): 성수, 방또 후기 2개 평균 ★4
 - [ANOTHER (황금열쇠 강남점(플라워로드))](https://bangtto.com/theme/goldenkey-gangnam-fr-20): 강남, 방또 후기 2개 평균 ★3.8
+- [AUDREY (히든스위치 홍대점)](https://bangtto.com/theme/hiddenswitch-hongdae-audrey): 홍대, 방또 후기 2개 평균 ★3.5
 - [EP2 : 열쇠공의 이중생활 (포인트나인 강남점)](https://bangtto.com/theme/pointnine-gangnam-6): 강남, 방또 후기 2개 평균 ★3.8
 - [FILM BY BOB (키이스케이프 메모리컴퍼니)](https://bangtto.com/theme/keyescape-memorycompany-36): 강남, 방또 후기 2개 평균 ★5
 - [FILM BY EDDY (키이스케이프 메모리컴퍼니)](https://bangtto.com/theme/keyescape-memorycompany-34): 강남, 방또 후기 2개 평균 ★5
@@ -82,7 +85,6 @@
 - [Tempo Rubato (로봇 이야기) (디코더)](https://bangtto.com/theme/decoder-hongdae-rubato): 홍대, 방또 후기 2개 평균 ★4
 - [갤럭시 익스프레스 (티켓투이스케이프 홍대점)](https://bangtto.com/theme/ttescape-hongdae-6939701): 홍대, 방또 후기 1개 평균 ★3
 - [잔향 (지구별 방탈출 홍대어드벤처점)](https://bangtto.com/theme/jigu-hongdae-adventure-23): 홍대, 방또 후기 1개 평균 ★5
-- [CLAIM (엑소더스 강남1호점)](https://bangtto.com/theme/exodus-gangnam1-claim): 강남, 방또 후기 1개 평균 ★2.5
 
 ## 기타
 - [사이트맵](https://bangtto.com/sitemap.xml): 검색에 공개하는 테마·지역·가이드 페이지 주소
