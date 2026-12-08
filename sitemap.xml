@@ -50,10 +50,10 @@
   <url><loc>https://bangtto.com/region/busan-seomyeon</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://bangtto.com/region/bupyeong</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://bangtto.com/region/jeonju</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://bangtto.com/region/cheonan</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://bangtto.com/region/cheonan</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://bangtto.com/region/sinchon</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://bangtto.com/region/bucheon</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://bangtto.com/region/goyang</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://bangtto.com/region/bucheon</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://bangtto.com/region/goyang</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://bangtto.com/region/daehakro</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://bangtto.com/region/jamsil</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://bangtto.com/region/ansan</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
@@ -72,32 +72,36 @@
   <url><loc>https://bangtto.com/region/sinrim</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://bangtto.com/region/changwon</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://bangtto.com/genre/horror</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://bangtto.com/genre/thriller</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://bangtto.com/genre/thriller</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://bangtto.com/genre/mystery</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://bangtto.com/genre/fantasy</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://bangtto.com/genre/drama</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://bangtto.com/genre/drama</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://bangtto.com/genre/comic</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://bangtto.com/genre/infiltration</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://bangtto.com/genre/adventure</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://bangtto.com/genre/sf</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://bangtto.com/genre/mission</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://bangtto.com/genre/mission</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://bangtto.com/theme/bitphobia-gangnam-2</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://bangtto.com/theme/bitphobia-luna-49</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://bangtto.com/theme/bitphobia-luna-8</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://bangtto.com/theme/keyescape-theorum-26</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/signescape-gangnam-a</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/jigu-hongdae-lastcity-13</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://bangtto.com/theme/bitphobia-luna-49</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://bangtto.com/theme/bitphobia-luna-8</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://bangtto.com/theme/bitphobia-hongdae3-19</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://bangtto.com/theme/keyescape-theorum-26</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://bangtto.com/theme/bitphobia-101-1</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/zeroworld-gangnam-26</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/zeroworld-hongdae-33</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://bangtto.com/theme/zeroworld-hongdae-35</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://bangtto.com/theme/zeroworld-hongdae-35</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://bangtto.com/theme/jigu-hongdae-lastcity-14</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/dreamescape-kondae-summer</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/pagetoday-gangnam-333</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/masterkey-haeundae-203</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://bangtto.com/theme/pagetoday-gangnam-358</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/jigu-hongdae-lastcity-22</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://bangtto.com/theme/happyanding-hongdae-1</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://bangtto.com/theme/happyanding-hongdae-1</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/fantastrick-1-firstfoundbride</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/hotelletoh-seongsu-1</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://bangtto.com/theme/murderparker-wow-hongdae-a</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/goldenkey-gangnam-fr-20</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/hiddenswitch-hongdae-audrey</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/pointnine-gangnam-6</loc><lastmod>2026-12-08</lastmod></url>
@@ -108,8 +112,9 @@
   <url><loc>https://bangtto.com/theme/signescape-gangnam-b</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/goldenkey-gangnam-ts-4</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/goldenkey-kondae-23</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://bangtto.com/theme/decoder-hongdae-rubato</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://bangtto.com/theme/ttescape-hongdae-6939701</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://bangtto.com/theme/decoder-hongdae-rubato</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://bangtto.com/theme/keyescape-woojulike-33</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://bangtto.com/theme/ttescape-hongdae-6939701</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/jigu-hongdae-adventure-23</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://bangtto.com/theme/exodus-gangnam1-claim</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>
