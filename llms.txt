@@ -56,14 +56,16 @@
 
 ## 후기가 많은 방탈출 테마
 - [강남목욕탕 (비트포비아 던전 강남던전)](https://bangtto.com/theme/bitphobia-gangnam-2): 강남, 방또 후기 4개 평균 ★4.6
+- [네드 (키이스케이프 더오름)](https://bangtto.com/theme/keyescape-theorum-26): 강남, 방또 후기 4개 평균 ★4.9
 - [러너웨이 (싸인이스케이프 강남시티점)](https://bangtto.com/theme/signescape-gangnam-a): 강남, 방또 후기 4개 평균 ★4.4
 - [스위티 (지구별 방탈출 홍대라스트시티점)](https://bangtto.com/theme/jigu-hongdae-lastcity-13): 홍대, 방또 후기 4개 평균 ★3.9
 - [3일 (비트포비아 던전 던전루나)](https://bangtto.com/theme/bitphobia-luna-49): 강남, 방또 후기 3개 평균 ★3.7
 - [검은 운명의 밤 (비트포비아 던전 던전루나)](https://bangtto.com/theme/bitphobia-luna-8): 강남, 방또 후기 3개 평균 ★4
 - [경성 연쇄실종사건 (비트포비아 던전 홍대던전Ⅲ)](https://bangtto.com/theme/bitphobia-hongdae3-19): 홍대, 방또 후기 3개 평균 ★4.3
-- [네드 (키이스케이프 더오름)](https://bangtto.com/theme/keyescape-theorum-26): 강남, 방또 후기 3개 평균 ★4.8
 - [화생설화 : Blooming (비트포비아 던전 던전101)](https://bangtto.com/theme/bitphobia-101-1): 홍대, 방또 후기 3개 평균 ★4.7
 - [DONE (제로월드 강남점)](https://bangtto.com/theme/zeroworld-gangnam-26): 강남, 방또 후기 3개 평균 ★4.3
+- [FILM BY BOB (키이스케이프 메모리컴퍼니)](https://bangtto.com/theme/keyescape-memorycompany-36): 강남, 방또 후기 3개 평균 ★4.8
+- [FILM BY EDDY (키이스케이프 메모리컴퍼니)](https://bangtto.com/theme/keyescape-memorycompany-34): 강남, 방또 후기 3개 평균 ★4.8
 - [NOX (제로월드 홍대점)](https://bangtto.com/theme/zeroworld-hongdae-33): 홍대, 방또 후기 3개 평균 ★4.2
 - [깜방탈출 (제로월드 홍대점)](https://bangtto.com/theme/zeroworld-hongdae-35): 홍대, 방또 후기 2개 평균 ★4.3
 - [멸종위기종 탐사대 (지구별 방탈출 홍대라스트시티점)](https://bangtto.com/theme/jigu-hongdae-lastcity-14): 홍대, 방또 후기 2개 평균 ★5
@@ -71,6 +73,7 @@
 - [버디 (오늘의 한 페이지 강남점)](https://bangtto.com/theme/pagetoday-gangnam-333): 강남, 방또 후기 2개 평균 ★4.5
 - [별의별 (플레이포인트랩 해운대 블루오션스테이션)](https://bangtto.com/theme/masterkey-haeundae-203): 부산 해운대, 방또 후기 2개 평균 ★3.3
 - [용하다 용해!! 용팔도령 (오늘의 한 페이지 강남점)](https://bangtto.com/theme/pagetoday-gangnam-358): 강남, 방또 후기 2개 평균 ★4.8
+- [잔향 (지구별 방탈출 홍대어드벤처점)](https://bangtto.com/theme/jigu-hongdae-adventure-23): 홍대, 방또 후기 2개 평균 ★4.5
 - [카부트 (지구별 방탈출 홍대라스트시티점)](https://bangtto.com/theme/jigu-hongdae-lastcity-22): 홍대, 방또 후기 2개 평균 ★3.8
 - [탐정브레드맨:도넛살인사건 (해피앤딩)](https://bangtto.com/theme/happyanding-hongdae-1): 홍대, 방또 후기 2개 평균 ★4.3
 - [태초의 신부 (판타스트릭 1호점)](https://bangtto.com/theme/fantastrick-1-firstfoundbride): 강남, 방또 후기 2개 평균 ★3.8
@@ -79,12 +82,9 @@
 - [ANOTHER (황금열쇠 강남점(플라워로드))](https://bangtto.com/theme/goldenkey-gangnam-fr-20): 강남, 방또 후기 2개 평균 ★3.8
 - [AUDREY (히든스위치 홍대점)](https://bangtto.com/theme/hiddenswitch-hongdae-audrey): 홍대, 방또 후기 2개 평균 ★3.5
 - [EP2 : 열쇠공의 이중생활 (포인트나인 강남점)](https://bangtto.com/theme/pointnine-gangnam-6): 강남, 방또 후기 2개 평균 ★3.8
-- [FILM BY BOB (키이스케이프 메모리컴퍼니)](https://bangtto.com/theme/keyescape-memorycompany-36): 강남, 방또 후기 2개 평균 ★5
-- [FILM BY EDDY (키이스케이프 메모리컴퍼니)](https://bangtto.com/theme/keyescape-memorycompany-34): 강남, 방또 후기 2개 평균 ★5
 - [FOR FREE (키이스케이프 LOG_IN 1)](https://bangtto.com/theme/keyescape-login1-41): 강남, 방또 후기 2개 평균 ★4.3
 - [MAYDAY (비트포비아 던전 강남던전Ⅱ)](https://bangtto.com/theme/bitphobia-gangnam2-16): 강남, 방또 후기 2개 평균 ★3.8
 - [MUST (싸인이스케이프 강남시티점)](https://bangtto.com/theme/signescape-gangnam-b): 강남, 방또 후기 2개 평균 ★4.5
-- [NOMON : THE ORDEAL (황금열쇠 강남점(타임스퀘어))](https://bangtto.com/theme/goldenkey-gangnam-ts-4): 강남, 방또 후기 2개 평균 ★4.3
 
 ## 기타
 - [사이트맵](https://bangtto.com/sitemap.xml): 검색에 공개하는 테마·지역·가이드 페이지 주소
