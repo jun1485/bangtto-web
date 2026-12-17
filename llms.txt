@@ -1,6 +1,6 @@
 # 방또
 
-> 전국 방탈출 테마 1843개(매장 411곳)의 예약 오픈 시각, 빈자리 알림, 인원·시간·가격·난이도·공포도, 이용자 후기를 모은 방탈출 정보 서비스입니다. (2026-12-17 기준)
+> 전국 방탈출 테마 1843개(매장 411곳)의 예약 오픈 시각, 빈자리 알림, 인원·시간·가격·난이도·공포도, 이용자 후기를 모은 방탈출 정보 서비스입니다. (2026-12-18 기준)
 
 방또 정보 안내:
 - 테마 페이지마다 예약 오픈 규칙(예: 매주 월요일 10:00 오픈 · 14일 뒤까지), 인원별 가격, 플레이 시간, 난이도·공포도, 매장 주소, 방또 이용자 후기·평점이 있습니다.
@@ -67,6 +67,7 @@
 - [호텔 레토 (호텔레토)](https://bangtto.com/theme/hotelletoh-seongsu-1): 성수, 방또 후기 3개 평균 ★4.3
 - [DONE (제로월드 강남점)](https://bangtto.com/theme/zeroworld-gangnam-26): 강남, 방또 후기 3개 평균 ★4.3
 - [Tempo Rubato (로봇 이야기) (디코더)](https://bangtto.com/theme/decoder-hongdae-rubato): 홍대, 방또 후기 3개 평균 ★4.3
+- [그달동네 (비트포비아 던전 홍대던전Ⅲ)](https://bangtto.com/theme/bitphobia-hongdae3-5): 홍대, 방또 후기 2개 평균 ★4.3
 - [바야흐로,여름이었다. (드림이스케이프 건대점)](https://bangtto.com/theme/dreamescape-kondae-summer): 건대, 방또 후기 2개 평균 ★5
 - [버디 (오늘의 한 페이지 강남점)](https://bangtto.com/theme/pagetoday-gangnam-333): 강남, 방또 후기 2개 평균 ★4.5
 - [카부트 (지구별 방탈출 홍대라스트시티점)](https://bangtto.com/theme/jigu-hongdae-lastcity-22): 홍대, 방또 후기 2개 평균 ★3.8
