@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -13,14 +13,14 @@
     <meta name="referrer" content="no-referrer" />
     <title>대구 방탈출 가이드 | 방또</title>
     <!-- 검색 결과·공유 미리보기 기본 정보 -->
-    <meta data-rh="true" name="description" content="대구에서 방탈출을 고를 때 볼 것을 정리했어요. 후기가 많은 테마, 처음 가기 좋은 테마, 가격대와 예약 오픈 시각을 한눈에 볼 수 있어요." />
+    <meta data-rh="true" name="description" content="대구 동성로에 모인 매장들이 며칠 뒤 날짜를 여는지 브랜드별로 견주고, 90분부터 180분까지 긴 테마와 난이도 분포를 정리했어요." />
     <meta data-rh="true" name="robots" content="index,follow,max-image-preview:large" />
     <meta property="og:type" content="article" />
     <meta property="article:published_time" content="2026-11-16" />
     <meta property="article:modified_time" content="2026-12-22" />
     <meta property="og:site_name" content="방또" />
     <meta data-rh="true" property="og:title" content="대구 방탈출 가이드 | 방또" />
-    <meta data-rh="true" property="og:description" content="대구에서 방탈출을 고를 때 볼 것을 정리했어요. 후기가 많은 테마, 처음 가기 좋은 테마, 가격대와 예약 오픈 시각을 한눈에 볼 수 있어요." />
+    <meta data-rh="true" property="og:description" content="대구 동성로에 모인 매장들이 며칠 뒤 날짜를 여는지 브랜드별로 견주고, 90분부터 180분까지 긴 테마와 난이도 분포를 정리했어요." />
     <meta data-rh="true" property="og:image" content="https://bangtto.com/og-image.png?v=20261106" />
     <meta data-rh="true" property="og:image:width" content="1200" />
     <meta data-rh="true" property="og:image:height" content="630" />
@@ -28,7 +28,7 @@
     <meta property="og:locale" content="ko_KR" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta data-rh="true" name="twitter:title" content="대구 방탈출 가이드 | 방또" />
-    <meta data-rh="true" name="twitter:description" content="대구에서 방탈출을 고를 때 볼 것을 정리했어요. 후기가 많은 테마, 처음 가기 좋은 테마, 가격대와 예약 오픈 시각을 한눈에 볼 수 있어요." />
+    <meta data-rh="true" name="twitter:description" content="대구 동성로에 모인 매장들이 며칠 뒤 날짜를 여는지 브랜드별로 견주고, 90분부터 180분까지 긴 테마와 난이도 분포를 정리했어요." />
     <meta data-rh="true" name="twitter:image" content="https://bangtto.com/og-image.png?v=20261106" />
     <!-- 홈 화면에 추가한 웹 앱 설정, 아이폰 웹 알림은 홈 화면 앱에서만 동작 -->
     <link rel="manifest" href="/manifest.json" />
@@ -86,6 +86,7 @@
       html,
       body {
         height: 100%;
+        margin: 0;
         background: #ffffff;
       }
       /* 화면 전환 시 글자 크기 유지 */
@@ -134,13 +135,33 @@
       html:not(.phone) #root {
         word-break: keep-all;
       }
+      /* 앱 글꼴을 받는 동안 쓰는 기기 글꼴의 한글 폭을 앱 글꼴에 맞춤 */
+      @font-face {
+        font-family: 'Noto Sized';
+        src: local('Noto Sans KR'), local('NotoSansKR-Regular'), local('Noto Sans CJK KR'), local('NotoSansCJKkr-Regular');
+        size-adjust: 93.5%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 84.9%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      /* 한글 사이 가운뎃점을 넓게 그리는 글꼴 대신 사용 */
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 115%;
+        unicode-range: U+B7;
+      }
       /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
       .seo {
         flex: 1;
         overflow: auto;
         background: #ffffff;
         color: #16202b;
-        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-family: 'Pretendard Variable', Pretendard, 'Noto Sized', 'Malgun Sized', sans-serif;
         font-size: 15px;
         line-height: 1.65;
         word-break: keep-all;
@@ -235,6 +256,8 @@
       .seo-poster {
         max-width: 100%;
         height: auto;
+        aspect-ratio: 5 / 7;
+        object-fit: cover;
       }
       @media (min-width: 600px) {
         #root {
@@ -341,7 +364,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1289246991166233" crossorigin="anonymous"></script>
   <link rel="icon" href="/favicon.ico"/>    <link data-rh="true" rel="canonical" href="https://bangtto.com/guide/daegu" />
     <meta data-rh="true" property="og:url" content="https://bangtto.com/guide/daegu" />
-    <script data-seo-url="https://bangtto.com/guide/daegu" type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"대구 방탈출 가이드","description":"대구에서 방탈출을 고를 때 볼 것을 정리했어요. 후기가 많은 테마, 처음 가기 좋은 테마, 가격대와 예약 오픈 시각을 한눈에 볼 수 있어요.","url":"https://bangtto.com/guide/daegu","mainEntityOfPage":"https://bangtto.com/guide/daegu","image":"https://bangtto.com/og-image.png?v=20261106","inLanguage":"ko-KR","datePublished":"2026-11-16","dateModified":"2026-12-22","author":{"@type":"Organization","name":"방또 운영팀","url":"https://bangtto.com/about"},"publisher":{"@type":"Organization","@id":"https://bangtto.com/#organization","name":"방또","url":"https://bangtto.com/","logo":"https://bangtto.com/icon-512.png"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"방또","item":"https://bangtto.com/"},{"@type":"ListItem","position":2,"name":"방탈출 가이드","item":"https://bangtto.com/guide"},{"@type":"ListItem","position":3,"name":"대구 방탈출 가이드","item":"https://bangtto.com/guide/daegu"}]}]</script>
+    <script data-seo-url="https://bangtto.com/guide/daegu" type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"대구 방탈출 가이드","description":"대구 동성로에 모인 매장들이 며칠 뒤 날짜를 여는지 브랜드별로 견주고, 90분부터 180분까지 긴 테마와 난이도 분포를 정리했어요.","url":"https://bangtto.com/guide/daegu","mainEntityOfPage":"https://bangtto.com/guide/daegu","image":"https://bangtto.com/og-image.png?v=20261106","inLanguage":"ko-KR","datePublished":"2026-11-16","dateModified":"2026-12-22","author":{"@type":"Organization","name":"방또 운영팀","url":"https://bangtto.com/about"},"publisher":{"@type":"Organization","@id":"https://bangtto.com/#organization","name":"방또","url":"https://bangtto.com/","logo":"https://bangtto.com/icon-512.png"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"방또","item":"https://bangtto.com/"},{"@type":"ListItem","position":2,"name":"방탈출 가이드","item":"https://bangtto.com/guide"},{"@type":"ListItem","position":3,"name":"대구 방탈출 가이드","item":"https://bangtto.com/guide/daegu"}]}]</script>
   </head>
 
   <body>
@@ -354,16 +377,104 @@
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/guide">방탈출 가이드</a> › <span aria-current="page">대구 방탈출 가이드</span></nav><h1>대구 방탈출 가이드</h1><p>대구에서 방탈출을 고를 때 볼 것을 정리했어요. 후기가 많은 테마, 처음 가기 좋은 테마, 가격대와 예약 오픈 시각을 한눈에 볼 수 있어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-11-16 · 최종 업데이트 2026-12-22</p><section><h2>대구 방탈출은 어떤가요</h2><p>대구의 방탈출 매장은 동성로 일대에 모여 있어요. 매장 사이가 가까워서 걸어서 이동하며 여러 테마를 즐길 수 있어요.</p><p>한 매장에 테마가 여러 개 있는 곳이 많아요. 일행과 취향이 갈리면 같은 매장에서 시간만 다르게 예약하는 것도 방법이에요.</p></section><section><h2>매장 19곳 가운데 15곳이 테마 5개 이상</h2><p>대구는 매장 수에 비해 테마가 많아요. 2026년 11월 말 방또 집계 기준 매장 19곳에 테마 111개가 있고, 15곳이 테마를 5개 이상 운영해요. 테마가 12개인 매장도 있고, 4개 이하인 매장은 4곳뿐이에요. 같은 매장에서 두 테마를 이을 때는 앞 테마가 끝난 뒤 풀이 설명을 듣는 시간까지 생각해 다음 회차를 고르세요.</p><p>동성로라는 이름이 주소에 들어가는 매장만 12곳이고, 동성로5길과 6길에 4곳씩 있어요. 동구 장등로의 한 곳을 뺀 18곳이 모두 중구예요. 이 18곳은 가장 먼 두 곳 사이가 직선 500m 남짓이라 매장을 옮겨도 부담이 작아요.</p></section><section><h2>6일 전부터 15일 전까지, 브랜드별 예약 날짜</h2><p>매일 정해진 시각에 새 날짜를 여는 매장이 13곳, 수시로 예약을 받는 매장이 6곳이에요. 여는 시각은 자정이 11곳, 밤 10시가 2곳으로 단순해요. 수시로 받는 머더파커·셜록홈즈·비밀의화원 지점은 날짜가 정해지는 대로 예약할 수 있어요.</p><p>차이는 며칠 뒤 날짜를 여느냐에 있어요. 같은 날 두 브랜드를 묶으려면 15일 전에 열리는 매장을 먼저 예약하고, 6일 전에 열리는 매장은 그 앞뒤 시간대로 맞추는 순서가 편해요. 룸즈에이처럼 지점마다 날짜가 다른 브랜드도 있으니 지점 이름까지 확인하세요.</p><ul><li>6일 뒤: 황금열쇠 2개 지점, 오렌지티비 대구동성로점</li><li>10일 뒤: 시간의문 2개 지점</li><li>14일 뒤: 지구별 방탈출 대구점과 서울이스케이프룸 대구 동성로점(자정), 플레이더월드 동성로점(22시) 등 4곳</li><li>15일 뒤: 룸즈에이 3개 지점. 대구스테이지점만 7일 뒤예요.</li></ul></section><section><h2>긴 테마와 짧은 테마의 비용 비교</h2><p>대구에서 120분이나 180분짜리 테마를 고를 때는 일행이 오래 머물 수 있는지 먼저 물어보세요. 짧은 테마 두 개와 긴 테마 하나를 비교할 때는 두 번 입장하는 비용과 이동 시간도 함께 계산해야 해요.</p><p>두 명이 60분 테마를 한 번에 44,000원씩 두 번 한다면 합계 88,000원이에요. 같은 인원으로 120분 테마 하나를 고를 때는 이 금액을 기준으로 비교해 볼 수 있어요. 실제 매장 요금은 아래 테마에서 확인하세요.</p></section><section><h2>난이도는 높은 쪽, 공포도는 빈칸이 많아요</h2><p>어려운 테마가 절반 가까이 돼요. 난이도 4 이상이 51개로 공개된 107개의 48%이고 3 미만은 21개라서, 처음 가는 일행은 범위를 먼저 좁혀야 해요. 장르는 드라마·감성 22개, 스릴러 18개에 이어 공포와 코믹이 16개씩이라 분위기가 정반대인 테마가 고르게 섞여 있어요.</p><p>공포도를 적어 둔 테마는 35개뿐이고 76개는 숫자가 비어 있어요. 적힌 35개 가운데 0은 16개, 3 이상은 6개예요. 숫자가 없는 테마는 장르 표기와 후기를 함께 보고, 그래도 가늠이 안 되면 매장에 물어보는 편이 확실해요. 최소 인원이 3명 이상인 테마는 하나도 없어서 둘이 가도 인원 때문에 빠지는 테마가 없어요.</p></section><section><h2>대구에서 둘이 갈 때와 넷이 갈 때</h2><p>인원별 금액은 해당 인원의 요금을 확인할 수 있는 테마를 모아 계산한 1인당 중앙값이에요. 집계에 들어가는 테마가 인원마다 달라요.</p><p>둘과 넷의 요금이 모두 있는 테마만 따로 골라 4명일 때의 한 사람 몫이 2명일 때보다 저렴한지, 같은지, 비싼지도 세었어요.</p><table><caption>대구에서 둘이 갈 때와 넷이 갈 때</caption><tbody><tr><th scope="row">2인 기준 1인당</th><td>23,000원 · 110개 기준</td></tr><tr><th scope="row">3인 기준 1인당</th><td>22,000원 · 110개 기준</td></tr><tr><th scope="row">4인 기준 1인당</th><td>22,000원 · 110개 기준</td></tr><tr><th scope="row">두 요금 모두 공개</th><td>110개</td></tr><tr><th scope="row">더 저렴</th><td>50개 (45.5%)</td></tr><tr><th scope="row">같은 금액</th><td>60개 (54.5%)</td></tr><tr><th scope="row">더 비쌈</th><td>0개 (0.0%)</td></tr></tbody></table></section><h2>숫자로 보는 대구 방탈출</h2><table><caption>대구 방탈출 숫자 요약</caption><tbody><tr><th scope="row">매장</th><td>19곳</td></tr><tr><th scope="row">테마</th><td>111개</td></tr><tr><th scope="row">테마가 많은 브랜드</th><td>룸즈에이 21개 · 황금열쇠 13개 · 오렌지티비 12개</td></tr><tr><th scope="row">난이도 3 미만</th><td>21개</td></tr><tr><th scope="row">난이도 3 이상 4 미만</th><td>35개</td></tr><tr><th scope="row">난이도 4 이상</th><td>50개</td></tr><tr><th scope="row">난이도 미확인</th><td>5개</td></tr><tr><th scope="row">공포도 0</th><td>16개</td></tr><tr><th scope="row">2인 요금 중앙값</th><td>1인당 23,000원 · 110개 기준</td></tr><tr><th scope="row">2인 요금 분포</th><td>1인당 16,000원~28,000원 (10~90백분위)</td></tr><tr><th scope="row">오픈 시각 상위 2개</th><td>자정(00:00) 11곳 · 22:00 2곳</td></tr></tbody></table><table><caption>대구 장르·인원·플레이 시간</caption><tbody><tr><th scope="row">많은 장르</th><td>드라마·감성 21개 · 스릴러 18개 · 공포 16개</td></tr><tr><th scope="row">2명 예약 가능 테마</th><td>111개</td></tr><tr><th scope="row">75분 이상 테마</th><td>23개</td></tr></tbody></table><h2>대구에서 후기가 많은 테마</h2><ul><li><a href="/theme/roomsa-daegu-academy-276">평화로운 에이마트</a> · 룸즈에이 동성로 아카데미점 · 난이도 4 · 70분 · 2인 48,000원 · 후기 2개</li><li><a href="/theme/jigu-daegu-6">사명 : 투쟁의 노래</a> · 지구별 방탈출 대구점 · 난이도 4 · 69분 · 2인 46,000원 · 후기 1개</li><li><a href="/theme/seoulescape-daegu-45">오모테나시</a> · 서울이스케이프룸 대구 동성로점 · 난이도 3.5 · 공포도 2.5 · 77분 · 2인 56,000원 · 후기 1개</li><li><a href="/theme/jigu-daegu-20">잉카</a> · 지구별 방탈출 대구점 · 난이도 4 · 공포도 0 · 80분 · 2인 56,000원 · 후기 1개</li><li><a href="/theme/seoulescape-daegu-44">춘단화</a> · 서울이스케이프룸 대구 동성로점 · 난이도 3.5 · 공포도 2.5 · 70분 · 2인 54,000원 · 후기 1개</li></ul><h2>처음 가기 좋은 테마</h2><p>난이도 3 이하이면서 공포도가 0인 테마예요.</p><ul><li><a href="/theme/murderparker-daegu1-e">8585세탁소</a> · 머더파커 대구1호점 · 난이도 1 · 공포도 0 · 60분 · 2인 45,000원</li><li><a href="/theme/sherlock-dongseongno-244">단잠</a> · 셜록홈즈 대구동성로점 · 난이도 3 · 공포도 0 · 60분 · 2인 44,000원</li><li><a href="/theme/murderparker-daegu2-a">도레미용실 60분</a> · 머더파커 대구2호점 · 난이도 1 · 공포도 0 · 60분 · 2인 45,000원</li><li><a href="/theme/murderparker-daegu1-c">백</a> · 머더파커 대구1호점 · 난이도 2 · 공포도 0 · 60분 · 2인 45,000원</li><li><a href="/theme/murderparker-daegu2-b">전국일이삼 60분</a> · 머더파커 대구2호점 · 난이도 2 · 공포도 0 · 60분 · 2인 45,000원</li></ul><h2>둘이서 가기 좋은 테마</h2><p>2명이 예약할 수 있고 난이도가 3 이하인 테마예요.</p><ul><li><a href="/theme/orangetb-daegu-17">1672</a> · 오렌지티비 대구동성로점 · 난이도 3 · 60분 · 2인 32,000원</li><li><a href="/theme/murderparker-daegu1-e">8585세탁소</a> · 머더파커 대구1호점 · 난이도 1 · 공포도 0 · 60분 · 2인 45,000원</li><li><a href="/theme/goldenkey-daegu-1">가이아 기적의땅</a> · 황금열쇠 대구동성로점(본점) · 난이도 3 · 60분 · 2인 50,000원</li><li><a href="/theme/goldenkey-daegu-31">경산</a> · 황금열쇠 대구동성로점(본점) · 난이도 3 · 65분 · 2인 52,000원</li><li><a href="/theme/playtheworld-daegu-dongseongro-38">고양만두</a> · 플레이더월드 동성로점 · 난이도 3 · 60분 · 2인 44,000원</li></ul><h2>이야기에 오래 빠지는 긴 테마</h2><p>플레이 시간이 75분 이상인 테마예요.</p><ul><li><a href="/theme/seoulescape-daegu-45">오모테나시</a> · 서울이스케이프룸 대구 동성로점 · 난이도 3.5 · 공포도 2.5 · 77분 · 2인 56,000원 · 후기 1개</li><li><a href="/theme/jigu-daegu-20">잉카</a> · 지구별 방탈출 대구점 · 난이도 4 · 공포도 0 · 80분 · 2인 56,000원 · 후기 1개</li><li><a href="/theme/seoulescape-daegu-39">카지노</a> · 서울이스케이프룸 대구 동성로점 · 난이도 4 · 75분 · 2인 54,000원 · 후기 1개</li><li><a href="/theme/roomsa-daegu-dongseongro2-269">금 나와라 뚝딱</a> · 룸즈에이 동성로2호점 · 난이도 4 · 120분 · 2인 48,000원</li><li><a href="/theme/escapers-daegu-iUKQ4dMUnzXq5V6Uhl6kThajx60ZLJp3BZ9EA7LX">끝까지 간다</a> · 이스케이퍼스 대구 동성로점 · 난이도 5 · 75분 · 2인 50,000원</li></ul><h2>부담 없는 가격의 테마</h2><p>2명이 갈 때 1인당 금액이 낮은 테마예요.</p><ul><li><a href="/theme/roomsa-daegu-stage-436">비틀배틀-블루 (BEETLE BATTLE)</a> · 룸즈에이 대구스테이지점 · 공포도 0 · 30분 · 2인 22,000원</li><li><a href="/theme/orangetb-daegu-17">1672</a> · 오렌지티비 대구동성로점 · 난이도 3 · 60분 · 2인 32,000원</li><li><a href="/theme/orangetb-daegu-15">광수대</a> · 오렌지티비 대구동성로점 · 난이도 3 · 60분 · 2인 32,000원</li><li><a href="/theme/orangetb-daegu-13">구해줘홈즈</a> · 오렌지티비 대구동성로점 · 난이도 2 · 60분 · 2인 32,000원</li><li><a href="/theme/orangetb-daegu-20">더 레이븐 : 복수의 시작</a> · 오렌지티비 대구동성로점 · 난이도 1 · 60분 · 2인 32,000원</li></ul><p><a href="/region/daegu">대구 전체 테마와 이번 주 예약 오픈 시간표 보기</a></p><h2>다른 가이드</h2><p><a href="/guide/hongdae">홍대 방탈출 가이드</a> · <a href="/guide/gangnam">강남 방탈출 가이드</a> · <a href="/guide/suwon">수원 방탈출 가이드</a> · <a href="/guide/gwangju">광주 방탈출 가이드</a> · <a href="/guide/geondae">건대 방탈출 가이드</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
-function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
-function check(){if((root.innerText||'').trim().length<40)show()}
-window.__bangttoSeoFallback=show;
-addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&String(t.src).indexOf('/_expo/static/')>=0)setTimeout(check,2000)},true);
-addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String(r&&r.message||r)))setTimeout(check,2000)})})();</script>
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/guide">방탈출 가이드</a> › <span aria-current="page">대구 방탈출 가이드</span></nav><h1>대구 방탈출 가이드</h1><p>대구 동성로에 모인 매장들이 며칠 뒤 날짜를 여는지 브랜드별로 견주고, 90분부터 180분까지 긴 테마와 난이도 분포를 정리했어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-11-16 · 최종 업데이트 2026-12-22</p><section><h2>대구 방탈출은 어떤가요</h2><p>대구의 방탈출 매장은 동성로 일대에 모여 있어요. 매장 사이가 가까워서 걸어서 이동하며 여러 테마를 즐길 수 있어요.</p><p>한 매장에 테마가 여러 개 있는 곳이 많아요. 일행과 취향이 갈리면 같은 매장에서 시간만 다르게 예약하는 것도 방법이에요.</p></section><section><h2>매장 19곳 가운데 16곳이 테마 5개 이상</h2><p>대구는 매장 수에 비해 테마가 많아요. 2026년 12월 22일 방또 집계 기준 매장 19곳에 테마 111개가 있고, 16곳이 테마를 5개 이상 운영해요. 오렌지티비 동성로점은 테마가 12개이고, 4개 이하인 매장은 3곳뿐이에요. 같은 매장에서 두 테마를 이을 때는 앞 테마가 끝난 뒤 풀이 설명을 듣는 시간까지 생각해 다음 회차를 고르세요.</p><p>동성로라는 이름이 주소에 들어가는 매장만 12곳이고, 동성로5길과 6길에 4곳씩 있어요. 동구 장등로의 한 곳을 뺀 18곳이 모두 중구예요. 이 18곳은 가장 먼 두 곳 사이가 직선 500m 남짓이라 매장을 옮겨도 부담이 작아요.</p></section><section><h2>6일 전부터 15일 전까지, 브랜드별 예약 날짜</h2><p>매일 정해진 시각에 새 날짜를 여는 매장이 13곳, 수시로 예약을 받는 매장이 6곳이에요. 여는 시각은 자정이 11곳, 밤 10시가 2곳으로 단순해요. 수시로 받는 머더파커·셜록홈즈·비밀의화원 지점은 날짜가 정해지는 대로 예약할 수 있어요.</p><p>차이는 며칠 뒤 날짜를 여느냐에 있어요. 같은 날 두 브랜드를 묶으려면 15일 전에 열리는 매장을 먼저 예약하고, 6일 전에 열리는 매장은 그 앞뒤 시간대로 맞추는 순서가 편해요. 룸즈에이처럼 지점마다 날짜가 다른 브랜드도 있으니 지점 이름까지 확인하세요.</p><ul><li>6일 뒤: 황금열쇠 2개 지점, 오렌지티비 대구동성로점</li><li>10일 뒤: 시간의문 2개 지점</li><li>14일 뒤: 지구별 방탈출 대구점과 서울이스케이프룸 대구 동성로점(자정), 플레이더월드 동성로점(22시) 등 4곳</li><li>15일 뒤: 룸즈에이 3개 지점. 대구스테이지점만 7일 뒤예요.</li></ul></section><section><h2>180분 테마부터 90분 테마까지, 긴 테마 7개</h2><p>대구에는 90분 이상 테마가 매장 5곳에 7개 있어요. 동구 플러스 이스케이프의 ‘루나빌리지’가 180분으로 가장 길고, 2인 158,000원·4인 212,000원이라 넷이 갈 때 한 사람 몫이 크게 내려가요. 룸즈에이 동성로2호점 ‘금 나와라 뚝딱’은 120분인데 2인 48,000원으로 60분 테마와 값이 비슷해요.</p><p>90분짜리는 다섯 개예요. 시간의문 대구동성로점 ‘시크릿 왕국의 스캔들(완전판)’과 황금열쇠 본점 ‘JAIL.O’가 2인 56,000원이고, 룸즈에이 대구스테이지점의 세 테마는 2인 66,000원이에요. ‘JAIL.O’는 12명까지 들어갈 수 있지만 난이도가 5라서 경험자가 섞인 큰 모임에 맞아요.</p></section><section><h2>난이도는 높은 쪽, 공포도는 빈칸이 많아요</h2><p>어려운 테마가 절반 가까이 돼요. 난이도 4 이상이 50개로 공개된 106개의 47%이고 3 미만은 21개라서, 처음 가는 일행은 범위를 먼저 좁혀야 해요. 장르는 드라마·감성 21개, 스릴러 18개에 이어 공포와 코믹이 16개씩이라 분위기가 정반대인 테마가 고르게 섞여 있어요.</p><p>공포도를 적어 둔 테마는 34개뿐이고 77개는 숫자가 비어 있어요. 적힌 34개 가운데 0은 16개, 3 이상은 6개예요. 숫자가 없는 테마는 장르 표기와 후기를 함께 보고, 그래도 가늠이 안 되면 매장에 물어보는 편이 확실해요. 최소 인원이 3명 이상인 테마는 하나도 없어서 둘이 가도 인원 때문에 빠지는 테마가 없어요.</p></section><section><h2>대구에서 둘이 갈 때와 넷이 갈 때</h2><p>대구에서는 넷이 갈 때 한 사람 몫이 내려가는 테마가 50개, 그대로인 테마가 60개예요. 머더파커·앨리스 이스케이프·서울이스케이프룸·비밀의화원은 모든 테마가 내려가고, 황금열쇠·오렌지티비·시간의문은 모두 그대로예요.</p><table><caption>대구에서 둘이 갈 때와 넷이 갈 때</caption><tbody><tr><th scope="row">2인 기준 1인당</th><td>23,000원 · 110개 기준</td></tr><tr><th scope="row">3인 기준 1인당</th><td>22,000원 · 110개 기준</td></tr><tr><th scope="row">4인 기준 1인당</th><td>22,000원 · 110개 기준</td></tr><tr><th scope="row">두 요금 모두 공개</th><td>110개</td></tr><tr><th scope="row">더 저렴</th><td>50개 (45.5%)</td></tr><tr><th scope="row">같은 금액</th><td>60개 (54.5%)</td></tr><tr><th scope="row">더 비쌈</th><td>0개 (0.0%)</td></tr></tbody></table></section><h2>숫자로 보는 대구 방탈출</h2><table><caption>대구 방탈출 숫자 요약</caption><tbody><tr><th scope="row">매장</th><td>19곳</td></tr><tr><th scope="row">테마</th><td>111개</td></tr><tr><th scope="row">테마가 많은 브랜드</th><td>룸즈에이 21개 · 황금열쇠 13개 · 오렌지티비 12개</td></tr><tr><th scope="row">난이도 3 미만</th><td>21개</td></tr><tr><th scope="row">난이도 3 이상 4 미만</th><td>35개</td></tr><tr><th scope="row">난이도 4 이상</th><td>50개</td></tr><tr><th scope="row">난이도 미확인</th><td>5개</td></tr><tr><th scope="row">공포도 0</th><td>16개</td></tr><tr><th scope="row">2인 요금 중앙값</th><td>1인당 23,000원 · 110개 기준</td></tr><tr><th scope="row">2인 요금 범위</th><td>1인당 16,000원~28,000원 · 가장 싼 10%와 비싼 10% 제외</td></tr><tr><th scope="row">오픈 시각 상위 2개</th><td>자정(00:00) 11곳 · 22:00 2곳</td></tr></tbody></table><table><caption>대구 장르·인원·플레이 시간</caption><tbody><tr><th scope="row">많은 장르</th><td>드라마·감성 21개 · 스릴러 18개 · 공포 16개</td></tr><tr><th scope="row">2명 예약 가능 테마</th><td>111개</td></tr><tr><th scope="row">75분 이상 테마</th><td>23개</td></tr></tbody></table><h2>대구에서 후기가 올라온 테마</h2><ul><li><a href="/theme/roomsa-daegu-academy-276">평화로운 에이마트</a> · 룸즈에이 동성로 아카데미점 · 난이도 4 · 70분 · 2인 48,000원 · 후기 2개</li><li><a href="/theme/jigu-daegu-6">사명 : 투쟁의 노래</a> · 지구별 방탈출 대구점 · 난이도 4 · 69분 · 2인 46,000원 · 후기 1개</li><li><a href="/theme/seoulescape-daegu-45">오모테나시</a> · 서울이스케이프룸 대구 동성로점 · 난이도 3.5 · 공포도 2.5 · 77분 · 2인 56,000원 · 후기 1개</li><li><a href="/theme/jigu-daegu-20">잉카</a> · 지구별 방탈출 대구점 · 난이도 4 · 공포도 0 · 80분 · 2인 56,000원 · 후기 1개</li><li><a href="/theme/seoulescape-daegu-44">춘단화</a> · 서울이스케이프룸 대구 동성로점 · 난이도 3.5 · 공포도 2.5 · 70분 · 2인 54,000원 · 후기 1개</li></ul><h2>처음 가기 좋은 테마</h2><p>난이도 3 이하, 공포도 0, 플레이 시간 70분 이하인 테마예요.</p><ul><li><a href="/theme/murderparker-daegu1-e">8585세탁소</a> · 머더파커 대구1호점 · 난이도 1 · 공포도 0 · 60분 · 2인 45,000원</li><li><a href="/theme/sherlock-dongseongno-244">단잠</a> · 셜록홈즈 대구동성로점 · 난이도 3 · 공포도 0 · 60분 · 2인 44,000원</li><li><a href="/theme/murderparker-daegu2-a">도레미용실 60분</a> · 머더파커 대구2호점 · 난이도 1 · 공포도 0 · 60분 · 2인 45,000원</li><li><a href="/theme/murderparker-daegu1-c">백</a> · 머더파커 대구1호점 · 난이도 2 · 공포도 0 · 60분 · 2인 45,000원</li><li><a href="/theme/murderparker-daegu2-b">전국일이삼 60분</a> · 머더파커 대구2호점 · 난이도 2 · 공포도 0 · 60분 · 2인 45,000원</li></ul><h2>둘이서 가기 좋은 테마</h2><p>2명이 예약할 수 있고 난이도가 3 이하인 테마예요.</p><ul><li><a href="/theme/orangetb-daegu-17">1672</a> · 오렌지티비 대구동성로점 · 난이도 3 · 60분 · 2인 32,000원</li><li><a href="/theme/murderparker-daegu1-e">8585세탁소</a> · 머더파커 대구1호점 · 난이도 1 · 공포도 0 · 60분 · 2인 45,000원</li><li><a href="/theme/goldenkey-daegu-1">가이아 기적의땅</a> · 황금열쇠 대구동성로점(본점) · 난이도 3 · 60분 · 2인 50,000원</li><li><a href="/theme/goldenkey-daegu-31">경산</a> · 황금열쇠 대구동성로점(본점) · 난이도 3 · 65분 · 2인 52,000원</li><li><a href="/theme/playtheworld-daegu-dongseongro-38">고양만두</a> · 플레이더월드 동성로점 · 난이도 3 · 60분 · 2인 44,000원</li></ul><h2>이야기에 오래 빠지는 긴 테마</h2><p>플레이 시간이 75분 이상인 테마예요.</p><ul><li><a href="/theme/seoulescape-daegu-45">오모테나시</a> · 서울이스케이프룸 대구 동성로점 · 난이도 3.5 · 공포도 2.5 · 77분 · 2인 56,000원 · 후기 1개</li><li><a href="/theme/jigu-daegu-20">잉카</a> · 지구별 방탈출 대구점 · 난이도 4 · 공포도 0 · 80분 · 2인 56,000원 · 후기 1개</li><li><a href="/theme/seoulescape-daegu-39">카지노</a> · 서울이스케이프룸 대구 동성로점 · 난이도 4 · 75분 · 2인 54,000원 · 후기 1개</li><li><a href="/theme/roomsa-daegu-dongseongro2-269">금 나와라 뚝딱</a> · 룸즈에이 동성로2호점 · 난이도 4 · 120분 · 2인 48,000원</li><li><a href="/theme/escapers-daegu-iUKQ4dMUnzXq5V6Uhl6kThajx60ZLJp3BZ9EA7LX">끝까지 간다</a> · 이스케이퍼스 대구 동성로점 · 난이도 5 · 75분 · 2인 50,000원</li></ul><h2>부담 없는 가격의 테마</h2><p>2명이 갈 때 1인당 금액이 낮은 테마예요.</p><ul><li><a href="/theme/roomsa-daegu-stage-436">비틀배틀-블루 (BEETLE BATTLE)</a> · 룸즈에이 대구스테이지점 · 공포도 0 · 30분 · 2인 22,000원</li><li><a href="/theme/orangetb-daegu-17">1672</a> · 오렌지티비 대구동성로점 · 난이도 3 · 60분 · 2인 32,000원</li><li><a href="/theme/orangetb-daegu-15">광수대</a> · 오렌지티비 대구동성로점 · 난이도 3 · 60분 · 2인 32,000원</li><li><a href="/theme/orangetb-daegu-13">구해줘홈즈</a> · 오렌지티비 대구동성로점 · 난이도 2 · 60분 · 2인 32,000원</li><li><a href="/theme/orangetb-daegu-20">더 레이븐 : 복수의 시작</a> · 오렌지티비 대구동성로점 · 난이도 1 · 60분 · 2인 32,000원</li></ul><p><a href="/region/daegu">대구 전체 테마와 이번 주 예약 오픈 시간표 보기</a></p><h2>다른 가이드</h2><p><a href="/guide/hongdae">홍대 방탈출 가이드</a> · <a href="/guide/gangnam">강남 방탈출 가이드</a> · <a href="/guide/suwon">수원 방탈출 가이드</a> · <a href="/guide/gwangju">광주 방탈출 가이드</a> · <a href="/guide/geondae">건대 방탈출 가이드</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function keepStatic(dataUrl) {
+  const root = document.getElementById('root');
+  const seo = root && root.querySelector('.seo');
+  if (!seo) return;
+  // 본문이 짧은 앱 전용 주소는 대신 보여 줄 내용이 없음
+  const rich = seo.textContent.trim().length > 200;
+  const textSize = () => root.textContent.trim().length;
+  let dataReady = !dataUrl;
+  let cover = null;
+  let failed = false;
+  let scrolled = 0;
+
+  if (dataUrl) {
+    window.__bangttoSite = fetch(`${dataUrl}?t=${Math.floor(Date.now() / 600000)}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
+    window.__bangttoSite.then(() => {
+      dataReady = true;
+    });
+  }
+  seo.addEventListener('scroll', () => (scrolled = seo.scrollTop), { passive: true });
+
+  const putCover = () => {
+    const top = scrolled;
+    cover = document.createElement('div');
+    cover.style.cssText = 'position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;z-index:2147483646';
+    cover.append(seo);
+    document.body.append(cover);
+    seo.scrollTop = top;
+    root.style.visibility = 'hidden';
+  };
+
+  // 읽던 구획의 제목을 앱 화면에서 찾아 같은 높이로 맞춤
+  const keepPlace = () => {
+    const titles = [...seo.querySelectorAll('h1,h2,h3')].filter((title) => title.getBoundingClientRect().top < innerHeight / 2);
+    const title = titles.at(-1);
+    const same = title && [...root.querySelectorAll('h1,h2,h3')].find((node) => node.textContent.trim() === title.textContent.trim());
+    let scroller = same && same.parentElement;
+    while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+    if (scroller) scroller.scrollTop += same.getBoundingClientRect().top - title.getBoundingClientRect().top;
+  };
+  const takeCover = () => {
+    if (scrolled > 80) keepPlace();
+    root.style.visibility = '';
+    cover.remove();
+    cover = null;
+  };
+
+  // 글자가 더 늘지 않고 집계까지 받았을 때 앱 화면으로 바꿈, 집계가 늦거나 글자가 적은 화면은 잠시 기다린 뒤 바꿈
+  const waitScreen = (began, last, before) => {
+    if (failed) return;
+    const size = textSize();
+    const still = size === last ? before + 1 : 0;
+    const filled = size >= 40 && still > 0 && (dataReady || Date.now() - began > 1200);
+    if (filled || (size > 0 && still > 50)) takeCover();
+    else setTimeout(waitScreen, 80, began, size, still);
+  };
+  // 홈 화면 앱은 시작 그림이 화면을 덮고 있어 본문을 남기지 않음
+  if (rich && navigator.standalone !== true && !matchMedia('(display-mode: standalone)').matches) {
+    const observer = new MutationObserver(() => {
+      if (cover || root.contains(seo)) return;
+      observer.disconnect();
+      putCover();
+      waitScreen(Date.now(), 0, 0);
+    });
+    observer.observe(root, { childList: true });
+  }
+
+  const showNotice = () => {
+    if (!rich) return false;
+    if (failed) return true;
+    failed = true;
+    if (!cover) putCover();
+    const notice = document.createElement('p');
+    notice.style.cssText = 'margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif';
+    notice.innerHTML = '화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a>';
+    cover.prepend(notice);
+    return true;
+  };
+  const check = () => {
+    if (textSize() < 40) showNotice();
+  };
+  window.__bangttoSeoFallback = showNotice;
+  addEventListener(
+    'error',
+    ({ target }) => {
+      if (target && target.tagName === 'SCRIPT' && target.src.includes('/_expo/static/')) setTimeout(check, 2000);
+    },
+    true,
+  );
+  addEventListener('unhandledrejection', ({ reason }) => {
+    if (/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String((reason && reason.message) || reason))) setTimeout(check, 2000);
+  });
+})('/site-data.json')</script>
     <div id="boot-loading" role="progressbar" aria-label="방또 불러오는 중">
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

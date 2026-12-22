@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -82,6 +82,7 @@
       html,
       body {
         height: 100%;
+        margin: 0;
         background: #ffffff;
       }
       /* 화면 전환 시 글자 크기 유지 */
@@ -130,13 +131,33 @@
       html:not(.phone) #root {
         word-break: keep-all;
       }
+      /* 앱 글꼴을 받는 동안 쓰는 기기 글꼴의 한글 폭을 앱 글꼴에 맞춤 */
+      @font-face {
+        font-family: 'Noto Sized';
+        src: local('Noto Sans KR'), local('NotoSansKR-Regular'), local('Noto Sans CJK KR'), local('NotoSansCJKkr-Regular');
+        size-adjust: 93.5%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 84.9%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      /* 한글 사이 가운뎃점을 넓게 그리는 글꼴 대신 사용 */
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 115%;
+        unicode-range: U+B7;
+      }
       /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
       .seo {
         flex: 1;
         overflow: auto;
         background: #ffffff;
         color: #16202b;
-        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-family: 'Pretendard Variable', Pretendard, 'Noto Sized', 'Malgun Sized', sans-serif;
         font-size: 15px;
         line-height: 1.65;
         word-break: keep-all;
@@ -231,6 +252,8 @@
       .seo-poster {
         max-width: 100%;
         height: auto;
+        aspect-ratio: 5 / 7;
+        object-fit: cover;
       }
       @media (min-width: 600px) {
         #root {
@@ -349,16 +372,104 @@
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/region/hongdae">홍대 방탈출</a> › <a href="/store/bitphobia-hongdae">비트포비아 던전 홍대던전</a> › <span aria-current="page">오늘 나는</span></nav><h1>오늘 나는</h1><img class="seo-poster" src="https://wsrv.nl/?url=https%3A%2F%2Fxdungeon.net%2Ffile%2Ftheme%2F3%2F3_8186075995.png&amp;w=1080&amp;we&amp;output=jpg&amp;q=82" alt="오늘 나는 포스터" width="300" height="420" fetchpriority="high" /><p>홍대 · <a href="/store/bitphobia-hongdae">비트포비아 던전 홍대던전</a> · 드라마·서사</p><ul><li>예약 가능 인원 2~6명</li><li>60분</li><li>난이도 3/5</li><li>가격 2인 52,000원 · 3인 78,000원 · 4인 104,000원 · 5인 130,000원 · 6인 156,000원</li></ul><p>주소 서울 마포구 독막로3길 30, B2</p><p>최종 업데이트 2026-12-22 · 방또</p><h2>예약 안내</h2><p>매일 13:00에 6일 뒤 날짜 오픈</p><p><a href="https://xdungeon.net/layout/res/home.php?go=rev.main&amp;s_zizum=3" rel="noopener">매장 공식 예약 페이지</a></p><h2>예약이 차는 때</h2><p><strong>첫날 이후에 찬 회차의 절반은 플레이 1.8일 전보다 일찍 찼어요.</strong></p><p>최근 2주에 예약이 열린 56회차 가운데 10회차(18%)가 하루 안에 찼어요. 홍대 전체로는 38%예요.</p><p>토·일 회차는 1.9일 전, 평일 회차는 1일 전이 기준이라 주말이 먼저 차요.</p><p>홍대 기준(2일 전)과 비슷한 속도로 차요.</p><table><caption>회차가 플레이 며칠 전에 찼는지</caption><thead><tr><th scope="col">당일</th><th scope="col">1~2일 전</th><th scope="col">3~6일 전</th><th scope="col">1주 전</th><th scope="col">2주 이상 전</th></tr></thead><tbody><tr><th scope="row">25%</th><td>37%</td><td>38%</td><td>0%</td><td>0%</td></tr></tbody></table><table><caption>시간대별로 보통 차는 때</caption><thead><tr><th scope="col">오후</th><th scope="col">저녁</th><th scope="col">밤</th></tr></thead><tbody><tr><th scope="row">1.9일 전</th><td>1.3일 전</td><td>1.5일 전</td></tr></tbody></table><p>11월 24일~12월 21일에 플레이한 회차 중 오픈 첫날 이후 마감 84개 기준 · <a href="/guide/how-we-collect">집계 기준</a></p><h2>앞으로 2주 예약 현황</h2><p>가장 많이 찬 날은 12월 25일(금)로 10회차 중 8회차가 마감이에요. 남은 회차는 모두 39개이고, 주말·공휴일 중에는 12월 27일(일)에 10개로 가장 많아요.</p><table><caption>날짜별 회차와 마감 (12월 22일 13:04 기준)</caption><thead><tr><th scope="col">플레이 날짜</th><th scope="col">전체</th><th scope="col">마감</th><th scope="col">남은 회차</th></tr></thead><tbody><tr><th scope="row">12월 22일(화)</th><td>8</td><td>2 (25%)</td><td>6</td></tr><tr><th scope="row">12월 23일(수)</th><td>9</td><td>1 (11%)</td><td>8</td></tr><tr><th scope="row">12월 24일(목)</th><td>9</td><td>3 (33%)</td><td>6</td></tr><tr><th scope="row">12월 25일(금) 성탄절</th><td>10</td><td>8 (80%)</td><td>2</td></tr><tr><th scope="row">12월 26일(토)</th><td>10</td><td>3 (30%)</td><td>7</td></tr><tr><th scope="row">12월 27일(일)</th><td>10</td><td>0 (0%)</td><td>10</td></tr></tbody></table><h2>최근 빈자리 기록</h2><p>최근 4주 동안 마감됐다가 다시 열린 회차 32개를 방또가 기록했어요.</p><p>이틀 전부터 당일까지 다시 열린 회차는 23개(72%)예요. 이 중 6개는 플레이 당일에 나왔어요.</p><table><caption>플레이 며칠 전에 열렸는지</caption><thead><tr><th>당일</th><th>1~2일 전</th><th>3일 이상 전</th></tr></thead><tbody><tr><td>6</td><td>17</td><td>9</td></tr></tbody></table><table><caption>플레이 요일별 회차</caption><thead><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead><tbody><tr><td>12</td><td>5</td><td>3</td><td>1</td><td>2</td><td>4</td><td>5</td></tr></tbody></table><table><caption>플레이 시간대별 회차</caption><thead><tr><th>오전</th><th>오후</th><th>저녁</th><th>밤</th></tr></thead><tbody><tr><td>6</td><td>11</td><td>7</td><td>8</td></tr></tbody></table><h3>최근 다시 열린 회차</h3><ul><li>12월 25일(금) 11:50 회차 · 12월 22일(화) 00:00에 열림 · 3일 전</li><li>12월 22일(화) 14:50 회차 · 12월 21일(월) 18:17에 열림 · 1일 전</li><li>12월 22일(화) 16:10 회차 · 12월 21일(월) 17:07에 열림 · 1일 전</li></ul><p><a href="/guide/how-we-collect">빈자리 기록 집계 기준 보기</a></p><h2>인원별 요금</h2><table><caption>오늘 나는 인원별 요금</caption><thead><tr><th scope="col">인원</th><th scope="col">총액</th><th scope="col">1인당</th></tr></thead><tbody><tr><th scope="row">2명</th><td>52,000원</td><td>26,000원</td></tr><tr><th scope="row">3명</th><td>78,000원</td><td>26,000원</td></tr><tr><th scope="row">4명</th><td>104,000원</td><td>26,000원</td></tr><tr><th scope="row">5명</th><td>130,000원</td><td>26,000원</td></tr><tr><th scope="row">6명</th><td>156,000원</td><td>26,000원</td></tr></tbody></table><p><a href="https://xdungeon.net/layout/res/home.php?go=theme.list" rel="noopener">비트포비아 던전 홍대던전 공식 페이지에서 테마 소개 보기</a></p><h2>비트포비아 던전 홍대던전 다른 테마와 비교</h2><table><caption>테마별 조건과 최근 4주 예약 기록</caption><thead><tr><th scope="col">테마</th><th scope="col">조건</th><th scope="col">예약과 후기</th></tr></thead><tbody><tr><th scope="row"><a href="/theme/bitphobia-hongdae-13">꿈의 공장</a></th><td>2~6명 · 60분 · 난이도 3 · 2인이면 1인당 26,000원</td><td>보통 1.9일 전 마감 · 앞으로 7일 36% 참 · 4주 빈자리 34회차</td></tr><tr><th scope="row"><a href="/theme/bitphobia-hongdae-15">사라진 보물 : 대저택의 비밀</a></th><td>2~6명 · 60분 · 난이도 3 · 2인이면 1인당 26,000원</td><td>보통 1.8일 전 마감 · 앞으로 7일 50% 참 · 4주 빈자리 38회차</td></tr><tr><th scope="row">오늘 나는 (지금 보는 테마)</th><td>2~6명 · 60분 · 난이도 3 · 2인이면 1인당 26,000원</td><td>보통 1.8일 전 마감 · 앞으로 7일 30% 참 · 4주 빈자리 32회차</td></tr><tr><th scope="row"><a href="/theme/bitphobia-hongdae-14">날씨의 신</a></th><td>2~6명 · 60분 · 난이도 3 · 2인이면 1인당 26,000원</td><td>보통 1.4일 전 마감 · 앞으로 7일 38% 참 · 4주 빈자리 39회차</td></tr></tbody></table><h2>가까운 매장의 비슷한 테마</h2><p>장르·난이도·플레이 시간이 비슷한 테마를 가까운 매장마다 하나씩 골랐어요. 거리는 직선거리예요.</p><ul><li><a href="/theme/ledasquare-hongdae-6">아바타 [아득히 바라던 타오름에 대하여]</a> (레다스퀘어) · 250m · 드라마·감성 · 난이도 3 · 75분 · 2인 129,000원</li><li><a href="/theme/escapers-hongdae2-load">만약, 당신이 길을 잃었다면</a> (이스케이퍼스 홍대 2호점) · 350m · 드라마·감성 · 난이도 3 · 90분 · 2인 46,000원</li><li><a href="/theme/keyescape-hongdae-23">고백</a> (키이스케이프 홍대점) · 300m · 드라마·감성 · 난이도 5 · 85분 · 2인 58,000원</li><li><a href="/theme/oasismuseum-hongdae-5">미씽 삭스 미스터리</a> (오아시스 뮤지엄 홍대점) · 250m · 모험·액션 · 난이도 3 · 65분 · 2인 56,000원</li><li><a href="/theme/deepthinker-hongdae-ongyi">옹이의 꿈</a> (딥띵커 홍대점) · 300m · 판타지 · 난이도 3 · 65분 · 2인 52,000원</li><li><a href="/theme/zeroworld-hongdae-36">사랑...하는...감?</a> (제로월드 홍대점) · 400m · 코믹 · 난이도 3.5 · 60분 · 2인 46,000원</li></ul><p><a href="/region/hongdae">홍대 방탈출 더 보기</a> · <a href="/genre/drama">드라마·감성 방탈출</a> · <a href="/themes">다른 방탈출 테마 찾기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
-function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
-function check(){if((root.innerText||'').trim().length<40)show()}
-window.__bangttoSeoFallback=show;
-addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&String(t.src).indexOf('/_expo/static/')>=0)setTimeout(check,2000)},true);
-addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String(r&&r.message||r)))setTimeout(check,2000)})})();</script>
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/region/hongdae">홍대 방탈출</a> › <a href="/store/bitphobia-hongdae">비트포비아 던전 홍대던전</a> › <span aria-current="page">오늘 나는</span></nav><h1>오늘 나는</h1><img class="seo-poster" src="https://wsrv.nl/?url=https%3A%2F%2Fxdungeon.net%2Ffile%2Ftheme%2F3%2F3_8186075995.png&amp;w=1080&amp;we&amp;output=jpg&amp;q=82" alt="오늘 나는 포스터" width="300" height="420" fetchpriority="high" /><p>홍대 · <a href="/store/bitphobia-hongdae">비트포비아 던전 홍대던전</a> · 드라마·서사</p><ul><li>예약 가능 인원 2~6명</li><li>60분</li><li>난이도 3/5</li><li>가격 2인 52,000원 · 3인 78,000원 · 4인 104,000원 · 5인 130,000원 · 6인 156,000원</li></ul><p>주소 서울 마포구 독막로3길 30, B2</p><p>최종 업데이트 2026-12-22 · 방또</p><h2>예약 안내</h2><p>매일 13:00에 6일 뒤 날짜 오픈</p><p><a href="https://xdungeon.net/layout/res/home.php?go=rev.main&amp;s_zizum=3" rel="noopener">매장 공식 예약 페이지</a></p><h2>예약이 차는 때</h2><p><strong>첫날 이후에 찬 회차의 절반은 플레이 1.8일 전보다 일찍 찼어요.</strong></p><p>최근 2주에 예약이 열린 53회차 가운데 9회차(17%)가 하루 안에 찼어요. 홍대 전체로는 40%예요.</p><p>토·일 회차는 1.9일 전, 평일 회차는 1일 전이 기준이라 주말이 먼저 차요.</p><p>첫날을 넘긴 회차만 보면 홍대 기준(2일 전)과 비슷한 때에 차요.</p><table><caption>회차가 플레이 며칠 전에 찼는지</caption><thead><tr><th scope="col">당일</th><th scope="col">1~2일 전</th><th scope="col">3~6일 전</th><th scope="col">1주 전</th><th scope="col">2주 이상 전</th></tr></thead><tbody><tr><th scope="row">25%</th><td>37%</td><td>38%</td><td>0%</td><td>0%</td></tr></tbody></table><table><caption>시간대별로 보통 차는 때</caption><thead><tr><th scope="col">오후</th><th scope="col">저녁</th><th scope="col">밤</th></tr></thead><tbody><tr><th scope="row">1.9일 전</th><td>1.3일 전</td><td>1.5일 전</td></tr></tbody></table><p>11월 24일~12월 21일에 플레이한 회차 중 오픈 첫날 이후 마감 84개 기준 · <a href="/guide/how-we-collect">집계 기준</a></p><h2>날짜별 예약 현황</h2><p>가장 많이 찬 날은 12월 25일(금)로 10회차 중 7회차가 마감이에요. 남은 회차는 모두 45개이고, 주말·공휴일 중에는 12월 27일(일)에 10개로 가장 많아요.</p><table><caption>날짜별 회차와 마감 (12월 22일 16:46 기준)</caption><thead><tr><th scope="col">플레이 날짜</th><th scope="col">전체</th><th scope="col">마감</th><th scope="col">남은 회차</th></tr></thead><tbody><tr><th scope="row">12월 22일(화)</th><td>5</td><td>0 (0%)</td><td>5</td></tr><tr><th scope="row">12월 23일(수)</th><td>9</td><td>1 (11%)</td><td>8</td></tr><tr><th scope="row">12월 24일(목)</th><td>9</td><td>4 (44%)</td><td>5</td></tr><tr><th scope="row">12월 25일(금) 성탄절</th><td>10</td><td>7 (70%)</td><td>3</td></tr><tr><th scope="row">12월 26일(토)</th><td>10</td><td>3 (30%)</td><td>7</td></tr><tr><th scope="row">12월 27일(일)</th><td>10</td><td>0 (0%)</td><td>10</td></tr><tr><th scope="row">12월 28일(월)</th><td>9</td><td>2 (22%)</td><td>7</td></tr></tbody></table><h2>최근 빈자리 기록</h2><p>최근 4주 동안 마감됐다가 다시 열린 회차 34개를 방또가 기록했어요.</p><p>이틀 전부터 당일까지 다시 열린 회차는 24개(71%)예요. 이 중 6개는 플레이 당일에 나왔어요.</p><table><caption>플레이 며칠 전에 열렸는지</caption><thead><tr><th>당일</th><th>1~2일 전</th><th>3일 이상 전</th></tr></thead><tbody><tr><td>6</td><td>18</td><td>10</td></tr></tbody></table><table><caption>플레이 요일별 회차</caption><thead><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead><tbody><tr><td>12</td><td>5</td><td>3</td><td>1</td><td>3</td><td>5</td><td>5</td></tr></tbody></table><table><caption>플레이 시간대별 회차</caption><thead><tr><th>오전</th><th>오후</th><th>저녁</th><th>밤</th></tr></thead><tbody><tr><td>6</td><td>11</td><td>9</td><td>8</td></tr></tbody></table><h3>최근 다시 열린 회차</h3><ul><li>12월 24일(목) 20:10 회차 · 12월 22일(화) 13:59에 열림 · 2일 전</li><li>12월 25일(금) 19:50 회차 · 12월 22일(화) 13:36에 열림 · 3일 전</li><li>12월 25일(금) 11:50 회차 · 12월 22일(화) 00:00에 열림 · 3일 전</li></ul><p><a href="/guide/how-we-collect">빈자리 기록 집계 기준 보기</a></p><h2>인원별 요금</h2><table><caption>오늘 나는 인원별 요금</caption><thead><tr><th scope="col">인원</th><th scope="col">총액</th><th scope="col">1인당</th></tr></thead><tbody><tr><th scope="row">2명</th><td>52,000원</td><td>26,000원</td></tr><tr><th scope="row">3명</th><td>78,000원</td><td>26,000원</td></tr><tr><th scope="row">4명</th><td>104,000원</td><td>26,000원</td></tr><tr><th scope="row">5명</th><td>130,000원</td><td>26,000원</td></tr><tr><th scope="row">6명</th><td>156,000원</td><td>26,000원</td></tr></tbody></table><p><a href="https://xdungeon.net/layout/res/home.php?go=theme.list" rel="noopener">비트포비아 던전 홍대던전 공식 페이지에서 테마 소개 보기</a></p><h2>비트포비아 던전 홍대던전 다른 테마와 비교</h2><table><caption>테마별 조건과 최근 4주 예약 기록</caption><thead><tr><th scope="col">테마</th><th scope="col">조건</th><th scope="col">예약과 후기</th></tr></thead><tbody><tr><th scope="row"><a href="/theme/bitphobia-hongdae-13">꿈의 공장</a></th><td>2~6명 · 60분 · 난이도 3 · 2인이면 1인당 26,000원</td><td>보통 1.9일 전 마감 · 앞으로 7일 34% 참 · 4주 빈자리 34회차</td></tr><tr><th scope="row"><a href="/theme/bitphobia-hongdae-15">사라진 보물 : 대저택의 비밀</a></th><td>2~6명 · 60분 · 난이도 3 · 2인이면 1인당 26,000원</td><td>보통 1.8일 전 마감 · 앞으로 7일 40% 참 · 4주 빈자리 40회차</td></tr><tr><th scope="row">오늘 나는 (지금 보는 테마)</th><td>2~6명 · 60분 · 난이도 3 · 2인이면 1인당 26,000원</td><td>보통 1.8일 전 마감 · 앞으로 7일 27% 참 · 4주 빈자리 34회차</td></tr><tr><th scope="row"><a href="/theme/bitphobia-hongdae-14">날씨의 신</a></th><td>2~6명 · 60분 · 난이도 3 · 2인이면 1인당 26,000원</td><td>보통 1.4일 전 마감 · 앞으로 7일 34% 참 · 4주 빈자리 39회차</td></tr></tbody></table><h2>가까운 매장의 비슷한 테마</h2><p>장르·난이도·플레이 시간이 비슷한 테마를 가까운 매장마다 하나씩 골랐어요. 거리는 직선거리예요.</p><ul><li><a href="/theme/ledasquare-hongdae-6">아바타 [아득히 바라던 타오름에 대하여]</a> (레다스퀘어) · 250m · 드라마·감성 · 난이도 3 · 75분 · 2인 129,000원</li><li><a href="/theme/escapers-hongdae2-load">만약, 당신이 길을 잃었다면</a> (이스케이퍼스 홍대 2호점) · 350m · 드라마·감성 · 난이도 3 · 90분 · 2인 46,000원</li><li><a href="/theme/keyescape-hongdae-23">고백</a> (키이스케이프 홍대점) · 300m · 드라마·감성 · 난이도 5 · 85분 · 2인 58,000원</li><li><a href="/theme/oasismuseum-hongdae-5">미씽 삭스 미스터리</a> (오아시스 뮤지엄 홍대점) · 250m · 모험·액션 · 난이도 3 · 65분 · 2인 56,000원</li><li><a href="/theme/deepthinker-hongdae-ongyi">옹이의 꿈</a> (딥띵커 홍대점) · 300m · 판타지 · 난이도 3 · 65분 · 2인 52,000원</li><li><a href="/theme/zeroworld-hongdae-36">사랑...하는...감?</a> (제로월드 홍대점) · 400m · 코믹 · 난이도 3.5 · 60분 · 2인 46,000원</li></ul><p><a href="/region/hongdae">홍대 방탈출 더 보기</a> · <a href="/genre/drama">드라마·감성 방탈출</a> · <a href="/themes">다른 방탈출 테마 찾기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function keepStatic(dataUrl) {
+  const root = document.getElementById('root');
+  const seo = root && root.querySelector('.seo');
+  if (!seo) return;
+  // 본문이 짧은 앱 전용 주소는 대신 보여 줄 내용이 없음
+  const rich = seo.textContent.trim().length > 200;
+  const textSize = () => root.textContent.trim().length;
+  let dataReady = !dataUrl;
+  let cover = null;
+  let failed = false;
+  let scrolled = 0;
+
+  if (dataUrl) {
+    window.__bangttoSite = fetch(`${dataUrl}?t=${Math.floor(Date.now() / 600000)}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
+    window.__bangttoSite.then(() => {
+      dataReady = true;
+    });
+  }
+  seo.addEventListener('scroll', () => (scrolled = seo.scrollTop), { passive: true });
+
+  const putCover = () => {
+    const top = scrolled;
+    cover = document.createElement('div');
+    cover.style.cssText = 'position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;z-index:2147483646';
+    cover.append(seo);
+    document.body.append(cover);
+    seo.scrollTop = top;
+    root.style.visibility = 'hidden';
+  };
+
+  // 읽던 구획의 제목을 앱 화면에서 찾아 같은 높이로 맞춤
+  const keepPlace = () => {
+    const titles = [...seo.querySelectorAll('h1,h2,h3')].filter((title) => title.getBoundingClientRect().top < innerHeight / 2);
+    const title = titles.at(-1);
+    const same = title && [...root.querySelectorAll('h1,h2,h3')].find((node) => node.textContent.trim() === title.textContent.trim());
+    let scroller = same && same.parentElement;
+    while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+    if (scroller) scroller.scrollTop += same.getBoundingClientRect().top - title.getBoundingClientRect().top;
+  };
+  const takeCover = () => {
+    if (scrolled > 80) keepPlace();
+    root.style.visibility = '';
+    cover.remove();
+    cover = null;
+  };
+
+  // 글자가 더 늘지 않고 집계까지 받았을 때 앱 화면으로 바꿈, 집계가 늦거나 글자가 적은 화면은 잠시 기다린 뒤 바꿈
+  const waitScreen = (began, last, before) => {
+    if (failed) return;
+    const size = textSize();
+    const still = size === last ? before + 1 : 0;
+    const filled = size >= 40 && still > 0 && (dataReady || Date.now() - began > 1200);
+    if (filled || (size > 0 && still > 50)) takeCover();
+    else setTimeout(waitScreen, 80, began, size, still);
+  };
+  // 홈 화면 앱은 시작 그림이 화면을 덮고 있어 본문을 남기지 않음
+  if (rich && navigator.standalone !== true && !matchMedia('(display-mode: standalone)').matches) {
+    const observer = new MutationObserver(() => {
+      if (cover || root.contains(seo)) return;
+      observer.disconnect();
+      putCover();
+      waitScreen(Date.now(), 0, 0);
+    });
+    observer.observe(root, { childList: true });
+  }
+
+  const showNotice = () => {
+    if (!rich) return false;
+    if (failed) return true;
+    failed = true;
+    if (!cover) putCover();
+    const notice = document.createElement('p');
+    notice.style.cssText = 'margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif';
+    notice.innerHTML = '화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a>';
+    cover.prepend(notice);
+    return true;
+  };
+  const check = () => {
+    if (textSize() < 40) showNotice();
+  };
+  window.__bangttoSeoFallback = showNotice;
+  addEventListener(
+    'error',
+    ({ target }) => {
+      if (target && target.tagName === 'SCRIPT' && target.src.includes('/_expo/static/')) setTimeout(check, 2000);
+    },
+    true,
+  );
+  addEventListener('unhandledrejection', ({ reason }) => {
+    if (/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String((reason && reason.message) || reason))) setTimeout(check, 2000);
+  });
+})('/site-data.json')</script>
     <div id="boot-loading" role="progressbar" aria-label="방또 불러오는 중">
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

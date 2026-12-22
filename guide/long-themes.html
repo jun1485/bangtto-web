@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -13,14 +13,14 @@
     <meta name="referrer" content="no-referrer" />
     <title>90분 이상 긴 방탈출 테마 고르는 법 | 방또</title>
     <!-- 검색 결과·공유 미리보기 기본 정보 -->
-    <meta data-rh="true" name="description" content="플레이 시간 90분 이상인 테마 64개의 가격과 난이도, 많은 지역과 브랜드를 살피고, 긴 테마를 예약할 때 볼 인원 조건과 하루 일정, 식사와 체력 계획을 정리했어요." />
+    <meta data-rh="true" name="description" content="플레이 시간 90분 이상인 테마 63개의 가격과 난이도, 많은 지역과 브랜드를 살피고, 긴 테마를 예약할 때 볼 인원 조건과 하루 일정, 식사와 체력 계획을 정리했어요." />
     <meta data-rh="true" name="robots" content="index,follow,max-image-preview:large" />
     <meta property="og:type" content="article" />
     <meta property="article:published_time" content="2026-12-01" />
     <meta property="article:modified_time" content="2026-12-22" />
     <meta property="og:site_name" content="방또" />
     <meta data-rh="true" property="og:title" content="90분 이상 긴 방탈출 테마 고르는 법 | 방또" />
-    <meta data-rh="true" property="og:description" content="플레이 시간 90분 이상인 테마 64개의 가격과 난이도, 많은 지역과 브랜드를 살피고, 긴 테마를 예약할 때 볼 인원 조건과 하루 일정, 식사와 체력 계획을 정리했어요." />
+    <meta data-rh="true" property="og:description" content="플레이 시간 90분 이상인 테마 63개의 가격과 난이도, 많은 지역과 브랜드를 살피고, 긴 테마를 예약할 때 볼 인원 조건과 하루 일정, 식사와 체력 계획을 정리했어요." />
     <meta data-rh="true" property="og:image" content="https://bangtto.com/og-image.png?v=20261106" />
     <meta data-rh="true" property="og:image:width" content="1200" />
     <meta data-rh="true" property="og:image:height" content="630" />
@@ -28,7 +28,7 @@
     <meta property="og:locale" content="ko_KR" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta data-rh="true" name="twitter:title" content="90분 이상 긴 방탈출 테마 고르는 법 | 방또" />
-    <meta data-rh="true" name="twitter:description" content="플레이 시간 90분 이상인 테마 64개의 가격과 난이도, 많은 지역과 브랜드를 살피고, 긴 테마를 예약할 때 볼 인원 조건과 하루 일정, 식사와 체력 계획을 정리했어요." />
+    <meta data-rh="true" name="twitter:description" content="플레이 시간 90분 이상인 테마 63개의 가격과 난이도, 많은 지역과 브랜드를 살피고, 긴 테마를 예약할 때 볼 인원 조건과 하루 일정, 식사와 체력 계획을 정리했어요." />
     <meta data-rh="true" name="twitter:image" content="https://bangtto.com/og-image.png?v=20261106" />
     <!-- 홈 화면에 추가한 웹 앱 설정, 아이폰 웹 알림은 홈 화면 앱에서만 동작 -->
     <link rel="manifest" href="/manifest.json" />
@@ -86,6 +86,7 @@
       html,
       body {
         height: 100%;
+        margin: 0;
         background: #ffffff;
       }
       /* 화면 전환 시 글자 크기 유지 */
@@ -134,13 +135,33 @@
       html:not(.phone) #root {
         word-break: keep-all;
       }
+      /* 앱 글꼴을 받는 동안 쓰는 기기 글꼴의 한글 폭을 앱 글꼴에 맞춤 */
+      @font-face {
+        font-family: 'Noto Sized';
+        src: local('Noto Sans KR'), local('NotoSansKR-Regular'), local('Noto Sans CJK KR'), local('NotoSansCJKkr-Regular');
+        size-adjust: 93.5%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 84.9%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      /* 한글 사이 가운뎃점을 넓게 그리는 글꼴 대신 사용 */
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 115%;
+        unicode-range: U+B7;
+      }
       /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
       .seo {
         flex: 1;
         overflow: auto;
         background: #ffffff;
         color: #16202b;
-        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-family: 'Pretendard Variable', Pretendard, 'Noto Sized', 'Malgun Sized', sans-serif;
         font-size: 15px;
         line-height: 1.65;
         word-break: keep-all;
@@ -235,6 +256,8 @@
       .seo-poster {
         max-width: 100%;
         height: auto;
+        aspect-ratio: 5 / 7;
+        object-fit: cover;
       }
       @media (min-width: 600px) {
         #root {
@@ -341,7 +364,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1289246991166233" crossorigin="anonymous"></script>
   <link rel="icon" href="/favicon.ico"/>    <link data-rh="true" rel="canonical" href="https://bangtto.com/guide/long-themes" />
     <meta data-rh="true" property="og:url" content="https://bangtto.com/guide/long-themes" />
-    <script data-seo-url="https://bangtto.com/guide/long-themes" type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"90분 이상 긴 방탈출 테마 고르는 법","description":"플레이 시간 90분 이상인 테마 64개의 가격과 난이도, 많은 지역과 브랜드를 살피고, 긴 테마를 예약할 때 볼 인원 조건과 하루 일정, 식사와 체력 계획을 정리했어요.","url":"https://bangtto.com/guide/long-themes","mainEntityOfPage":"https://bangtto.com/guide/long-themes","image":"https://bangtto.com/og-image.png?v=20261106","inLanguage":"ko-KR","datePublished":"2026-12-01","dateModified":"2026-12-22","author":{"@type":"Organization","name":"방또 운영팀","url":"https://bangtto.com/about"},"publisher":{"@type":"Organization","@id":"https://bangtto.com/#organization","name":"방또","url":"https://bangtto.com/","logo":"https://bangtto.com/icon-512.png"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"방또","item":"https://bangtto.com/"},{"@type":"ListItem","position":2,"name":"방탈출 가이드","item":"https://bangtto.com/guide"},{"@type":"ListItem","position":3,"name":"90분 이상 긴 방탈출 테마 고르는 법","item":"https://bangtto.com/guide/long-themes"}]}]</script>
+    <script data-seo-url="https://bangtto.com/guide/long-themes" type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"90분 이상 긴 방탈출 테마 고르는 법","description":"플레이 시간 90분 이상인 테마 63개의 가격과 난이도, 많은 지역과 브랜드를 살피고, 긴 테마를 예약할 때 볼 인원 조건과 하루 일정, 식사와 체력 계획을 정리했어요.","url":"https://bangtto.com/guide/long-themes","mainEntityOfPage":"https://bangtto.com/guide/long-themes","image":"https://bangtto.com/og-image.png?v=20261106","inLanguage":"ko-KR","datePublished":"2026-12-01","dateModified":"2026-12-22","author":{"@type":"Organization","name":"방또 운영팀","url":"https://bangtto.com/about"},"publisher":{"@type":"Organization","@id":"https://bangtto.com/#organization","name":"방또","url":"https://bangtto.com/","logo":"https://bangtto.com/icon-512.png"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"방또","item":"https://bangtto.com/"},{"@type":"ListItem","position":2,"name":"방탈출 가이드","item":"https://bangtto.com/guide"},{"@type":"ListItem","position":3,"name":"90분 이상 긴 방탈출 테마 고르는 법","item":"https://bangtto.com/guide/long-themes"}]}]</script>
   </head>
 
   <body>
@@ -354,16 +377,104 @@
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/guide">방탈출 가이드</a> › <span aria-current="page">90분 이상 긴 방탈출 테마 고르는 법</span></nav><h1>90분 이상 긴 방탈출 테마 고르는 법</h1><p>플레이 시간 90분 이상인 테마 64개의 가격과 난이도, 많은 지역과 브랜드를 살피고, 긴 테마를 예약할 때 볼 인원 조건과 하루 일정, 식사와 체력 계획을 정리했어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-12-01 · 최종 업데이트 2026-12-22</p><section><h2>90분 이상은 전체의 3.5%예요</h2><p>플레이 시간이 공개된 1,806개 테마 가운데 1,197개가 딱 60분이에요. 2026년 11월 말 방또 집계 기준으로 90분 이상인 테마는 64개, 전체의 3.5%예요. 이 64개가 매장 48곳에 흩어져 있고, 두 개 이상 가진 매장은 12곳뿐이에요.</p><p>구간으로 나누면 90~99분이 32개, 100~119분이 22개, 120분 이상이 10개예요. 90~99분 구간은 한 개를 빼고 모두 90분이고, 100~119분 구간은 22개가 전부 100분이에요. 100분보다 긴 테마는 모두 120분 이상이에요. 긴 테마는 사실상 90분, 100분, 2시간 이상 세 가지로 보면 돼요.</p><p>바로 아래 구간도 알아 두세요. 61~70분은 273개, 71~80분은 197개나 되지만 81~89분은 6개뿐이에요. 80분에서 90분으로 넘어가는 순간 고를 테마가 크게 줄어드니, 90분 이상을 원한다면 지역부터 정하고 찾아야 해요.</p></section><section><h2>시간이 늘면 가격과 난이도는 이렇게 달라져요</h2><p>2인 기준 1인당 금액의 가운데 값은 50분 이하가 20,000원, 51~60분이 22,000원, 71~80분이 27,000원이에요. 90~99분은 28,000원으로 71~80분과 1,000원 차이이고, 100~119분에서 35,000원, 120분 이상에서 40,000원으로 뛰어요. 90분 테마는 늘어난 시간에 비해 값이 덜 오르는 구간인 셈이에요.</p><p>120분 이상은 테마마다 차이가 커요. 둘이 갈 수 있고 가격도 공개된 5개만 봐도 1인당 24,000원부터 79,000원까지 벌어져요. 이 구간은 가운데 값보다 가고 싶은 테마의 가격표를 직접 보는 편이 정확해요. 90분 이상 전체로 보면 2명 가격이 공개된 47개 가운데 21개는 2명 총액이 6만 원 미만이에요.</p><p>난이도의 가운데 값은 70분까지가 3, 71분부터는 4 이상이에요. 90분 이상 가운데 난이도가 공개된 56개를 보면 40개(71%)가 4 이상이고 3 미만은 4개뿐이에요. 긴 테마는 대부분 어려운 테마이기도 하니, 60분짜리 난이도 4를 해 본 뒤에 가는 순서가 좋아요. 공포도는 공개된 27개 가운데 17개가 0이고 3 이상은 1개예요.</p></section><section><h2>어느 지역에 많을까요</h2><p>64개 가운데 35개가 서울에 있어요. 홍대 12개, 강남 10개, 신촌 7개 순이에요. 신촌은 등록된 38개 가운데 7개가 90분 이상이라 비율로는 18%로 높아요. 강남은 60분을 넘는 테마가 92개로 60분 이하 68개보다 많아서, 긴 테마에 익숙해지기 좋은 곳이에요.</p><p>서울 밖에서는 대구가 7개로 가장 많고 광주 4개, 수원·분당·천안이 3개씩이에요. 경기는 모두 합쳐 10개, 부산은 2개, 인천은 부평의 2개예요. 충남은 천안의 3개가 전부예요. 대전에는 한 개도 없어서, 긴 테마를 하려면 다른 도시로 가는 일정을 잡아야 해요.</p><p>90분에는 못 미쳐도 긴 편인 76~89분 테마까지 넓히면 선택지가 늘어요. 이 구간은 전국 101개인데 광주가 20개로 가장 많고 강남 16개, 홍대 11개, 대구 10개, 수원 9개가 뒤를 이어요. 광주는 76분 이상이 24개라 등록된 101개의 넷 중 하나에 가까워요.</p></section><section><h2>브랜드와 장르로 보면</h2><p>브랜드로는 룸즈에이가 5개, 상상의문이 4개예요. 상상의문은 등록된 31개의 플레이 시간 가운데 값이 75분이고 60분 이하는 3개뿐이라, 브랜드 전체가 긴 편이에요. 시간의문은 90분 이상이 1개지만 19개 가운데 14개가 76~89분이에요. 클레버타운, 크라임챔버, 넥스트에디션, 사건발생, 비밀의화원은 90분 이상을 3개씩 갖고 있어요.</p><p>룸즈에이는 110개 가운데 5개라 비율로는 낮아요. 90분 이상 테마가 있는 매장은 강남에 9곳, 홍대에 8곳, 대구에 5곳이에요. 광주는 4곳, 신촌은 3곳이에요. 브랜드 이름보다 지점과 테마 단위로 찾는 편이 정확해요.</p><p>장르 묶음으로는 게임·미션이 12개로 가장 많고 추리 8개, 스릴러 7개, 드라마·감성과 판타지가 6개씩이에요. SF는 등록된 36개 가운데 5개가 90분 이상이라 비율이 높아요. 잠입·탈옥은 5개, 코믹은 4개예요. 공포는 219개 가운데 4개뿐이에요.</p></section><section><h2>가장 긴 테마는 몇 분일까요</h2><p>방또에 등록된 테마 가운데 가장 긴 시간은 180분이에요. 회기·외대 엔터팟의 비공식수사, 고양 에베레스트 이스케이프의 EVEREST, 대구 플러스 이스케이프의 루나빌리지 세 개예요. 3시간이라 이동과 식사까지 넣으면 반나절 일정으로 잡아야 해요.</p><p>150분은 신촌에 두 개 있어요. 클레버타운의 심야성당과 나의신방 신촌점의 플로이드 호텔이에요. 홍대에는 이스케이퍼스 홍대 2호점의 테라포밍마스가 137분, 오아시스 뮤지엄 홍대점의 하이 맥스 (HIGH MAX)가 130분이에요. 2시간 이상인 테마가 두 개씩 있는 지역은 신촌과 홍대, 대구예요.</p><p>딱 120분인 테마는 강남 도어이스케이프 신논현 블루점의 이방인, 대구 룸즈에이 동성로2호점의 금 나와라 뚝딱, 천안 사건발생의 건물주예요. 여기까지가 2시간 이상인 10개예요. 그 아래 100분 테마 22개에는 홍대 크라임챔버의 103호·서울의봄·잔혹동화, 신촌 클레버타운의 가암성당, 부평 어메이즈드 부평3호점의 SHIFT : 고쿄의 하루가 들어 있어요. 플레이 시간은 매장이 바꿀 수 있으니 예약할 때 다시 확인하세요.</p></section><section><h2>100분부터는 인원 조건을 먼저 보세요</h2><p>90분 이상 64개 가운데 49개가 2명 예약을 받아요. 나눠 보면 90~99분 테마는 32개 가운데 31개가 2명부터예요. 그런데 100분 이상 32개에서는 2명이 되는 테마가 18개로 줄고, 14개는 최소 3명부터예요. 그 가운데 6개는 4명 이상이어야 예약할 수 있어요.</p><p>그래서 긴 테마는 테마보다 인원을 먼저 맞춰야 해요. 최대 인원은 6명까지가 26개, 4명까지가 17개, 5명까지가 11개예요. 최대 인원이 4명 이하인 테마가 20개라, 다섯 명이 넘는 일행은 후보가 꽤 줄어요. 혼자 가능 표시가 있는 테마도 12개 있지만, 60분이나 70분 테마를 혼자 해 본 뒤에 고르세요.</p><p>예산도 미리 잡아 두세요. 2명 가격이 공개된 47개의 2명 총액은 가운데 값이 64,000원이고, 10만 원 이상인 테마도 6개 있어요. 2명과 4명 가격이 모두 공개된 36개 가운데 22개는 인원이 늘어도 1인당 금액이 같아서, 여럿이 가도 한 사람 몫이 잘 줄지 않아요. 인원이 정해지면 총액을 사람 수로 나눠 일행에게 미리 알려 주세요.</p></section><section><h2>하루 일정과 식사, 체력</h2><p>플레이 시간에 앞뒤 시간을 더해서 계산하세요. 시작 전 안내와 끝난 뒤 설명까지 치면 100분 테마는 2시간을 넘기기 쉬워요. 뒤에 다른 테마나 약속이 있다면 사이를 넉넉히 비워 두세요. 시작 몇 분 전까지 와야 하는지는 매장 안내를 확인하세요.</p><p>긴 테마는 예약도 먼저 차요. 12월 방또 집계로 60분 이하 테마는 예약이 열린 첫날에 8%만 찼는데 71분 이상 테마는 31%가 찼어요. 가고 싶은 테마가 정해졌다면 테마 화면에서 예약 오픈 알림을 켜 두세요. 인원이 여럿 필요한 테마는 한 명이 빠지면 예약 조건이 안 맞을 수 있으니, 취소 조건도 매장 안내에서 미리 확인하세요.</p><p>끝날 무렵에는 생각보다 지쳐요. 앞에서 힘을 다 쓰면 마지막 30분이 버거워지니, 중간에 한 번 남은 시간을 확인하고 숨을 고르세요. 일행 가운데 체력이 약한 사람의 속도에 맞추고, 아래 다섯 가지를 챙기면 뒷부분까지 집중하기 쉬워요.</p><ul><li>식사는 들어가기 한 시간쯤 전에 가볍게 해요. 배가 고프거나 너무 부르면 뒤쪽에서 집중이 흐려져요.</li><li>들어가기 직전에 화장실을 다녀와요. 도중에 나갈 수 있는지는 매장마다 달라요.</li><li>물을 갖고 들어갈 수 있는지는 시작 전 안내에서 물어봐요. 두 시간 가까이 말을 하면 목이 말라요.</li><li>오래 서 있거나 걷는 테마도 있으니 편한 신발을 신어요.</li><li>하루에 두 테마를 한다면 긴 테마를 먼저 하고, 뒤에는 60분짜리를 둬요.</li></ul></section><h2>다른 가이드</h2><p><a href="/guide/two-players">2인 방탈출 테마 고르는 법</a> · <a href="/guide/group">4명 이상 단체로 방탈출 가는 법</a> · <a href="/guide/solo-play">혼자 방탈출 하기, 1인 예약되는 테마 찾는 법</a> · <a href="/guide/no-fear-themes">무서운 것 못 보는 사람의 방탈출 고르는 법</a> · <a href="/guide/hard-themes">난이도 높은 방탈출 테마에 도전하는 법</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
-function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
-function check(){if((root.innerText||'').trim().length<40)show()}
-window.__bangttoSeoFallback=show;
-addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&String(t.src).indexOf('/_expo/static/')>=0)setTimeout(check,2000)},true);
-addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String(r&&r.message||r)))setTimeout(check,2000)})})();</script>
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/guide">방탈출 가이드</a> › <span aria-current="page">90분 이상 긴 방탈출 테마 고르는 법</span></nav><h1>90분 이상 긴 방탈출 테마 고르는 법</h1><p>플레이 시간 90분 이상인 테마 63개의 가격과 난이도, 많은 지역과 브랜드를 살피고, 긴 테마를 예약할 때 볼 인원 조건과 하루 일정, 식사와 체력 계획을 정리했어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-12-01 · 최종 업데이트 2026-12-22</p><section><h2>90분 이상은 전체의 3.5%예요</h2><p>플레이 시간이 공개된 1,791개 테마 가운데 1,186개가 딱 60분이에요. 2026년 12월 22일 방또 집계 기준으로 90분 이상인 테마는 63개, 전체의 3.5%예요. 이 63개가 매장 48곳에 흩어져 있고, 두 개 이상 가진 매장은 11곳뿐이에요.</p><p>구간으로 나누면 90~99분이 31개, 100~119분이 22개, 120분 이상이 10개예요. 90~99분 구간은 한 개를 빼고 모두 90분이고, 100~119분 구간은 22개가 전부 100분이에요. 100분보다 긴 테마는 모두 120분 이상이에요. 긴 테마는 사실상 90분, 100분, 2시간 이상 세 가지로 보면 돼요.</p><p>바로 아래 구간도 알아 두세요. 61~70분은 269개, 71~80분은 198개나 되지만 81~89분은 6개뿐이에요. 80분에서 90분으로 넘어가는 순간 고를 테마가 크게 줄어드니, 90분 이상을 원한다면 지역부터 정하고 찾아야 해요.</p></section><section><h2>시간이 늘면 가격과 난이도는 이렇게 달라져요</h2><p>2인 기준 1인당 금액의 가운데 값은 50분 이하가 19,500원, 51~60분이 22,000원, 71~80분이 27,000원이에요. 90~99분은 28,000원으로 71~80분과 1,000원 차이이고, 100~119분에서 35,000원, 120분 이상에서 40,000원으로 뛰어요. 90분 테마는 늘어난 시간에 비해 값이 덜 오르는 구간인 셈이에요.</p><p>120분 이상은 테마마다 차이가 커요. 둘이 갈 수 있고 가격도 공개된 5개만 봐도 1인당 24,000원부터 79,000원까지 벌어져요. 이 구간은 가운데 값보다 가고 싶은 테마의 가격표를 직접 보는 편이 정확해요. 90분 이상 전체로 보면 2명 가격이 공개된 47개 가운데 21개는 2명 총액이 6만 원 미만이에요.</p><p>난이도의 가운데 값은 70분까지가 3, 71분부터는 4 이상이에요. 90분 이상 가운데 난이도가 공개된 56개를 보면 40개(71%)가 4 이상이고 3 미만은 4개뿐이에요. 긴 테마는 대부분 어려운 테마이기도 하니, 60분짜리 난이도 4를 해 본 뒤에 가는 순서가 좋아요. 공포도는 공개된 27개 가운데 17개가 0이고 3 이상은 1개예요.</p></section><section><h2>어느 지역에 많을까요</h2><p>63개 가운데 35개가 서울에 있어요. 홍대 12개, 강남 10개, 신촌 7개 순이에요. 신촌은 등록된 38개 가운데 7개가 90분 이상이라 비율로는 18%로 높아요. 강남은 60분을 넘는 테마가 92개로 60분 이하 68개보다 많아서, 긴 테마에 익숙해지기 좋은 곳이에요.</p><p>서울 밖에서는 대구가 7개로 가장 많고 광주 4개, 수원·분당·천안이 3개씩이에요. 경기는 모두 합쳐 9개, 부산은 2개, 인천은 부평의 2개예요. 충남은 천안의 3개가 전부예요. 대전에는 한 개도 없어서, 긴 테마를 하려면 다른 도시로 가는 일정을 잡아야 해요.</p><p>90분에는 못 미쳐도 긴 편인 76~89분 테마까지 넓히면 선택지가 늘어요. 이 구간은 전국 102개인데 광주가 20개로 가장 많고 강남 16개, 홍대 12개, 대구 10개, 수원 9개가 뒤를 이어요. 광주는 76분 이상이 24개라 등록된 100개의 넷 중 하나에 가까워요.</p></section><section><h2>브랜드와 장르로 보면</h2><p>브랜드로는 룸즈에이가 5개, 상상의문이 4개예요. 상상의문은 등록된 31개의 플레이 시간 가운데 값이 75분이고 60분 이하는 3개뿐이라, 브랜드 전체가 긴 편이에요. 시간의문은 90분 이상이 1개지만 19개 가운데 14개가 76~89분이에요. 클레버타운, 크라임챔버, 넥스트에디션, 사건발생, 비밀의화원은 90분 이상을 3개씩 갖고 있어요.</p><p>룸즈에이는 110개 가운데 5개라 비율로는 낮아요. 90분 이상 테마가 있는 매장은 강남에 9곳, 홍대에 8곳, 대구에 5곳이에요. 광주는 4곳, 신촌은 3곳이에요. 브랜드 이름보다 지점과 테마 단위로 찾는 편이 정확해요.</p><p>장르 묶음으로는 게임·미션이 12개로 가장 많고 추리 8개, 스릴러 7개, 드라마·감성과 판타지가 6개씩이에요. SF는 등록된 36개 가운데 5개가 90분 이상이라 비율이 높아요. 잠입·탈옥은 5개, 코믹은 4개예요. 공포는 219개 가운데 4개뿐이에요.</p></section><section><h2>가장 긴 테마는 몇 분일까요</h2><p>방또에 등록된 테마 가운데 가장 긴 시간은 180분이에요. 회기·외대 엔터팟의 비공식수사, 고양 에베레스트 이스케이프의 EVEREST, 대구 플러스 이스케이프의 루나빌리지 세 개예요. 3시간이라 이동과 식사까지 넣으면 반나절 일정으로 잡아야 해요.</p><p>150분은 신촌에 두 개 있어요. 클레버타운의 심야성당과 나의신방 신촌점의 플로이드 호텔이에요. 홍대에는 이스케이퍼스 홍대 2호점의 테라포밍마스가 137분, 오아시스 뮤지엄 홍대점의 하이 맥스 (HIGH MAX)가 130분이에요. 2시간 이상인 테마가 두 개씩 있는 지역은 신촌과 홍대, 대구예요.</p><p>딱 120분인 테마는 강남 도어이스케이프 신논현 블루점의 이방인, 대구 룸즈에이 동성로2호점의 금 나와라 뚝딱, 천안 사건발생의 건물주예요. 여기까지가 2시간 이상인 10개예요. 그 아래 100분 테마 22개에는 홍대 크라임챔버의 103호·서울의봄·잔혹동화, 신촌 클레버타운의 가암성당, 부평 어메이즈드 부평3호점의 SHIFT : 고쿄의 하루가 들어 있어요. 플레이 시간은 매장이 바꿀 수 있으니 예약할 때 다시 확인하세요.</p></section><section><h2>100분부터는 인원 조건을 먼저 보세요</h2><p>90분 이상 63개 가운데 46개가 2명 예약을 받아요. 나눠 보면 90~99분 테마는 31개 가운데 28개가 2명을 받고, 나머지 3개는 최소 인원이 공개되지 않았어요. 그런데 100분 이상 32개에서는 2명이 되는 테마가 18개로 줄고, 14개는 최소 3명부터예요. 그 가운데 6개는 4명 이상이어야 예약할 수 있어요.</p><p>그래서 긴 테마는 테마보다 인원을 먼저 맞춰야 해요. 최대 인원은 6명까지가 26개, 4명까지가 17개, 5명까지가 11개예요. 최대 인원이 4명 이하인 테마가 20개라, 다섯 명이 넘는 일행은 후보가 꽤 줄어요. 혼자 가능 표시가 있는 테마도 12개 있지만, 60분이나 70분 테마를 혼자 해 본 뒤에 고르세요.</p><p>예산도 미리 잡아 두세요. 2명 가격이 공개된 47개의 2명 총액은 가운데 값이 64,000원이고, 10만 원 이상인 테마도 6개 있어요. 2명과 4명 가격이 모두 공개된 36개 가운데 22개는 인원이 늘어도 1인당 금액이 같아서, 여럿이 가도 한 사람 몫이 잘 줄지 않아요. 인원이 정해지면 총액을 사람 수로 나눠 일행에게 미리 알려 주세요.</p></section><section><h2>하루 일정과 식사, 체력</h2><p>플레이 시간에 앞뒤 시간을 더해서 계산하세요. 시작 전 안내와 끝난 뒤 설명까지 치면 100분 테마는 2시간을 넘기기 쉬워요. 뒤에 다른 테마나 약속이 있다면 사이를 넉넉히 비워 두세요. 시작 몇 분 전까지 와야 하는지는 매장 안내를 확인하세요.</p><p>긴 테마는 예약도 먼저 차요. 12월 방또 집계로 60분 이하 테마는 예약이 열린 첫날에 8%만 찼는데 61분 이상 테마는 31%가 찼어요. 가고 싶은 테마가 정해졌다면 테마 화면에서 예약 오픈 알림을 켜 두세요. 인원이 여럿 필요한 테마는 한 명이 빠지면 예약 조건이 안 맞을 수 있으니, 취소 조건도 매장 안내에서 미리 확인하세요.</p><p>끝날 무렵에는 생각보다 지쳐요. 앞에서 힘을 다 쓰면 마지막 30분이 버거워지니, 중간에 한 번 남은 시간을 확인하고 숨을 고르세요. 일행 가운데 체력이 약한 사람의 속도에 맞추고, 아래 다섯 가지를 챙기면 뒷부분까지 집중하기 쉬워요.</p><ul><li>식사는 들어가기 한 시간쯤 전에 가볍게 해요. 배가 고프거나 너무 부르면 뒤쪽에서 집중이 흐려져요.</li><li>들어가기 직전에 화장실을 다녀와요. 도중에 나갈 수 있는지는 매장마다 달라요.</li><li>물을 갖고 들어갈 수 있는지는 시작 전 안내에서 물어봐요. 두 시간 가까이 말을 하면 목이 말라요.</li><li>오래 서 있거나 걷는 테마도 있으니 편한 신발을 신어요.</li><li>하루에 두 테마를 한다면 긴 테마를 먼저 하고, 뒤에는 60분짜리를 둬요.</li></ul></section><h2>다른 가이드</h2><p><a href="/guide/two-players">2인 방탈출 테마 고르는 법</a> · <a href="/guide/group">4명 이상 단체로 방탈출 가는 법</a> · <a href="/guide/solo-play">혼자 방탈출 하기, 1인 예약되는 테마 찾는 법</a> · <a href="/guide/no-fear-themes">무서운 것 못 보는 사람의 방탈출 고르는 법</a> · <a href="/guide/hard-themes">난이도 높은 방탈출 테마에 도전하는 법</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function keepStatic(dataUrl) {
+  const root = document.getElementById('root');
+  const seo = root && root.querySelector('.seo');
+  if (!seo) return;
+  // 본문이 짧은 앱 전용 주소는 대신 보여 줄 내용이 없음
+  const rich = seo.textContent.trim().length > 200;
+  const textSize = () => root.textContent.trim().length;
+  let dataReady = !dataUrl;
+  let cover = null;
+  let failed = false;
+  let scrolled = 0;
+
+  if (dataUrl) {
+    window.__bangttoSite = fetch(`${dataUrl}?t=${Math.floor(Date.now() / 600000)}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
+    window.__bangttoSite.then(() => {
+      dataReady = true;
+    });
+  }
+  seo.addEventListener('scroll', () => (scrolled = seo.scrollTop), { passive: true });
+
+  const putCover = () => {
+    const top = scrolled;
+    cover = document.createElement('div');
+    cover.style.cssText = 'position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;z-index:2147483646';
+    cover.append(seo);
+    document.body.append(cover);
+    seo.scrollTop = top;
+    root.style.visibility = 'hidden';
+  };
+
+  // 읽던 구획의 제목을 앱 화면에서 찾아 같은 높이로 맞춤
+  const keepPlace = () => {
+    const titles = [...seo.querySelectorAll('h1,h2,h3')].filter((title) => title.getBoundingClientRect().top < innerHeight / 2);
+    const title = titles.at(-1);
+    const same = title && [...root.querySelectorAll('h1,h2,h3')].find((node) => node.textContent.trim() === title.textContent.trim());
+    let scroller = same && same.parentElement;
+    while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+    if (scroller) scroller.scrollTop += same.getBoundingClientRect().top - title.getBoundingClientRect().top;
+  };
+  const takeCover = () => {
+    if (scrolled > 80) keepPlace();
+    root.style.visibility = '';
+    cover.remove();
+    cover = null;
+  };
+
+  // 글자가 더 늘지 않고 집계까지 받았을 때 앱 화면으로 바꿈, 집계가 늦거나 글자가 적은 화면은 잠시 기다린 뒤 바꿈
+  const waitScreen = (began, last, before) => {
+    if (failed) return;
+    const size = textSize();
+    const still = size === last ? before + 1 : 0;
+    const filled = size >= 40 && still > 0 && (dataReady || Date.now() - began > 1200);
+    if (filled || (size > 0 && still > 50)) takeCover();
+    else setTimeout(waitScreen, 80, began, size, still);
+  };
+  // 홈 화면 앱은 시작 그림이 화면을 덮고 있어 본문을 남기지 않음
+  if (rich && navigator.standalone !== true && !matchMedia('(display-mode: standalone)').matches) {
+    const observer = new MutationObserver(() => {
+      if (cover || root.contains(seo)) return;
+      observer.disconnect();
+      putCover();
+      waitScreen(Date.now(), 0, 0);
+    });
+    observer.observe(root, { childList: true });
+  }
+
+  const showNotice = () => {
+    if (!rich) return false;
+    if (failed) return true;
+    failed = true;
+    if (!cover) putCover();
+    const notice = document.createElement('p');
+    notice.style.cssText = 'margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif';
+    notice.innerHTML = '화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a>';
+    cover.prepend(notice);
+    return true;
+  };
+  const check = () => {
+    if (textSize() < 40) showNotice();
+  };
+  window.__bangttoSeoFallback = showNotice;
+  addEventListener(
+    'error',
+    ({ target }) => {
+      if (target && target.tagName === 'SCRIPT' && target.src.includes('/_expo/static/')) setTimeout(check, 2000);
+    },
+    true,
+  );
+  addEventListener('unhandledrejection', ({ reason }) => {
+    if (/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String((reason && reason.message) || reason))) setTimeout(check, 2000);
+  });
+})('/site-data.json')</script>
     <div id="boot-loading" role="progressbar" aria-label="방또 불러오는 중">
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

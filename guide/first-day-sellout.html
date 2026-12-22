@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -86,6 +86,7 @@
       html,
       body {
         height: 100%;
+        margin: 0;
         background: #ffffff;
       }
       /* 화면 전환 시 글자 크기 유지 */
@@ -134,13 +135,33 @@
       html:not(.phone) #root {
         word-break: keep-all;
       }
+      /* 앱 글꼴을 받는 동안 쓰는 기기 글꼴의 한글 폭을 앱 글꼴에 맞춤 */
+      @font-face {
+        font-family: 'Noto Sized';
+        src: local('Noto Sans KR'), local('NotoSansKR-Regular'), local('Noto Sans CJK KR'), local('NotoSansCJKkr-Regular');
+        size-adjust: 93.5%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 84.9%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      /* 한글 사이 가운뎃점을 넓게 그리는 글꼴 대신 사용 */
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 115%;
+        unicode-range: U+B7;
+      }
       /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
       .seo {
         flex: 1;
         overflow: auto;
         background: #ffffff;
         color: #16202b;
-        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-family: 'Pretendard Variable', Pretendard, 'Noto Sized', 'Malgun Sized', sans-serif;
         font-size: 15px;
         line-height: 1.65;
         word-break: keep-all;
@@ -235,6 +256,8 @@
       .seo-poster {
         max-width: 100%;
         height: auto;
+        aspect-ratio: 5 / 7;
+        object-fit: cover;
       }
       @media (min-width: 600px) {
         #root {
@@ -354,16 +377,104 @@
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/guide">방탈출 가이드</a> › <span aria-current="page">예약 첫날에 다 차는 방탈출 테마 34개, 무엇이 다를까</span></nav><h1>예약 첫날에 다 차는 방탈출 테마 34개, 무엇이 다를까</h1><p>예약이 열린 지 하루 안에 90% 넘게 찬 테마 34개를 여는 시각 순으로 정리하고, 요금·난이도·플레이 시간이 다른 테마와 어떻게 다른지 비교했어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-12-22 · 최종 업데이트 2026-12-22</p><section><h2>첫날에 90% 넘게 찬 테마는 34개예요</h2><p>12월 22일까지 2주 동안 20회차 넘게 예약을 연 테마는 512개예요. 이 가운데 34개는 예약이 열린 지 하루 안에 90% 넘게 찼고, 18개는 단 한 회차도 남기지 않았어요.</p><p>매장으로는 20곳이고 강남·홍대·건대에 18곳이 모여 있어요. 나머지 두 곳은 대전과 수원이에요. 여는 시각이 매장마다 다르니, 가고 싶은 테마의 줄을 찾아 시각과 날짜를 함께 적어 두세요. 시각 옆의 「6일」은 그때 엿새 뒤 날짜의 예약이 열린다는 뜻이에요.</p><table><caption>첫날에 90% 넘게 찬 테마가 예약을 여는 때</caption><thead><tr><th scope="col">여는 때</th><th scope="col">매장</th><th scope="col">테마</th></tr></thead><tbody><tr><th scope="row">00:00 · 6일</th><td>건대 드림이스케이프</td><td>바야흐로,여름이었다.</td></tr><tr><th scope="row">00:00 · 6일</th><td>건대 포인트나인</td><td>Jack in the Show</td></tr><tr><th scope="row">00:00 · 6일</th><td>홍대 채널27 버터플라이점</td><td>붐붐박사의 폭죽놀이 유토피아, 사요나라, 세이코!</td></tr><tr><th scope="row">00:00 · 7일</th><td>건대 넥스트에디션 건대2호점</td><td>생존자</td></tr><tr><th scope="row">09:30 · 6일</th><td>홍대 키이스케이프 백산방역</td><td>미명도감: 최초의 어둑시니, 미명도감: 이어도사나</td></tr><tr><th scope="row">10:00 · 6일</th><td>강남 키이스케이프 LOG_IN 1</td><td>머니머니패키지, FOR FREE</td></tr><tr><th scope="row">10:00 · 6일</th><td>강남 키이스케이프 LOG_IN 2</td><td>NOT MONKEY PROJECT</td></tr><tr><th scope="row">10:00 · 7일</th><td>대전 플레이33</td><td>강천여자고등학교</td></tr><tr><th scope="row">10:30 · 6일</th><td>강남 키이스케이프 메모리컴퍼니</td><td>FILM BY EDDY, FILM BY STEVE, FILM BY BOB</td></tr><tr><th scope="row">11:00 · 6일</th><td>강남 키이스케이프 후즈데어</td><td>투투 어드벤쳐, 괴록, AYAKO</td></tr><tr><th scope="row">11:30 · 6일</th><td>강남 키이스케이프 STATION</td><td>머니머니부동산, 내 방, NOSTALGIA VISTA</td></tr><tr><th scope="row">12:00 · 14일</th><td>홍대 제로월드</td><td>층간소음</td></tr><tr><th scope="row">12:30 · 14일</th><td>건대 제로월드 다이브</td><td>타쿠의 심야괴담</td></tr><tr><th scope="row">16:00 · 6일</th><td>강남 비트포비아 강남던전</td><td>강남목욕탕</td></tr><tr><th scope="row">20:00 · 7일</th><td>건대 플레이33</td><td>다이얼, 목격자</td></tr><tr><th scope="row">20:00 · 7일</th><td>홍대 플레이33</td><td>피안화</td></tr><tr><th scope="row">21:00 · 7일</th><td>홍대 토끼굴</td><td>두껍아 두껍아 헌집줄게 새집다오, 행운만물상</td></tr><tr><th scope="row">22:00 · 7일</th><td>홍대 지구별 방탈출 라스트시티점</td><td>섀도우, 라스트코어, 카부트</td></tr><tr><th scope="row">22:00 · 7일</th><td>홍대 지구별 방탈출 어드벤처점</td><td>PINOCCHIO (피노키오)</td></tr><tr><th scope="row">23:45 · 7일</th><td>수원 둠이스케이프 FEAR점</td><td>옵스큐라, 데이투어</td></tr></tbody></table></section><section><h2>비싼 테마일수록 먼저 차요</h2><p>둘이 갈 때 한 사람이 내는 금액으로 나눠 보니 차이가 뜻밖에 컸어요. 1인당 26,000원보다 싼 테마는 첫날에 6~8%만 찼는데, 30,000원 이상인 테마 45개는 75%가 찼어요.</p><p>비싸서 인기가 있다기보다, 공간과 장치에 돈을 들인 새 테마가 요금도 높고 찾는 사람도 많은 것으로 보여요. 요금을 보고 망설이는 사이에 자리가 없어진다는 뜻이기도 하니, 예산은 오픈 전에 일행과 정해 두세요.</p><table><caption>2인 예약의 1인당 요금별 첫날 마감 비율</caption><thead><tr><th scope="col">1인당 요금</th><th scope="col">첫날 마감</th></tr></thead><tbody><tr><th scope="row">22,000원 미만</th><td>8%</td></tr><tr><th scope="row">22,000~25,999원</th><td>6%</td></tr><tr><th scope="row">26,000~29,999원</th><td>29%</td></tr><tr><th scope="row">30,000원 이상</th><td>75%</td></tr></tbody></table></section><section><h2>길지만 어렵지는 않아요</h2><p>첫날에 절반 넘게 찬 92개 테마의 플레이 시간은 가운데 값이 70분이에요. 첫날에 거의 차지 않은 257개는 60분이었어요. 60분 이하 테마는 첫날에 8%, 61분 이상 테마는 31%가 찼으니 이야기가 긴 테마를 찾는 사람이 많다고 볼 수 있어요.</p><p>난이도는 반대예요. 첫날에 절반 넘게 찬 테마 가운데 난이도 4 이상은 34%뿐인데, 거의 차지 않은 쪽은 63%가 4 이상이에요. 어려운 테마를 좋아한다면 예약 경쟁은 오히려 덜한 셈이에요.</p><p>무서운 테마도 먼저 차요. 매장이 공포도를 공개한 124개만 놓고 보면 공포도 0은 14%, 1 이상은 43%가 첫날에 찼어요.</p><table><caption>매장이 밝힌 난이도별 첫날 마감 비율</caption><thead><tr><th scope="col">난이도</th><th scope="col">첫날 마감</th></tr></thead><tbody><tr><th scope="row">3 미만</th><td>32%</td></tr><tr><th scope="row">3 이상 4 미만</th><td>24%</td></tr><tr><th scope="row">4 이상 5 미만</th><td>12%</td></tr><tr><th scope="row">5</th><td>13%</td></tr></tbody></table></section><section><h2>가까운 날짜만 여는 매장에 몰려요</h2><p>며칠 뒤 날짜를 여는지도 크게 갈려요. 일주일 안쪽만 여는 매장의 테마는 첫날에 37%가 찼고, 8~14일 뒤를 여는 곳은 11%, 15일 넘게 앞을 여는 곳은 1%도 안 됐어요. 날짜가 멀면 약속을 정하지 못한 사람이 많아 첫날에 몰리지 않아요.</p><p>예외가 층간소음과 타쿠의 심야괴담이에요. 두 테마는 14일 뒤 날짜를 여는데도 첫날에 모두 찼어요. 2주 뒤 일정이 비어 있다면 이 두 곳은 미리 알림을 걸어 둘 만해요.</p><p>일주일 안쪽을 여는 매장끼리 견주면 자정에 여는 곳은 23%, 그 밖의 시각에 여는 곳은 57%예요. 키이스케이프와 비트포비아 던전, 플레이33처럼 찾는 사람이 많은 브랜드가 지점마다 다른 시각에 열기 때문이에요. 자정만 챙기면 정작 붐비는 예약은 놓치기 쉬워요.</p></section><section><h2>첫날의 승부는 첫 한 시간에 나요</h2><p>오픈 직후를 촘촘히 확인할 수 있는 매장 61곳에서 6,618회차를 따로 봤어요. 첫날에 찬 회차 열 개 가운데 일곱 개는 한 시간 안에 이미 차 있었어요.</p><p>아래는 예약이 열린 뒤 처음 확인했을 때 벌써 마감이던 비율이에요. 피안화는 열린 지 1분쯤 뒤에 봤는데도 열 회차 가운데 아홉 회차가 없었어요. 이런 테마는 정각에 새로 고침을 누르고, 첫째로 원하던 시간이 없으면 바로 다음 시간을 눌러야 해요.</p><table><caption>예약이 열린 뒤 처음 봤을 때 이미 마감이던 비율</caption><thead><tr><th scope="col">테마</th><th scope="col">처음 본 때</th><th scope="col">이미 마감</th></tr></thead><tbody><tr><th scope="row">피안화</th><td>1분 뒤</td><td>91%</td></tr><tr><th scope="row">강남목욕탕</th><td>7분 뒤</td><td>87%</td></tr><tr><th scope="row">생존자</th><td>3분 뒤</td><td>79%</td></tr><tr><th scope="row">목격자</th><td>2분 뒤</td><td>74%</td></tr><tr><th scope="row">두껍아 두껍아 헌집줄게 새집다오</th><td>1분 안</td><td>71%</td></tr><tr><th scope="row">다이얼</th><td>2분 뒤</td><td>70%</td></tr><tr><th scope="row">강천여자고등학교</th><td>1분 뒤</td><td>58%</td></tr></tbody></table></section><section><h2>같은 매장에서도 테마마다 달라요</h2><p>매장 이름만 보고 포기할 필요는 없어요. 제로월드 홍대점은 층간소음이 첫날에 모두 차지만 NOX는 17%, 깜방탈출은 24%만 찼어요. 넥스트에디션 건대2호점도 생존자는 첫날에 끝나는데 커튼콜은 11%, 방탈출 아카데미는 1%였어요.</p><p>비트포비아 강남던전에서는 강남목욕탕이 98%, 마음을 그려드립니다가 26%예요. 한 테마를 놓쳤어도 같은 매장의 다른 테마로 시간을 맞추면 그날 약속은 지킬 수 있어요.</p></section><section><h2>놓쳤다면 취소 자리를 노려요</h2><p>첫날에 다 찬 테마도 자리가 다시 나와요. 최근 4주 동안 이 34개 테마에서 마감됐다가 다시 열린 회차가 1,815개였어요. 테마 하나에서 하루에 두 개꼴이에요.</p><p>다만 남아 있는 시간은 테마마다 크게 달라요. FILM BY EDDY와 투투 어드벤쳐는 다시 열린 자리의 절반이 20분 안에 사라졌고, 내 방과 행운만물상은 다섯 시간 안팎 남아 있었어요. 빨리 사라지는 테마는 빈자리 알림을 켜 두고, 알림이 오면 바로 예약 화면을 여세요.</p><table><caption>최근 4주에 다시 열린 회차와 다시 찰 때까지 걸린 시간의 가운데 값</caption><thead><tr><th scope="col">테마</th><th scope="col">다시 열림</th><th scope="col">다시 찰 때까지</th></tr></thead><tbody><tr><th scope="row">FILM BY EDDY</th><td>18회차</td><td>15분</td></tr><tr><th scope="row">투투 어드벤쳐</th><td>29회차</td><td>17분</td></tr><tr><th scope="row">타쿠의 심야괴담</th><td>41회차</td><td>36분</td></tr><tr><th scope="row">AYAKO</th><td>38회차</td><td>40분</td></tr><tr><th scope="row">층간소음</th><td>34회차</td><td>43분</td></tr><tr><th scope="row">피안화</th><td>71회차</td><td>51분</td></tr><tr><th scope="row">목격자</th><td>74회차</td><td>2시간 15분</td></tr><tr><th scope="row">괴록</th><td>85회차</td><td>2시간 18분</td></tr><tr><th scope="row">생존자</th><td>100회차</td><td>2시간 34분</td></tr><tr><th scope="row">다이얼</th><td>90회차</td><td>2시간 46분</td></tr><tr><th scope="row">내 방</th><td>81회차</td><td>4시간 32분</td></tr><tr><th scope="row">행운만물상</th><td>103회차</td><td>5시간 35분</td></tr></tbody></table></section><section><h2>이 글의 숫자를 읽을 때</h2><p>조사한 2주에는 크리스마스 연휴 예약이 들어 있어 평소보다 첫날 마감이 높게 나왔을 수 있어요. 요금 비교는 2인 요금이 하나로 정해진 테마 492개, 난이도 비교는 난이도를 공개한 500개로 했어요.</p><p>예약 화면을 볼 수 없는 매장의 테마는 빠져 있어요. 이 목록에 없다고 예약이 쉬운 것은 아니니, 처음 가는 매장이라면 오픈 시각을 먼저 확인하세요.</p></section><h2>다른 가이드</h2><p><a href="/guide/how-early-to-book">방탈출 예약은 며칠 전에 해야 할까</a> · <a href="/guide/open-time">방탈출 예약 오픈 시간에 맞춰 예약하는 요령</a> · <a href="/guide/open-stats">방탈출 예약 오픈 시각과 날짜 통계</a> · <a href="/guide/brand-open-rules">같은 브랜드도 지점마다 다른 방탈출 예약 오픈 규칙</a> · <a href="/guide/year-end-booking">2026 크리스마스·연말 방탈출 예약, 남은 자리와 열리는 날</a> · <a href="/guide/vacancy">방탈출 빈자리(취소표) 잡는 법</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
-function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
-function check(){if((root.innerText||'').trim().length<40)show()}
-window.__bangttoSeoFallback=show;
-addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&String(t.src).indexOf('/_expo/static/')>=0)setTimeout(check,2000)},true);
-addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String(r&&r.message||r)))setTimeout(check,2000)})})();</script>
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/guide">방탈출 가이드</a> › <span aria-current="page">예약 첫날에 다 차는 방탈출 테마 34개, 무엇이 다를까</span></nav><h1>예약 첫날에 다 차는 방탈출 테마 34개, 무엇이 다를까</h1><p>예약이 열린 지 하루 안에 90% 넘게 찬 테마 34개를 여는 시각 순으로 정리하고, 요금·난이도·플레이 시간이 다른 테마와 어떻게 다른지 비교했어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-12-22 · 최종 업데이트 2026-12-22</p><section><h2>첫날에 90% 넘게 찬 테마는 34개예요</h2><p>12월 22일까지 2주 동안 20회차 넘게 예약을 연 테마는 512개예요. 이 가운데 34개는 예약이 열린 지 하루 안에 90% 넘게 찼고, 18개는 단 한 회차도 남기지 않았어요.</p><p>매장으로는 20곳이고 강남·홍대·건대에 18곳이 모여 있어요. 나머지 두 곳은 대전과 수원이에요. 여는 시각이 매장마다 다르니, 가고 싶은 테마의 줄을 찾아 시각과 날짜를 함께 적어 두세요. 시각 옆의 「6일」은 그때 엿새 뒤 날짜의 예약이 열린다는 뜻이에요.</p><table><caption>첫날에 90% 넘게 찬 테마가 예약을 여는 때</caption><thead><tr><th scope="col">여는 때</th><th scope="col">매장</th><th scope="col">테마</th></tr></thead><tbody><tr><th scope="row">00:00 · 6일</th><td>건대 드림이스케이프</td><td>바야흐로,여름이었다.</td></tr><tr><th scope="row">00:00 · 6일</th><td>건대 포인트나인</td><td>Jack in the Show</td></tr><tr><th scope="row">00:00 · 6일</th><td>홍대 채널27 버터플라이점</td><td>붐붐박사의 폭죽놀이 유토피아, 사요나라, 세이코!</td></tr><tr><th scope="row">00:00 · 7일</th><td>건대 넥스트에디션 건대2호점</td><td>생존자</td></tr><tr><th scope="row">09:30 · 6일</th><td>홍대 키이스케이프 백산방역</td><td>미명도감: 최초의 어둑시니, 미명도감: 이어도사나</td></tr><tr><th scope="row">10:00 · 6일</th><td>강남 키이스케이프 LOG_IN 1</td><td>머니머니패키지, FOR FREE</td></tr><tr><th scope="row">10:00 · 6일</th><td>강남 키이스케이프 LOG_IN 2</td><td>NOT MONKEY PROJECT</td></tr><tr><th scope="row">10:00 · 7일</th><td>대전 플레이33</td><td>강천여자고등학교</td></tr><tr><th scope="row">10:30 · 6일</th><td>강남 키이스케이프 메모리컴퍼니</td><td>FILM BY EDDY, FILM BY STEVE, FILM BY BOB</td></tr><tr><th scope="row">11:00 · 6일</th><td>강남 키이스케이프 후즈데어</td><td>투투 어드벤쳐, 괴록, AYAKO</td></tr><tr><th scope="row">11:30 · 6일</th><td>강남 키이스케이프 STATION</td><td>머니머니부동산, 내 방, NOSTALGIA VISTA</td></tr><tr><th scope="row">12:00 · 14일</th><td>홍대 제로월드</td><td>층간소음</td></tr><tr><th scope="row">12:30 · 14일</th><td>건대 제로월드 다이브</td><td>타쿠의 심야괴담</td></tr><tr><th scope="row">16:00 · 6일</th><td>강남 비트포비아 강남던전</td><td>강남목욕탕</td></tr><tr><th scope="row">20:00 · 7일</th><td>건대 플레이33</td><td>다이얼, 목격자</td></tr><tr><th scope="row">20:00 · 7일</th><td>홍대 플레이33</td><td>피안화</td></tr><tr><th scope="row">21:00 · 7일</th><td>홍대 토끼굴</td><td>두껍아 두껍아 헌집줄게 새집다오, 행운만물상</td></tr><tr><th scope="row">22:00 · 7일</th><td>홍대 지구별 방탈출 라스트시티점</td><td>섀도우, 라스트코어, 카부트</td></tr><tr><th scope="row">22:00 · 7일</th><td>홍대 지구별 방탈출 어드벤처점</td><td>PINOCCHIO(피노키오)</td></tr><tr><th scope="row">23:45 · 7일</th><td>수원 둠이스케이프 FEAR점</td><td>옵스큐라, 데이투어</td></tr></tbody></table></section><section><h2>비싼 테마일수록 먼저 차요</h2><p>둘이 갈 때 한 사람이 내는 금액으로 나눠 보니 차이가 뜻밖에 컸어요. 1인당 26,000원보다 싼 테마는 첫날에 6~8%만 찼는데, 30,000원 이상인 테마 45개는 75%가 찼어요.</p><p>가장 비싼 구간의 45개 가운데 13개는 키이스케이프 테마이고, 첫날에 97%가 찼어요. 이 브랜드를 빼고 세어도 64%라서 한 브랜드 때문에 생긴 차이는 아니에요. 요금을 보고 망설이는 사이에 자리가 없어질 수 있으니, 예산은 오픈 전에 일행과 정해 두세요.</p><table><caption>2인 예약의 1인당 요금별 첫날 마감 비율</caption><thead><tr><th scope="col">1인당 요금</th><th scope="col">첫날 마감</th></tr></thead><tbody><tr><th scope="row">22,000원 미만</th><td>8%</td></tr><tr><th scope="row">22,000~25,999원</th><td>6%</td></tr><tr><th scope="row">26,000~29,999원</th><td>29%</td></tr><tr><th scope="row">30,000원 이상</th><td>75%</td></tr></tbody></table></section><section><h2>길지만 어렵지는 않아요</h2><p>첫날에 절반 넘게 찬 92개 테마의 플레이 시간은 가운데 값이 70분이에요. 첫날에 거의 차지 않은 257개는 60분이었어요. 전체로 보면 60분 이하 테마는 첫날에 8%, 61분 이상 테마는 31%가 찼어요.</p><p>난이도는 반대예요. 첫날에 절반 넘게 찬 테마 가운데 난이도 4 이상은 34%뿐인데, 거의 차지 않은 쪽은 63%가 4 이상이에요. 어려운 테마를 좋아한다면 예약 경쟁은 오히려 덜한 셈이에요.</p><p>무서운 테마도 먼저 차요. 매장이 공포도를 공개한 124개만 놓고 보면 공포도 0은 14%, 1 이상은 43%가 첫날에 찼어요.</p><table><caption>매장이 밝힌 난이도별 첫날 마감 비율</caption><thead><tr><th scope="col">난이도</th><th scope="col">첫날 마감</th></tr></thead><tbody><tr><th scope="row">3 미만</th><td>32%</td></tr><tr><th scope="row">3 이상 4 미만</th><td>24%</td></tr><tr><th scope="row">4 이상 5 미만</th><td>12%</td></tr><tr><th scope="row">5</th><td>13%</td></tr></tbody></table></section><section><h2>가까운 날짜만 여는 매장에 몰려요</h2><p>며칠 뒤 날짜를 여는지도 크게 갈려요. 일주일 안쪽만 여는 매장의 테마는 첫날에 37%가 찼고, 8~14일 뒤를 여는 곳은 11%, 15일 넘게 앞을 여는 곳은 1%도 안 됐어요. 날짜가 멀면 약속을 정하지 못한 사람이 많아 첫날에 몰리지 않아요.</p><p>예외가 층간소음과 타쿠의 심야괴담이에요. 두 테마는 14일 뒤 날짜를 여는데도 첫날에 모두 찼어요. 2주 뒤 일정이 비어 있다면 이 두 곳은 미리 알림을 걸어 둘 만해요.</p><p>일주일 안쪽을 여는 매장끼리 견주면 자정에 여는 곳은 23%, 그 밖의 시각에 여는 곳은 57%예요. 첫날에 많이 차는 키이스케이프와 비트포비아 던전, 플레이33 홍대점·건대점이 자정이 아니라 낮이나 저녁에 열기 때문이에요. 자정만 챙기면 정작 붐비는 예약은 놓치기 쉬워요.</p></section><section><h2>첫날의 승부는 첫 한 시간에 나요</h2><p>오픈 직후를 촘촘히 확인할 수 있는 매장 61곳에서 6,618회차를 따로 봤어요. 첫날에 찬 회차 열 개 가운데 일곱 개는 한 시간 안에 이미 차 있었어요.</p><p>아래는 예약이 열린 뒤 처음 확인했을 때 벌써 마감이던 비율이에요. 피안화는 열린 지 1분쯤 뒤에 봤는데도 열 회차 가운데 아홉 회차가 없었어요. 이런 테마는 정각에 새로 고침을 누르고, 첫째로 원하던 시간이 없으면 바로 다음 시간을 눌러야 해요.</p><table><caption>예약이 열린 뒤 처음 봤을 때 이미 마감이던 비율</caption><thead><tr><th scope="col">테마</th><th scope="col">처음 본 때</th><th scope="col">이미 마감</th></tr></thead><tbody><tr><th scope="row">피안화</th><td>1분 뒤</td><td>91%</td></tr><tr><th scope="row">강남목욕탕</th><td>7분 뒤</td><td>87%</td></tr><tr><th scope="row">생존자</th><td>3분 뒤</td><td>79%</td></tr><tr><th scope="row">목격자</th><td>2분 뒤</td><td>74%</td></tr><tr><th scope="row">두껍아 두껍아 헌집줄게 새집다오</th><td>1분 안</td><td>71%</td></tr><tr><th scope="row">다이얼</th><td>2분 뒤</td><td>70%</td></tr><tr><th scope="row">강천여자고등학교</th><td>1분 뒤</td><td>58%</td></tr></tbody></table></section><section><h2>같은 매장에서도 테마마다 달라요</h2><p>매장 이름만 보고 포기할 필요는 없어요. 제로월드 홍대점은 층간소음이 첫날에 모두 차지만 NOX는 17%, 깜방탈출은 24%만 찼어요. 넥스트에디션 건대2호점도 생존자는 첫날에 끝나는데 커튼콜은 11%, 방탈출 아카데미는 1%였어요.</p><p>비트포비아 강남던전에서는 강남목욕탕이 98%, 마음을 그려드립니다가 26%예요. 한 테마를 놓쳤어도 같은 매장의 다른 테마로 시간을 맞추면 그날 약속은 지킬 수 있어요.</p></section><section><h2>놓쳤다면 취소 자리를 노려요</h2><p>첫날에 다 찬 테마도 자리가 다시 나와요. 12월 22일까지 4주 동안 이 34개 테마에서 마감됐다가 다시 열린 회차가 1,815개였어요. 테마 하나에서 하루에 두 개꼴이에요.</p><p>다만 남아 있는 시간은 테마마다 크게 달라요. FILM BY EDDY와 투투 어드벤쳐는 다시 열린 자리의 절반이 20분 안에 사라졌고, 내 방과 행운만물상은 다섯 시간 안팎 남아 있었어요. 빨리 사라지는 테마는 빈자리 알림을 켜 두고, 알림이 오면 바로 예약 화면을 여세요.</p><table><caption>12월 22일까지 4주 동안 다시 열린 회차와 다시 찰 때까지 걸린 시간의 가운데 값</caption><thead><tr><th scope="col">테마</th><th scope="col">다시 열림</th><th scope="col">다시 찰 때까지</th></tr></thead><tbody><tr><th scope="row">FILM BY EDDY</th><td>18회차</td><td>15분</td></tr><tr><th scope="row">투투 어드벤쳐</th><td>29회차</td><td>17분</td></tr><tr><th scope="row">타쿠의 심야괴담</th><td>41회차</td><td>36분</td></tr><tr><th scope="row">AYAKO</th><td>38회차</td><td>40분</td></tr><tr><th scope="row">층간소음</th><td>34회차</td><td>43분</td></tr><tr><th scope="row">피안화</th><td>71회차</td><td>51분</td></tr><tr><th scope="row">목격자</th><td>74회차</td><td>2시간 15분</td></tr><tr><th scope="row">괴록</th><td>85회차</td><td>2시간 18분</td></tr><tr><th scope="row">생존자</th><td>100회차</td><td>2시간 34분</td></tr><tr><th scope="row">다이얼</th><td>90회차</td><td>2시간 46분</td></tr><tr><th scope="row">내 방</th><td>81회차</td><td>4시간 32분</td></tr><tr><th scope="row">행운만물상</th><td>103회차</td><td>5시간 35분</td></tr></tbody></table></section><section><h2>이 글의 숫자를 읽을 때</h2><p>조사한 2주에는 크리스마스 연휴 예약이 들어 있어 평소보다 첫날 마감이 높게 나왔을 수 있어요. 요금 비교는 2인 요금이 하나로 정해진 테마 492개, 난이도 비교는 난이도를 공개한 500개로 했어요.</p><p>예약 화면을 볼 수 없는 매장의 테마는 빠져 있어요. 이 목록에 없다고 예약이 쉬운 것은 아니니, 처음 가는 매장이라면 오픈 시각을 먼저 확인하세요.</p></section><h2>다른 가이드</h2><p><a href="/guide/how-early-to-book">방탈출 예약은 며칠 전에 해야 할까</a> · <a href="/guide/open-time">방탈출 예약 오픈 시간에 맞춰 예약하는 요령</a> · <a href="/guide/open-stats">방탈출 예약 오픈 시각과 날짜 통계</a> · <a href="/guide/brand-open-rules">같은 브랜드도 지점마다 다른 방탈출 예약 오픈 규칙</a> · <a href="/guide/year-end-booking">2026 크리스마스·연말 방탈출 예약, 남은 자리와 열리는 날</a> · <a href="/guide/vacancy">방탈출 빈자리(취소표) 잡는 법</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function keepStatic(dataUrl) {
+  const root = document.getElementById('root');
+  const seo = root && root.querySelector('.seo');
+  if (!seo) return;
+  // 본문이 짧은 앱 전용 주소는 대신 보여 줄 내용이 없음
+  const rich = seo.textContent.trim().length > 200;
+  const textSize = () => root.textContent.trim().length;
+  let dataReady = !dataUrl;
+  let cover = null;
+  let failed = false;
+  let scrolled = 0;
+
+  if (dataUrl) {
+    window.__bangttoSite = fetch(`${dataUrl}?t=${Math.floor(Date.now() / 600000)}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
+    window.__bangttoSite.then(() => {
+      dataReady = true;
+    });
+  }
+  seo.addEventListener('scroll', () => (scrolled = seo.scrollTop), { passive: true });
+
+  const putCover = () => {
+    const top = scrolled;
+    cover = document.createElement('div');
+    cover.style.cssText = 'position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;z-index:2147483646';
+    cover.append(seo);
+    document.body.append(cover);
+    seo.scrollTop = top;
+    root.style.visibility = 'hidden';
+  };
+
+  // 읽던 구획의 제목을 앱 화면에서 찾아 같은 높이로 맞춤
+  const keepPlace = () => {
+    const titles = [...seo.querySelectorAll('h1,h2,h3')].filter((title) => title.getBoundingClientRect().top < innerHeight / 2);
+    const title = titles.at(-1);
+    const same = title && [...root.querySelectorAll('h1,h2,h3')].find((node) => node.textContent.trim() === title.textContent.trim());
+    let scroller = same && same.parentElement;
+    while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+    if (scroller) scroller.scrollTop += same.getBoundingClientRect().top - title.getBoundingClientRect().top;
+  };
+  const takeCover = () => {
+    if (scrolled > 80) keepPlace();
+    root.style.visibility = '';
+    cover.remove();
+    cover = null;
+  };
+
+  // 글자가 더 늘지 않고 집계까지 받았을 때 앱 화면으로 바꿈, 집계가 늦거나 글자가 적은 화면은 잠시 기다린 뒤 바꿈
+  const waitScreen = (began, last, before) => {
+    if (failed) return;
+    const size = textSize();
+    const still = size === last ? before + 1 : 0;
+    const filled = size >= 40 && still > 0 && (dataReady || Date.now() - began > 1200);
+    if (filled || (size > 0 && still > 50)) takeCover();
+    else setTimeout(waitScreen, 80, began, size, still);
+  };
+  // 홈 화면 앱은 시작 그림이 화면을 덮고 있어 본문을 남기지 않음
+  if (rich && navigator.standalone !== true && !matchMedia('(display-mode: standalone)').matches) {
+    const observer = new MutationObserver(() => {
+      if (cover || root.contains(seo)) return;
+      observer.disconnect();
+      putCover();
+      waitScreen(Date.now(), 0, 0);
+    });
+    observer.observe(root, { childList: true });
+  }
+
+  const showNotice = () => {
+    if (!rich) return false;
+    if (failed) return true;
+    failed = true;
+    if (!cover) putCover();
+    const notice = document.createElement('p');
+    notice.style.cssText = 'margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif';
+    notice.innerHTML = '화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a>';
+    cover.prepend(notice);
+    return true;
+  };
+  const check = () => {
+    if (textSize() < 40) showNotice();
+  };
+  window.__bangttoSeoFallback = showNotice;
+  addEventListener(
+    'error',
+    ({ target }) => {
+      if (target && target.tagName === 'SCRIPT' && target.src.includes('/_expo/static/')) setTimeout(check, 2000);
+    },
+    true,
+  );
+  addEventListener('unhandledrejection', ({ reason }) => {
+    if (/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String((reason && reason.message) || reason))) setTimeout(check, 2000);
+  });
+})('/site-data.json')</script>
     <div id="boot-loading" role="progressbar" aria-label="방또 불러오는 중">
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

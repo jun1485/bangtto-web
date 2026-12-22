@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -86,6 +86,7 @@
       html,
       body {
         height: 100%;
+        margin: 0;
         background: #ffffff;
       }
       /* 화면 전환 시 글자 크기 유지 */
@@ -134,13 +135,33 @@
       html:not(.phone) #root {
         word-break: keep-all;
       }
+      /* 앱 글꼴을 받는 동안 쓰는 기기 글꼴의 한글 폭을 앱 글꼴에 맞춤 */
+      @font-face {
+        font-family: 'Noto Sized';
+        src: local('Noto Sans KR'), local('NotoSansKR-Regular'), local('Noto Sans CJK KR'), local('NotoSansCJKkr-Regular');
+        size-adjust: 93.5%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 84.9%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      /* 한글 사이 가운뎃점을 넓게 그리는 글꼴 대신 사용 */
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 115%;
+        unicode-range: U+B7;
+      }
       /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
       .seo {
         flex: 1;
         overflow: auto;
         background: #ffffff;
         color: #16202b;
-        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-family: 'Pretendard Variable', Pretendard, 'Noto Sized', 'Malgun Sized', sans-serif;
         font-size: 15px;
         line-height: 1.65;
         word-break: keep-all;
@@ -235,6 +256,8 @@
       .seo-poster {
         max-width: 100%;
         height: auto;
+        aspect-ratio: 5 / 7;
+        object-fit: cover;
       }
       @media (min-width: 600px) {
         #root {
@@ -354,16 +377,104 @@
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/guide">방탈출 가이드</a> › <span aria-current="page">방탈출 가격, 지역·인원·플레이 시간별로 비교하기</span></nav><h1>방탈출 가격, 지역·인원·플레이 시간별로 비교하기</h1><p>2명일 때 한 사람 몫이 얼마인지, 같은 테마를 4명이 예약하면 더 저렴한지 매장 가격표로 비교해요. 지역과 플레이 시간별로 예산도 가늠할 수 있어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-11-25 · 최종 업데이트 2026-12-22</p><section><h2>두 사람의 예산으로 고를 수 있는 테마</h2><p>방또에 등록된 공식 가격표에서 2인 총액을 둘로 나눴어요. 두 사람이 합쳐 5만 원 미만으로 쓰려면 아래에서 1인당 2만 5천 원 미만인 첫 두 구간을 더하면 돼요. 경계에 걸리는 금액은 높은 구간으로 세요.</p><p>같은 인원의 요금이 여러 번 올라와 있거나 예약 가능 인원과 맞지 않는 금액은 집계에서 뺐어요. 매장 추천 인원은 예약 제한으로 보지 않았어요.</p><table><caption>두 사람의 예산으로 고를 수 있는 테마</caption><tbody><tr><th scope="row">2인 요금 공개</th><td>1,732개</td></tr><tr><th scope="row">2만 원 미만</th><td>143개</td></tr><tr><th scope="row">2만~2.5만 원</th><td>1122개</td></tr><tr><th scope="row">2.5만~3만 원</th><td>396개</td></tr><tr><th scope="row">3만~3.5만 원</th><td>50개</td></tr><tr><th scope="row">3.5만 원 이상</th><td>21개</td></tr></tbody></table></section><section><h2>4명이 가면 1인당 금액이 줄어들까요?</h2><p>2인과 4인 가격을 모두 아는 테마만 골라서 개인 부담액을 비교했어요. 표는 4명이 갈 때를 기준으로 읽으세요.</p><p>예를 들어 2인 50,000원, 4인 84,000원인 테마라면 한 사람 몫이 25,000원에서 21,000원으로 줄어요. 4인 요금이 100,000원이라면 둘이 갈 때와 같아요.</p><table><caption>4명이 가면 1인당 금액이 줄어들까요?</caption><tbody><tr><th scope="row">두 요금 모두 공개</th><td>1,568개</td></tr><tr><th scope="row">더 저렴</th><td>895개 (57.1%)</td></tr><tr><th scope="row">같은 금액</th><td>673개 (42.9%)</td></tr><tr><th scope="row">더 비쌈</th><td>0개 (0.0%)</td></tr></tbody></table></section><section><h2>플레이 시간이 다르면 어떻게 비교할까요?</h2><p>플레이 시간까지 공개된 테마를 나누고 각 구간에서 두 명이 예약할 때의 1인당 중앙값을 구했어요. 가격이 낮은 순서로 가운데 금액을 쓰고, 짝수 개면 가운데 두 금액을 평균했어요. 테마가 3개 미만인 구간은 뺐어요.</p><p>60분에 22,000원과 90분에 30,000원을 고민한다면 30분당 금액은 각각 11,000원과 10,000원이에요. 다음 일정에 여유가 있다면 긴 테마가 시간당 비용은 더 적게 들어요.</p><table><caption>플레이 시간이 다르면 어떻게 비교할까요?</caption><tbody><tr><th scope="row">60분 이하</th><td>22,000원 · 1,213개 기준</td></tr><tr><th scope="row">61~70분</th><td>26,000원 · 261개 기준</td></tr><tr><th scope="row">71~80분</th><td>27,000원 · 187개 기준</td></tr><tr><th scope="row">81~90분</th><td>28,000원 · 33개 기준</td></tr><tr><th scope="row">90분 초과</th><td>35,000원 · 19개 기준</td></tr></tbody></table></section><section><h2>지역별로 보는 2인 예약의 한 사람 몫</h2><p>2인 요금을 비교할 수 있는 테마가 20개 이상인 지역을 표본이 많은 순서로 정리했어요. 금액은 1인당 중앙값이에요. 긴 테마가 많이 모인 지역과 짧은 테마가 많은 지역은 가격 차이가 날 수 있어요.</p><table><caption>지역별로 보는 2인 예약의 한 사람 몫</caption><tbody><tr><th scope="row">홍대</th><td>24,000원 · 165개 기준</td></tr><tr><th scope="row">강남</th><td>25,500원 · 148개 기준</td></tr><tr><th scope="row">대구</th><td>23,000원 · 110개 기준</td></tr><tr><th scope="row">수원</th><td>22,000원 · 105개 기준</td></tr><tr><th scope="row">광주</th><td>23,000원 · 100개 기준</td></tr><tr><th scope="row">대전</th><td>22,000원 · 84개 기준</td></tr><tr><th scope="row">건대</th><td>24,000원 · 82개 기준</td></tr><tr><th scope="row">부산 서면</th><td>22,500원 · 72개 기준</td></tr><tr><th scope="row">부평</th><td>23,000원 · 48개 기준</td></tr><tr><th scope="row">전주</th><td>20,000원 · 48개 기준</td></tr><tr><th scope="row">부천</th><td>22,500원 · 36개 기준</td></tr><tr><th scope="row">천안</th><td>22,000원 · 36개 기준</td></tr><tr><th scope="row">고양</th><td>22,000원 · 34개 기준</td></tr><tr><th scope="row">대학로</th><td>22,000원 · 32개 기준</td></tr><tr><th scope="row">잠실</th><td>22,500원 · 30개 기준</td></tr><tr><th scope="row">분당</th><td>22,000원 · 27개 기준</td></tr><tr><th scope="row">평택</th><td>22,000원 · 27개 기준</td></tr><tr><th scope="row">신촌</th><td>24,000원 · 26개 기준</td></tr><tr><th scope="row">인천 구월</th><td>22,000원 · 26개 기준</td></tr><tr><th scope="row">청주</th><td>22,000원 · 25개 기준</td></tr><tr><th scope="row">안산</th><td>22,000원 · 24개 기준</td></tr><tr><th scope="row">안양</th><td>22,000원 · 23개 기준</td></tr><tr><th scope="row">울산</th><td>22,500원 · 21개 기준</td></tr><tr><th scope="row">의정부</th><td>22,000원 · 21개 기준</td></tr><tr><th scope="row">제주</th><td>22,000원 · 21개 기준</td></tr><tr><th scope="row">노원</th><td>22,000원 · 20개 기준</td></tr><tr><th scope="row">용인</th><td>21,000원 · 20개 기준</td></tr></tbody></table></section><section><h2>비싼 테마가 먼저 차요</h2><p>요금은 예약 속도와도 이어져요. 12월 22일까지 2주 동안 예약이 열린 회차를 보면 1인당 26,000원보다 싼 테마는 첫날에 6~8%만 찼는데, 30,000원 이상인 테마 45개는 75%가 찼어요.</p><p>예산을 넉넉히 잡았다면 오픈 시각도 함께 챙겨야 해요. 어떤 테마가 첫날에 차는지는 「예약 첫날에 다 차는 방탈출 테마 34개, 무엇이 다를까」에 여는 시각 순으로 정리했어요.</p></section><section><h2>가격을 볼 때 알아 둘 것</h2><p>가격은 매장 공식 페이지에 공개된 금액 기준이라 평일·주말 차이, 시간대 할인, 이벤트 가격은 반영되지 않았어요. 실제 결제 금액은 예약 페이지에서 마지막으로 확인하세요.</p><p>매장이 가격을 바꾸면 숫자도 달라져요. 방또는 매장 정보를 정기적으로 다시 확인해 테마 화면의 가격을 고쳐요.</p></section><h2>다른 가이드</h2><p><a href="/guide/data-report">방탈출 예약 데이터 리포트, 차는 때와 빈자리·오픈·가격</a> · <a href="/guide/seoul-regions">서울 방탈출 상권 비교, 일행에 맞는 동네 고르기</a> · <a href="/guide/gyeonggi-incheon-regions">경기·인천 방탈출 가격 비교, 지역별 1인당 금액</a> · <a href="/guide/busan-regions">부산 방탈출 지역 비교, 하루 일정 짜는 순서</a> · <a href="/guide/local-cities">지방 도시 방탈출, 서울과 다른 점 비교</a> · <a href="/guide/how-we-collect">방또가 방탈출 정보를 모으고 집계하는 방법</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
-function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
-function check(){if((root.innerText||'').trim().length<40)show()}
-window.__bangttoSeoFallback=show;
-addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&String(t.src).indexOf('/_expo/static/')>=0)setTimeout(check,2000)},true);
-addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String(r&&r.message||r)))setTimeout(check,2000)})})();</script>
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/guide">방탈출 가이드</a> › <span aria-current="page">방탈출 가격, 지역·인원·플레이 시간별로 비교하기</span></nav><h1>방탈출 가격, 지역·인원·플레이 시간별로 비교하기</h1><p>2명일 때 한 사람 몫이 얼마인지, 같은 테마를 4명이 예약하면 더 저렴한지 매장 가격표로 비교해요. 지역과 플레이 시간별로 예산도 가늠할 수 있어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-11-25 · 최종 업데이트 2026-12-22</p><section><h2>두 사람의 예산으로 고를 수 있는 테마</h2><p>방또에 등록된 공식 가격표에서 2인 총액을 둘로 나눴어요. 두 사람이 합쳐 5만 원 미만으로 쓰려면 아래에서 1인당 2만 5천 원 미만인 첫 두 구간을 더하면 돼요. 경계에 걸리는 금액은 높은 구간으로 세요.</p><p>같은 인원의 요금이 여러 번 올라와 있거나 예약 가능 인원과 맞지 않는 금액은 집계에서 뺐어요. 매장 추천 인원은 예약 제한으로 보지 않았어요.</p><table><caption>두 사람의 예산으로 고를 수 있는 테마</caption><tbody><tr><th scope="row">2인 요금 공개</th><td>1,732개</td></tr><tr><th scope="row">2만 원 미만</th><td>143개</td></tr><tr><th scope="row">2만~2.5만 원</th><td>1122개</td></tr><tr><th scope="row">2.5만~3만 원</th><td>396개</td></tr><tr><th scope="row">3만~3.5만 원</th><td>50개</td></tr><tr><th scope="row">3.5만 원 이상</th><td>21개</td></tr></tbody></table></section><section><h2>4명이 가면 1인당 금액이 줄어들까요?</h2><p>2인과 4인 가격을 모두 아는 테마만 골라서 개인 부담액을 비교했어요. 표는 4명이 갈 때를 기준으로 읽으세요.</p><p>예를 들어 2인 50,000원, 4인 84,000원인 테마라면 한 사람 몫이 25,000원에서 21,000원으로 줄어요. 4인 요금이 100,000원이라면 둘이 갈 때와 같아요.</p><table><caption>4명이 가면 1인당 금액이 줄어들까요?</caption><tbody><tr><th scope="row">두 요금 모두 공개</th><td>1,568개</td></tr><tr><th scope="row">더 저렴</th><td>895개 (57.1%)</td></tr><tr><th scope="row">같은 금액</th><td>673개 (42.9%)</td></tr><tr><th scope="row">더 비쌈</th><td>0개 (0.0%)</td></tr></tbody></table></section><section><h2>플레이 시간이 다르면 어떻게 비교할까요?</h2><p>플레이 시간까지 공개된 테마를 나누고 각 구간에서 두 명이 예약할 때의 1인당 중앙값을 구했어요. 가격이 낮은 순서로 가운데 금액을 쓰고, 짝수 개면 가운데 두 금액을 평균했어요. 테마가 3개 미만인 구간은 뺐어요.</p><p>60분에 22,000원과 90분에 30,000원을 고민한다면 30분당 금액은 각각 11,000원과 10,000원이에요. 다음 일정에 여유가 있다면 긴 테마가 시간당 비용은 더 적게 들어요.</p><table><caption>플레이 시간이 다르면 어떻게 비교할까요?</caption><tbody><tr><th scope="row">60분 이하</th><td>22,000원 · 1,213개 기준</td></tr><tr><th scope="row">61~70분</th><td>26,000원 · 260개 기준</td></tr><tr><th scope="row">71~80분</th><td>27,000원 · 187개 기준</td></tr><tr><th scope="row">81~90분</th><td>28,000원 · 33개 기준</td></tr><tr><th scope="row">90분 초과</th><td>35,000원 · 19개 기준</td></tr></tbody></table></section><section><h2>지역별로 보는 2인 예약의 한 사람 몫</h2><p>2인 요금을 비교할 수 있는 테마가 20개 이상인 지역을 표본이 많은 순서로 정리했어요. 금액은 1인당 중앙값이에요. 긴 테마가 많이 모인 지역과 짧은 테마가 많은 지역은 가격 차이가 날 수 있어요.</p><table><caption>지역별로 보는 2인 예약의 한 사람 몫</caption><tbody><tr><th scope="row">홍대</th><td>24,000원 · 165개 기준</td></tr><tr><th scope="row">강남</th><td>25,500원 · 148개 기준</td></tr><tr><th scope="row">대구</th><td>23,000원 · 110개 기준</td></tr><tr><th scope="row">수원</th><td>22,000원 · 105개 기준</td></tr><tr><th scope="row">광주</th><td>23,000원 · 100개 기준</td></tr><tr><th scope="row">대전</th><td>22,000원 · 84개 기준</td></tr><tr><th scope="row">건대</th><td>24,000원 · 82개 기준</td></tr><tr><th scope="row">부산 서면</th><td>22,500원 · 72개 기준</td></tr><tr><th scope="row">부평</th><td>23,000원 · 48개 기준</td></tr><tr><th scope="row">전주</th><td>20,000원 · 48개 기준</td></tr><tr><th scope="row">부천</th><td>22,500원 · 36개 기준</td></tr><tr><th scope="row">천안</th><td>22,000원 · 36개 기준</td></tr><tr><th scope="row">고양</th><td>22,000원 · 34개 기준</td></tr><tr><th scope="row">대학로</th><td>22,000원 · 32개 기준</td></tr><tr><th scope="row">잠실</th><td>22,500원 · 30개 기준</td></tr><tr><th scope="row">분당</th><td>22,000원 · 27개 기준</td></tr><tr><th scope="row">평택</th><td>22,000원 · 27개 기준</td></tr><tr><th scope="row">신촌</th><td>24,000원 · 26개 기준</td></tr><tr><th scope="row">인천 구월</th><td>22,000원 · 26개 기준</td></tr><tr><th scope="row">청주</th><td>22,000원 · 25개 기준</td></tr><tr><th scope="row">안산</th><td>22,000원 · 24개 기준</td></tr><tr><th scope="row">안양</th><td>22,000원 · 23개 기준</td></tr><tr><th scope="row">울산</th><td>22,500원 · 21개 기준</td></tr><tr><th scope="row">의정부</th><td>22,000원 · 21개 기준</td></tr><tr><th scope="row">제주</th><td>22,000원 · 21개 기준</td></tr><tr><th scope="row">노원</th><td>22,000원 · 20개 기준</td></tr><tr><th scope="row">용인</th><td>21,000원 · 20개 기준</td></tr></tbody></table></section><section><h2>비싼 테마가 먼저 차요</h2><p>요금은 예약 속도와도 이어져요. 12월 예약 기록에서는 1인당 요금이 높은 테마일수록 예약이 열린 첫날에 많이 찼어요. 예산을 넉넉히 잡았다면 오픈 시각도 함께 챙기세요.</p><p>요금 구간마다 첫날에 몇 %가 찼는지, 어떤 테마가 몇 시에 여는지는 <a href="/guide/first-day-sellout">「예약 첫날에 다 차는 방탈출 테마 34개, 무엇이 다를까」</a>에 정리했어요.</p></section><section><h2>가격을 볼 때 알아 둘 것</h2><p>가격은 매장 공식 페이지에 공개된 금액 기준이라 평일·주말 차이, 시간대 할인, 이벤트 가격은 반영되지 않았어요. 실제 결제 금액은 예약 페이지에서 마지막으로 확인하세요.</p><p>매장이 가격을 바꾸면 숫자도 달라져요. 방또는 매장 정보를 정기적으로 다시 확인해 테마 화면의 가격을 고쳐요.</p></section><h2>다른 가이드</h2><p><a href="/guide/data-report">방탈출 예약 데이터 리포트, 차는 때와 빈자리·오픈·가격</a> · <a href="/guide/seoul-regions">서울 방탈출 상권 비교, 일행에 맞는 동네 고르기</a> · <a href="/guide/gyeonggi-incheon-regions">경기·인천 방탈출 가격 비교, 지역별 1인당 금액</a> · <a href="/guide/busan-regions">부산 방탈출 지역 비교, 하루 일정 짜는 순서</a> · <a href="/guide/local-cities">지방 도시 방탈출, 서울과 다른 점 비교</a> · <a href="/guide/how-we-collect">방또가 방탈출 정보를 모으고 집계하는 방법</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function keepStatic(dataUrl) {
+  const root = document.getElementById('root');
+  const seo = root && root.querySelector('.seo');
+  if (!seo) return;
+  // 본문이 짧은 앱 전용 주소는 대신 보여 줄 내용이 없음
+  const rich = seo.textContent.trim().length > 200;
+  const textSize = () => root.textContent.trim().length;
+  let dataReady = !dataUrl;
+  let cover = null;
+  let failed = false;
+  let scrolled = 0;
+
+  if (dataUrl) {
+    window.__bangttoSite = fetch(`${dataUrl}?t=${Math.floor(Date.now() / 600000)}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
+    window.__bangttoSite.then(() => {
+      dataReady = true;
+    });
+  }
+  seo.addEventListener('scroll', () => (scrolled = seo.scrollTop), { passive: true });
+
+  const putCover = () => {
+    const top = scrolled;
+    cover = document.createElement('div');
+    cover.style.cssText = 'position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;z-index:2147483646';
+    cover.append(seo);
+    document.body.append(cover);
+    seo.scrollTop = top;
+    root.style.visibility = 'hidden';
+  };
+
+  // 읽던 구획의 제목을 앱 화면에서 찾아 같은 높이로 맞춤
+  const keepPlace = () => {
+    const titles = [...seo.querySelectorAll('h1,h2,h3')].filter((title) => title.getBoundingClientRect().top < innerHeight / 2);
+    const title = titles.at(-1);
+    const same = title && [...root.querySelectorAll('h1,h2,h3')].find((node) => node.textContent.trim() === title.textContent.trim());
+    let scroller = same && same.parentElement;
+    while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+    if (scroller) scroller.scrollTop += same.getBoundingClientRect().top - title.getBoundingClientRect().top;
+  };
+  const takeCover = () => {
+    if (scrolled > 80) keepPlace();
+    root.style.visibility = '';
+    cover.remove();
+    cover = null;
+  };
+
+  // 글자가 더 늘지 않고 집계까지 받았을 때 앱 화면으로 바꿈, 집계가 늦거나 글자가 적은 화면은 잠시 기다린 뒤 바꿈
+  const waitScreen = (began, last, before) => {
+    if (failed) return;
+    const size = textSize();
+    const still = size === last ? before + 1 : 0;
+    const filled = size >= 40 && still > 0 && (dataReady || Date.now() - began > 1200);
+    if (filled || (size > 0 && still > 50)) takeCover();
+    else setTimeout(waitScreen, 80, began, size, still);
+  };
+  // 홈 화면 앱은 시작 그림이 화면을 덮고 있어 본문을 남기지 않음
+  if (rich && navigator.standalone !== true && !matchMedia('(display-mode: standalone)').matches) {
+    const observer = new MutationObserver(() => {
+      if (cover || root.contains(seo)) return;
+      observer.disconnect();
+      putCover();
+      waitScreen(Date.now(), 0, 0);
+    });
+    observer.observe(root, { childList: true });
+  }
+
+  const showNotice = () => {
+    if (!rich) return false;
+    if (failed) return true;
+    failed = true;
+    if (!cover) putCover();
+    const notice = document.createElement('p');
+    notice.style.cssText = 'margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif';
+    notice.innerHTML = '화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a>';
+    cover.prepend(notice);
+    return true;
+  };
+  const check = () => {
+    if (textSize() < 40) showNotice();
+  };
+  window.__bangttoSeoFallback = showNotice;
+  addEventListener(
+    'error',
+    ({ target }) => {
+      if (target && target.tagName === 'SCRIPT' && target.src.includes('/_expo/static/')) setTimeout(check, 2000);
+    },
+    true,
+  );
+  addEventListener('unhandledrejection', ({ reason }) => {
+    if (/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String((reason && reason.message) || reason))) setTimeout(check, 2000);
+  });
+})('/site-data.json')</script>
     <div id="boot-loading" role="progressbar" aria-label="방또 불러오는 중">
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -86,6 +86,7 @@
       html,
       body {
         height: 100%;
+        margin: 0;
         background: #ffffff;
       }
       /* 화면 전환 시 글자 크기 유지 */
@@ -134,13 +135,33 @@
       html:not(.phone) #root {
         word-break: keep-all;
       }
+      /* 앱 글꼴을 받는 동안 쓰는 기기 글꼴의 한글 폭을 앱 글꼴에 맞춤 */
+      @font-face {
+        font-family: 'Noto Sized';
+        src: local('Noto Sans KR'), local('NotoSansKR-Regular'), local('Noto Sans CJK KR'), local('NotoSansCJKkr-Regular');
+        size-adjust: 93.5%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 84.9%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      /* 한글 사이 가운뎃점을 넓게 그리는 글꼴 대신 사용 */
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 115%;
+        unicode-range: U+B7;
+      }
       /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
       .seo {
         flex: 1;
         overflow: auto;
         background: #ffffff;
         color: #16202b;
-        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-family: 'Pretendard Variable', Pretendard, 'Noto Sized', 'Malgun Sized', sans-serif;
         font-size: 15px;
         line-height: 1.65;
         word-break: keep-all;
@@ -235,6 +256,8 @@
       .seo-poster {
         max-width: 100%;
         height: auto;
+        aspect-ratio: 5 / 7;
+        object-fit: cover;
       }
       @media (min-width: 600px) {
         #root {
@@ -354,16 +377,104 @@
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/guide">방탈출 가이드</a> › <span aria-current="page">방탈출 예약은 며칠 전에 해야 할까</span></nav><h1>방탈출 예약은 며칠 전에 해야 할까</h1><p>예약이 열린 첫날에 차는 테마와 이틀 전에도 남는 테마를 나누고, 지역·요일·시간대마다 언제까지 잡으면 되는지 방또 예약 기록으로 따졌어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-12-22 · 최종 업데이트 2026-12-22</p><section><h2>테마에 따라 답이 둘로 갈려요</h2><p>방탈출은 한 달 전에 예약해야 한다는 말도, 전날 해도 된다는 말도 들어 보셨을 거예요. 둘 다 맞아요. 12월 22일까지 2주 동안 예약이 열린 38,537회차를 세어 보니 19%는 열린 지 하루 안에 찼고, 나머지는 플레이 하루 이틀 전까지 천천히 찼어요.</p><p>이 차이는 테마마다 뚜렷해요. 2주 동안 20회차 넘게 연 테마 512개 가운데 첫날에 절반 넘게 찬 테마는 92개예요. 반대로 첫날에 열에 하나도 차지 않은 테마가 257개로 딱 절반이에요.</p><p>그래서 가려는 테마가 어느 쪽인지부터 봐야 해요. 방또 테마 화면의 「예약이 차는 때」에 첫날에 몇 %가 찼는지 적혀 있어요.</p><table><caption>오픈 첫날에 찬 비율로 나눈 테마 512개</caption><thead><tr><th scope="col">첫날에 찬 비율</th><th scope="col">테마 수</th></tr></thead><tbody><tr><th scope="row">한 회차도 안 참</th><td>106개</td></tr><tr><th scope="row">10% 미만</th><td>151개</td></tr><tr><th scope="row">10~29%</th><td>130개</td></tr><tr><th scope="row">30~49%</th><td>33개</td></tr><tr><th scope="row">50~89%</th><td>58개</td></tr><tr><th scope="row">90% 이상</th><td>34개</td></tr></tbody></table></section><section><h2>첫날을 넘긴 회차는 이틀 전이면 절반이 차 있어요</h2><p>첫날에 몰리지 않는 회차는 플레이가 다가올수록 빨리 차요. 최근 4주에 플레이한 회차 가운데 첫날을 넘겨 마감된 45,492회차를 줄 세우면, 가운데 값은 플레이 1.6일 전이에요.</p><p>끝내 마감된 회차를 100개로 놓고 보면 일주일 전에는 8개, 사흘 전에는 37개, 이틀 전에는 49개가 이미 차 있었어요. 하루 전에는 76개까지 올라가요. 시간을 골라서 가고 싶다면 사흘 전, 어느 시간이든 괜찮다면 이틀 전에 보면 늦지 않아요.</p><table><caption>첫날을 넘겨 마감된 회차 가운데 그때까지 이미 찬 비율</caption><thead><tr><th scope="col">플레이까지 남은 날</th><th scope="col">이미 찬 비율</th></tr></thead><tbody><tr><th scope="row">7일 전</th><td>8%</td></tr><tr><th scope="row">5일 전</th><td>20%</td></tr><tr><th scope="row">3일 전</th><td>37%</td></tr><tr><th scope="row">2일 전</th><td>49%</td></tr><tr><th scope="row">하루 전</th><td>76%</td></tr></tbody></table></section><section><h2>강남과 홍대는 오픈 날, 대학로와 부산 서면은 하루 전</h2><p>지역으로 보면 강남과 홍대가 확실히 빨라요. 최근 2주에 예약이 열린 회차 가운데 강남은 44%, 홍대는 40%가 첫날에 찼어요. 두 곳 모두 일주일 안쪽 날짜만 여는 매장이 많아서, 약속을 한 달 전에 잡아도 예약은 그 주가 돼야 할 수 있어요.</p><p>대학로는 첫날에 찬 회차가 5%뿐이에요. 그 뒤에 찬 회차도 절반은 시작까지 하루가 안 남았을 때 찼고, 부산 서면도 비슷해요. 수원과 대전은 첫날에 차는 테마가 몇 개 있지만 나머지는 하루 남짓 전까지 남아요. 갑자기 날을 잡았다면 이런 지역부터 보는 편이 빨라요.</p><table><caption>지역별 첫날 마감과 그 뒤에 보통 차는 때 (12월 22일 집계)</caption><thead><tr><th scope="col">지역</th><th scope="col">첫날 마감</th><th scope="col">보통 차는 때</th><th scope="col">당일에 찬 비율</th></tr></thead><tbody><tr><th scope="row">강남</th><td>44%</td><td>1.9일 전</td><td>20%</td></tr><tr><th scope="row">홍대</th><td>40%</td><td>2일 전</td><td>20%</td></tr><tr><th scope="row">신촌</th><td>28%</td><td>2.1일 전</td><td>20%</td></tr><tr><th scope="row">건대</th><td>26%</td><td>2일 전</td><td>20%</td></tr><tr><th scope="row">수원</th><td>19%</td><td>1.2일 전</td><td>26%</td></tr><tr><th scope="row">부평</th><td>13%</td><td>1.2일 전</td><td>26%</td></tr><tr><th scope="row">대전</th><td>12%</td><td>1.3일 전</td><td>25%</td></tr><tr><th scope="row">대구</th><td>10%</td><td>1.8일 전</td><td>24%</td></tr><tr><th scope="row">부산 서면</th><td>6%</td><td>1일 전</td><td>28%</td></tr><tr><th scope="row">대학로</th><td>5%</td><td>1일 전</td><td>32%</td></tr><tr><th scope="row">광주</th><td>4%</td><td>1.3일 전</td><td>27%</td></tr></tbody></table></section><section><h2>토요일은 저녁보다 낮이 먼저 차요</h2><p>주말에는 저녁부터 찰 것 같지만 기록은 반대였어요. 토요일 회차는 오전이 플레이 2.3일 전, 오후가 2일 전에 절반이 찼고, 저녁은 1.1일 전, 밤은 하루 전이었어요. 일요일도 낮이 저녁보다 빨라요.</p><p>평일도 오후가 가장 먼저 차요. 월요일부터 목요일까지는 오후가 1.7일 전, 저녁이 1.3일 전이에요. 금요일만 저녁이 오후와 똑같이 1.8일 전에 차요. 어느 요일이든 가장 오래 남는 것은 밤 9시 뒤에 시작하는 회차예요. 시간을 옮길 수 있다면 늦은 시간부터 찾아보세요.</p><table><caption>요일과 시간대별로 보통 플레이 며칠 전에 찼는지</caption><thead><tr><th scope="col">요일</th><th scope="col">오전</th><th scope="col">오후</th><th scope="col">저녁</th><th scope="col">밤</th></tr></thead><tbody><tr><th scope="row">월~목</th><td>1.4일</td><td>1.7일</td><td>1.3일</td><td>1일</td></tr><tr><th scope="row">금</th><td>1.5일</td><td>1.8일</td><td>1.8일</td><td>1.2일</td></tr><tr><th scope="row">토</th><td>2.3일</td><td>2일</td><td>1.1일</td><td>1일</td></tr><tr><th scope="row">일</th><td>1.6일</td><td>1.5일</td><td>1일</td><td>0.8일</td></tr></tbody></table></section><section><h2>빈 채로 지나가는 회차도 많아요</h2><p>자리가 없어서 못 간다는 말은 몇몇 지역과 테마의 이야기예요. 12월 20일 일요일에는 전국 11,715회차 가운데 55%, 21일 월요일에는 10,597회차 가운데 36%가 마감으로 끝났어요. 온라인 접수를 닫아서 마감으로 보인 회차도 들어 있으니, 실제로 손님이 찬 비율은 이보다 낮아요.</p><p>같은 일요일에도 홍대는 84%, 강남은 72%까지 찼고 대전과 광주는 46%에 그쳤어요. 이틀치 기록이라 평소 값으로 읽기에는 짧지만, 지역에 따라 사정이 전혀 다르다는 것은 분명해요.</p><table><caption>이틀 동안 마감으로 끝난 회차의 비율</caption><thead><tr><th scope="col">지역</th><th scope="col">20일(일)</th><th scope="col">21일(월)</th></tr></thead><tbody><tr><th scope="row">홍대</th><td>84%</td><td>64%</td></tr><tr><th scope="row">강남</th><td>72%</td><td>54%</td></tr><tr><th scope="row">대구</th><td>68%</td><td>44%</td></tr><tr><th scope="row">건대</th><td>67%</td><td>54%</td></tr><tr><th scope="row">대학로</th><td>66%</td><td>58%</td></tr><tr><th scope="row">부산 서면</th><td>55%</td><td>39%</td></tr><tr><th scope="row">수원</th><td>54%</td><td>27%</td></tr><tr><th scope="row">대전</th><td>46%</td><td>29%</td></tr><tr><th scope="row">광주</th><td>46%</td><td>33%</td></tr></tbody></table></section><section><h2>그래서 언제 예약하면 되나요</h2><p>테마 화면에서 첫날 마감 비율을 본 뒤 아래에서 맞는 줄을 고르세요.</p><ul><li>첫날에 절반 넘게 차는 테마: 오픈 시각에 맞춰 들어가요. 놓쳤다면 취소로 다시 나오는 자리를 기다려요.</li><li>첫날에 10~50%가 차는 테마: 예약이 열린 날 저녁까지는 잡아요. 토요일 낮이 목표라면 더 서둘러요.</li><li>첫날에 거의 차지 않는 테마: 주말은 사흘 전, 평일은 이틀 전에 보면 원하는 시간을 고를 수 있어요.</li><li>오늘이나 내일 가려면: 지역 화면의 「임박해서도 자리가 남는 테마」와 밤 시간대부터 봐요.</li><li>크리스마스처럼 약속이 몰리는 날: 평소보다 훨씬 일찍 차요. 앞으로 2주 마감률을 날짜별로 확인하세요.</li></ul></section><section><h2>이 숫자를 읽을 때</h2><p>예약 화면을 볼 수 있는 매장의 기록이라 전국 매장 전부를 대표하지는 않아요. 방또는 매장에 따라 몇 분에서 몇 시간 간격으로 확인하기 때문에, 실제로 찬 시각은 기록보다 조금 앞설 수 있어요. 매장이 여러 회차를 한꺼번에 닫은 기록은 차는 때에서 뺐어요.</p><p>글에 적은 숫자는 12월 22일 오전에 집계한 값이에요. 지역과 테마 화면의 숫자는 매일 새벽 다시 계산하니, 예약할 때는 그쪽 값을 보세요.</p></section><h2>다른 가이드</h2><p><a href="/guide/first-day-sellout">예약 첫날에 다 차는 방탈출 테마 34개, 무엇이 다를까</a> · <a href="/guide/open-time">방탈출 예약 오픈 시간에 맞춰 예약하는 요령</a> · <a href="/guide/open-stats">방탈출 예약 오픈 시각과 날짜 통계</a> · <a href="/guide/brand-open-rules">같은 브랜드도 지점마다 다른 방탈출 예약 오픈 규칙</a> · <a href="/guide/year-end-booking">2026 크리스마스·연말 방탈출 예약, 남은 자리와 열리는 날</a> · <a href="/guide/vacancy">방탈출 빈자리(취소표) 잡는 법</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
-function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
-function check(){if((root.innerText||'').trim().length<40)show()}
-window.__bangttoSeoFallback=show;
-addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&String(t.src).indexOf('/_expo/static/')>=0)setTimeout(check,2000)},true);
-addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String(r&&r.message||r)))setTimeout(check,2000)})})();</script>
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/guide">방탈출 가이드</a> › <span aria-current="page">방탈출 예약은 며칠 전에 해야 할까</span></nav><h1>방탈출 예약은 며칠 전에 해야 할까</h1><p>예약이 열린 첫날에 차는 테마와 이틀 전에도 남는 테마를 나누고, 지역·요일·시간대마다 언제까지 잡으면 되는지 방또 예약 기록으로 따졌어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-12-22 · 최종 업데이트 2026-12-22</p><section><h2>테마에 따라 답이 둘로 갈려요</h2><p>방탈출은 한 달 전에 예약해야 한다는 말도, 전날 해도 된다는 말도 들어 보셨을 거예요. 둘 다 맞아요. 12월 22일까지 2주 동안 예약이 열린 38,537회차를 세어 보니 19%는 열린 지 하루 안에 찼어요. 그 뒤에 찬 회차는 보통 플레이 하루 이틀 전에 찼고, 끝까지 빈 회차도 많아요.</p><p>이 차이는 테마마다 뚜렷해요. 2주 동안 20회차 넘게 연 테마 512개 가운데 첫날에 절반 넘게 찬 테마는 92개예요. 반대로 첫날에 열에 하나도 차지 않은 테마가 257개로 딱 절반이에요.</p><p>그래서 가려는 테마가 어느 쪽인지부터 봐야 해요. 방또 테마 화면의 「예약이 차는 때」에 첫날에 몇 %가 찼는지 적혀 있어요.</p><table><caption>오픈 첫날에 찬 비율로 나눈 테마 512개</caption><thead><tr><th scope="col">첫날에 찬 비율</th><th scope="col">테마 수</th></tr></thead><tbody><tr><th scope="row">한 회차도 안 참</th><td>106개</td></tr><tr><th scope="row">10% 미만</th><td>151개</td></tr><tr><th scope="row">10~29%</th><td>130개</td></tr><tr><th scope="row">30~49%</th><td>33개</td></tr><tr><th scope="row">50~89%</th><td>58개</td></tr><tr><th scope="row">90% 이상</th><td>34개</td></tr></tbody></table></section><section><h2>첫날을 넘긴 회차는 이틀 전이면 절반이 차 있어요</h2><p>첫날에 몰리지 않는 회차는 플레이가 다가올수록 빨리 차요. 12월 21일까지 4주 동안 플레이한 회차 가운데 첫날을 넘겨 마감된 45,492회차를 줄 세우면, 가운데 값은 플레이 1.6일 전이에요.</p><p>끝내 마감된 회차를 100개로 놓고 보면 일주일 전에는 8개, 사흘 전에는 37개, 이틀 전에는 49개가 이미 차 있었어요. 하루 전에는 76개까지 올라가요. 시간을 골라서 가고 싶다면 사흘 전, 어느 시간이든 괜찮다면 이틀 전에 보면 늦지 않아요.</p><table><caption>첫날을 넘겨 마감된 회차 가운데 그때까지 이미 찬 비율</caption><thead><tr><th scope="col">플레이까지 남은 날</th><th scope="col">이미 찬 비율</th></tr></thead><tbody><tr><th scope="row">7일 전</th><td>8%</td></tr><tr><th scope="row">5일 전</th><td>20%</td></tr><tr><th scope="row">3일 전</th><td>37%</td></tr><tr><th scope="row">2일 전</th><td>49%</td></tr><tr><th scope="row">하루 전</th><td>76%</td></tr></tbody></table></section><section><h2>강남과 홍대는 오픈 날, 대학로와 부산 서면은 하루 전</h2><p>지역으로 보면 강남과 홍대가 확실히 빨라요. 같은 2주 동안 예약이 열린 회차 가운데 강남은 44%, 홍대는 40%가 첫날에 찼어요. 두 곳 모두 일주일 안쪽 날짜만 여는 매장이 많아서, 약속을 한 달 전에 잡아도 예약은 그 주가 돼야 할 수 있어요.</p><p>대학로는 첫날에 찬 회차가 5%뿐이에요. 그 뒤에 찬 회차도 절반은 시작까지 하루가 안 남았을 때 찼고, 부산 서면도 비슷해요. 수원과 대전은 첫날에 차는 테마가 몇 개 있지만 나머지는 하루 남짓 전까지 남아요. 갑자기 날을 잡았다면 이런 지역부터 보는 편이 빨라요.</p><table><caption>지역별 첫날 마감과 그 뒤에 보통 차는 때 (12월 22일 집계)</caption><thead><tr><th scope="col">지역</th><th scope="col">첫날 마감</th><th scope="col">보통 차는 때</th><th scope="col">당일에 찬 비율</th></tr></thead><tbody><tr><th scope="row">강남</th><td>44%</td><td>1.9일 전</td><td>20%</td></tr><tr><th scope="row">홍대</th><td>40%</td><td>2일 전</td><td>20%</td></tr><tr><th scope="row">신촌</th><td>28%</td><td>2.1일 전</td><td>20%</td></tr><tr><th scope="row">건대</th><td>26%</td><td>2일 전</td><td>20%</td></tr><tr><th scope="row">수원</th><td>19%</td><td>1.2일 전</td><td>26%</td></tr><tr><th scope="row">부평</th><td>13%</td><td>1.2일 전</td><td>26%</td></tr><tr><th scope="row">대전</th><td>12%</td><td>1.3일 전</td><td>25%</td></tr><tr><th scope="row">대구</th><td>10%</td><td>1.8일 전</td><td>24%</td></tr><tr><th scope="row">부산 서면</th><td>6%</td><td>1일 전</td><td>28%</td></tr><tr><th scope="row">대학로</th><td>5%</td><td>1일 전</td><td>32%</td></tr><tr><th scope="row">광주</th><td>4%</td><td>1.3일 전</td><td>27%</td></tr></tbody></table></section><section><h2>토요일은 저녁보다 낮이 먼저 차요</h2><p>주말에는 저녁부터 찰 것 같지만 기록은 반대였어요. 토요일 회차는 오전이 플레이 2.3일 전, 오후가 2일 전에 절반이 찼고, 저녁은 1.1일 전, 밤은 하루 전이었어요. 일요일도 낮이 저녁보다 빨라요.</p><p>평일도 오후가 가장 먼저 차요. 월요일부터 목요일까지는 오후가 1.7일 전, 저녁이 1.3일 전이에요. 금요일만 저녁이 오후와 똑같이 1.8일 전에 차요. 어느 요일이든 가장 오래 남는 것은 밤 9시 뒤에 시작하는 회차예요. 시간을 옮길 수 있다면 늦은 시간부터 찾아보세요.</p><table><caption>요일과 시간대별로 보통 플레이 며칠 전에 찼는지</caption><thead><tr><th scope="col">요일</th><th scope="col">오전</th><th scope="col">오후</th><th scope="col">저녁</th><th scope="col">밤</th></tr></thead><tbody><tr><th scope="row">월~목</th><td>1.4일</td><td>1.7일</td><td>1.3일</td><td>1일</td></tr><tr><th scope="row">금</th><td>1.5일</td><td>1.8일</td><td>1.8일</td><td>1.2일</td></tr><tr><th scope="row">토</th><td>2.3일</td><td>2일</td><td>1.1일</td><td>1일</td></tr><tr><th scope="row">일</th><td>1.6일</td><td>1.5일</td><td>1일</td><td>0.8일</td></tr></tbody></table></section><section><h2>빈 채로 지나가는 회차도 많아요</h2><p>자리가 없어서 못 간다는 말은 몇몇 지역과 테마의 이야기예요. 12월 20일 일요일에는 전국 11,715회차 가운데 55%, 21일 월요일에는 10,597회차 가운데 36%가 마감으로 끝났어요. 온라인 접수를 닫아서 마감으로 보인 회차도 들어 있으니, 실제로 손님이 찬 비율은 이보다 낮아요.</p><p>같은 일요일에도 홍대는 84%, 강남은 72%까지 찼고 대전과 광주는 46%에 그쳤어요. 이틀치 기록이라 평소 값으로 읽기에는 짧지만, 지역에 따라 사정이 전혀 다르다는 것은 분명해요.</p><table><caption>이틀 동안 마감으로 끝난 회차의 비율</caption><thead><tr><th scope="col">지역</th><th scope="col">20일(일)</th><th scope="col">21일(월)</th></tr></thead><tbody><tr><th scope="row">홍대</th><td>84%</td><td>64%</td></tr><tr><th scope="row">강남</th><td>72%</td><td>54%</td></tr><tr><th scope="row">대구</th><td>68%</td><td>44%</td></tr><tr><th scope="row">건대</th><td>67%</td><td>54%</td></tr><tr><th scope="row">대학로</th><td>66%</td><td>58%</td></tr><tr><th scope="row">부산 서면</th><td>55%</td><td>39%</td></tr><tr><th scope="row">수원</th><td>54%</td><td>27%</td></tr><tr><th scope="row">대전</th><td>46%</td><td>29%</td></tr><tr><th scope="row">광주</th><td>46%</td><td>33%</td></tr></tbody></table></section><section><h2>그래서 언제 예약하면 되나요</h2><p>테마 화면에서 첫날 마감 비율을 본 뒤 아래에서 맞는 줄을 고르세요.</p><ul><li>첫날에 절반 넘게 차는 테마: 오픈 시각에 맞춰 들어가요. 놓쳤다면 취소로 다시 나오는 자리를 기다려요.</li><li>첫날에 10~50%가 차는 테마: 예약이 열린 날 저녁까지는 잡아요. 토요일 낮이 목표라면 더 서둘러요.</li><li>첫날에 거의 차지 않는 테마: 주말은 사흘 전, 평일은 이틀 전에 보면 원하는 시간을 고를 수 있어요.</li><li>오늘이나 내일 가려면: 지역 화면의 「임박해서도 자리가 남는 테마」와 밤 시간대부터 봐요.</li><li>크리스마스처럼 약속이 몰리는 날: 평소보다 훨씬 일찍 차요. 앞으로 2주 마감률을 날짜별로 확인하세요.</li></ul></section><section><h2>이 숫자를 읽을 때</h2><p>예약 화면을 볼 수 있는 매장의 기록이라 전국 매장 전부를 대표하지는 않아요. 방또는 매장에 따라 몇 분에서 몇 시간 간격으로 확인하기 때문에, 실제로 찬 시각은 기록보다 조금 앞설 수 있어요. 매장이 여러 회차를 한꺼번에 닫은 기록은 차는 때에서 뺐어요.</p><p>글에 적은 숫자는 12월 22일 오전에 집계한 값이에요. 지역과 테마 화면의 첫날 마감과 차는 때는 매일 새벽에 다시 계산하니, 예약할 때는 그쪽 값을 보세요.</p></section><h2>다른 가이드</h2><p><a href="/guide/first-day-sellout">예약 첫날에 다 차는 방탈출 테마 34개, 무엇이 다를까</a> · <a href="/guide/open-time">방탈출 예약 오픈 시간에 맞춰 예약하는 요령</a> · <a href="/guide/open-stats">방탈출 예약 오픈 시각과 날짜 통계</a> · <a href="/guide/brand-open-rules">같은 브랜드도 지점마다 다른 방탈출 예약 오픈 규칙</a> · <a href="/guide/year-end-booking">2026 크리스마스·연말 방탈출 예약, 남은 자리와 열리는 날</a> · <a href="/guide/vacancy">방탈출 빈자리(취소표) 잡는 법</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function keepStatic(dataUrl) {
+  const root = document.getElementById('root');
+  const seo = root && root.querySelector('.seo');
+  if (!seo) return;
+  // 본문이 짧은 앱 전용 주소는 대신 보여 줄 내용이 없음
+  const rich = seo.textContent.trim().length > 200;
+  const textSize = () => root.textContent.trim().length;
+  let dataReady = !dataUrl;
+  let cover = null;
+  let failed = false;
+  let scrolled = 0;
+
+  if (dataUrl) {
+    window.__bangttoSite = fetch(`${dataUrl}?t=${Math.floor(Date.now() / 600000)}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
+    window.__bangttoSite.then(() => {
+      dataReady = true;
+    });
+  }
+  seo.addEventListener('scroll', () => (scrolled = seo.scrollTop), { passive: true });
+
+  const putCover = () => {
+    const top = scrolled;
+    cover = document.createElement('div');
+    cover.style.cssText = 'position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;z-index:2147483646';
+    cover.append(seo);
+    document.body.append(cover);
+    seo.scrollTop = top;
+    root.style.visibility = 'hidden';
+  };
+
+  // 읽던 구획의 제목을 앱 화면에서 찾아 같은 높이로 맞춤
+  const keepPlace = () => {
+    const titles = [...seo.querySelectorAll('h1,h2,h3')].filter((title) => title.getBoundingClientRect().top < innerHeight / 2);
+    const title = titles.at(-1);
+    const same = title && [...root.querySelectorAll('h1,h2,h3')].find((node) => node.textContent.trim() === title.textContent.trim());
+    let scroller = same && same.parentElement;
+    while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+    if (scroller) scroller.scrollTop += same.getBoundingClientRect().top - title.getBoundingClientRect().top;
+  };
+  const takeCover = () => {
+    if (scrolled > 80) keepPlace();
+    root.style.visibility = '';
+    cover.remove();
+    cover = null;
+  };
+
+  // 글자가 더 늘지 않고 집계까지 받았을 때 앱 화면으로 바꿈, 집계가 늦거나 글자가 적은 화면은 잠시 기다린 뒤 바꿈
+  const waitScreen = (began, last, before) => {
+    if (failed) return;
+    const size = textSize();
+    const still = size === last ? before + 1 : 0;
+    const filled = size >= 40 && still > 0 && (dataReady || Date.now() - began > 1200);
+    if (filled || (size > 0 && still > 50)) takeCover();
+    else setTimeout(waitScreen, 80, began, size, still);
+  };
+  // 홈 화면 앱은 시작 그림이 화면을 덮고 있어 본문을 남기지 않음
+  if (rich && navigator.standalone !== true && !matchMedia('(display-mode: standalone)').matches) {
+    const observer = new MutationObserver(() => {
+      if (cover || root.contains(seo)) return;
+      observer.disconnect();
+      putCover();
+      waitScreen(Date.now(), 0, 0);
+    });
+    observer.observe(root, { childList: true });
+  }
+
+  const showNotice = () => {
+    if (!rich) return false;
+    if (failed) return true;
+    failed = true;
+    if (!cover) putCover();
+    const notice = document.createElement('p');
+    notice.style.cssText = 'margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif';
+    notice.innerHTML = '화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a>';
+    cover.prepend(notice);
+    return true;
+  };
+  const check = () => {
+    if (textSize() < 40) showNotice();
+  };
+  window.__bangttoSeoFallback = showNotice;
+  addEventListener(
+    'error',
+    ({ target }) => {
+      if (target && target.tagName === 'SCRIPT' && target.src.includes('/_expo/static/')) setTimeout(check, 2000);
+    },
+    true,
+  );
+  addEventListener('unhandledrejection', ({ reason }) => {
+    if (/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String((reason && reason.message) || reason))) setTimeout(check, 2000);
+  });
+})('/site-data.json')</script>
     <div id="boot-loading" role="progressbar" aria-label="방또 불러오는 중">
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

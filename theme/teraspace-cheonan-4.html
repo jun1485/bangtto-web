@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -82,6 +82,7 @@
       html,
       body {
         height: 100%;
+        margin: 0;
         background: #ffffff;
       }
       /* 화면 전환 시 글자 크기 유지 */
@@ -130,13 +131,33 @@
       html:not(.phone) #root {
         word-break: keep-all;
       }
+      /* 앱 글꼴을 받는 동안 쓰는 기기 글꼴의 한글 폭을 앱 글꼴에 맞춤 */
+      @font-face {
+        font-family: 'Noto Sized';
+        src: local('Noto Sans KR'), local('NotoSansKR-Regular'), local('Noto Sans CJK KR'), local('NotoSansCJKkr-Regular');
+        size-adjust: 93.5%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 84.9%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      /* 한글 사이 가운뎃점을 넓게 그리는 글꼴 대신 사용 */
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 115%;
+        unicode-range: U+B7;
+      }
       /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
       .seo {
         flex: 1;
         overflow: auto;
         background: #ffffff;
         color: #16202b;
-        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-family: 'Pretendard Variable', Pretendard, 'Noto Sized', 'Malgun Sized', sans-serif;
         font-size: 15px;
         line-height: 1.65;
         word-break: keep-all;
@@ -231,6 +252,8 @@
       .seo-poster {
         max-width: 100%;
         height: auto;
+        aspect-ratio: 5 / 7;
+        object-fit: cover;
       }
       @media (min-width: 600px) {
         #root {
@@ -349,16 +372,104 @@
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/region/cheonan">천안 방탈출</a> › <a href="/store/teraspace-cheonan">테라스페이스 천안 아트갤러리점</a> › <span aria-current="page">아트갤러리</span></nav><h1>아트갤러리</h1><img class="seo-poster" src="https://wsrv.nl/?url=https%3A%2F%2Fteraspace.co.kr%2Fupload%2Froom%2F4_img1.jpg&amp;w=1080&amp;we&amp;output=jpg&amp;q=82" alt="아트갤러리 포스터" width="300" height="420" fetchpriority="high" /><p>천안 · <a href="/store/teraspace-cheonan">테라스페이스 천안 아트갤러리점</a> · 판타지/감성</p><ul><li>예약 가능 인원 2~6명</li><li>60분</li><li>난이도 3/5</li><li>가격 2인 48,000원 · 3인 72,000원 · 4인 96,000원 · 5인 120,000원 · 6인 144,000원</li></ul><p>주소 충남 천안시 동남구 만남로 36 3층</p><p>최종 업데이트 2026-12-22 · 방또</p><h2>예약 안내</h2><p>예약 상시 오픈 · 오픈 시각 없음</p><p><a href="https://teraspace.co.kr/booking/bk_detail?bid=1" rel="noopener">매장 공식 예약 페이지</a></p><h2>인원별 요금</h2><table><caption>아트갤러리 인원별 요금</caption><thead><tr><th scope="col">인원</th><th scope="col">총액</th><th scope="col">1인당</th></tr></thead><tbody><tr><th scope="row">2명</th><td>48,000원</td><td>24,000원</td></tr><tr><th scope="row">3명</th><td>72,000원</td><td>24,000원</td></tr><tr><th scope="row">4명</th><td>96,000원</td><td>24,000원</td></tr><tr><th scope="row">5명</th><td>120,000원</td><td>24,000원</td></tr><tr><th scope="row">6명</th><td>144,000원</td><td>24,000원</td></tr></tbody></table><p><a href="https://teraspace.co.kr/booking/bk_detail?bid=1" rel="noopener">테라스페이스 천안 아트갤러리점 공식 페이지에서 테마 소개 보기</a></p><h2>테라스페이스 천안 아트갤러리점 다른 테마와 비교</h2><table><caption>테마별 조건</caption><thead><tr><th scope="col">테마</th><th scope="col">조건</th></tr></thead><tbody><tr><th scope="row">아트갤러리 (지금 보는 테마)</th><td>2~6명 · 60분 · 난이도 3 · 2인이면 1인당 24,000원</td></tr><tr><th scope="row"><a href="/theme/teraspace-cheonan-2">오버클럭</a></th><td>2~6명 · 60분 · 난이도 3 · 2인이면 1인당 24,000원</td></tr><tr><th scope="row"><a href="/theme/teraspace-cheonan-3">이세계 선술집</a></th><td>2~6명 · 60분 · 난이도 3 · 2인이면 1인당 24,000원</td></tr><tr><th scope="row"><a href="/theme/teraspace-cheonan-1">한탕</a></th><td>2~6명 · 60분 · 난이도 4 · 2인이면 1인당 24,000원</td></tr></tbody></table><h2>가까운 매장의 비슷한 테마</h2><p>장르·난이도·플레이 시간이 비슷한 테마를 가까운 매장마다 하나씩 골랐어요. 거리는 직선거리예요.</p><ul><li><a href="/theme/sherlock-cheonan2-258">TIED</a> (셜록홈즈 천안2호점) · 바로 옆 · 드라마·감성 · 난이도 3 · 공포도 0 · 60분 · 2인 44,000원</li><li><a href="/theme/remember-cheonan-1cfcf6c9">마음 친구</a> (리멤버 방탈출 천안점) · 50m · 드라마·감성 · 난이도 3 · 공포도 0 · 60분 · 2인 44,000원</li><li><a href="/theme/sherlock-cheonan1-13">이상한 나라의 초대</a> (셜록홈즈 천안1호점) · 50m · 판타지 · 난이도 3 · 공포도 0 · 60분 · 2인 44,000원</li><li><a href="/theme/goldenkey-cheonan-32">괴물</a> (황금열쇠 아케이드 천안점) · 50m · 판타지 · 난이도 3 · 60분 · 2인 46,000원</li><li><a href="/theme/masterkey-cheonan-dujeong-65">시크릿가든</a> (플레이포인트랩 천안두정점) · 2.4km · 드라마·감성 · 난이도 4 · 60분 · 2인 44,000원</li><li><a href="/theme/masterkey-cheonan-premium-138">라퓨타</a> (플레이포인트랩 천안프리미엄점) · 100m · 판타지 · 난이도 4 · 70분 · 2인 50,000원</li></ul><p><a href="/region/cheonan">천안 방탈출 더 보기</a> · <a href="/genre/fantasy">판타지 방탈출</a> · <a href="/genre/drama">드라마·감성 방탈출</a> · <a href="/themes">다른 방탈출 테마 찾기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
-function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
-function check(){if((root.innerText||'').trim().length<40)show()}
-window.__bangttoSeoFallback=show;
-addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&String(t.src).indexOf('/_expo/static/')>=0)setTimeout(check,2000)},true);
-addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String(r&&r.message||r)))setTimeout(check,2000)})})();</script>
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/region/cheonan">천안 방탈출</a> › <a href="/store/teraspace-cheonan">테라스페이스 천안 아트갤러리점</a> › <span aria-current="page">아트갤러리</span></nav><h1>아트갤러리</h1><img class="seo-poster" src="https://wsrv.nl/?url=https%3A%2F%2Fteraspace.co.kr%2Fupload%2Froom%2F4_img1.jpg&amp;w=1080&amp;we&amp;output=jpg&amp;q=82" alt="아트갤러리 포스터" width="300" height="420" fetchpriority="high" /><p>천안 · <a href="/store/teraspace-cheonan">테라스페이스 천안 아트갤러리점</a> · 판타지/감성</p><ul><li>예약 가능 인원 2~6명</li><li>60분</li><li>난이도 3/5</li><li>가격 2인 48,000원 · 3인 72,000원 · 4인 96,000원 · 5인 120,000원 · 6인 144,000원</li></ul><p>주소 충남 천안시 동남구 만남로 36 3층</p><p>최종 업데이트 2026-12-22 · 방또</p><h2>예약 안내</h2><p>예약 상시 오픈 · 오픈 시각 없음</p><p><a href="https://teraspace.co.kr/booking/bk_detail?bid=1" rel="noopener">매장 공식 예약 페이지</a></p><h2>인원별 요금</h2><table><caption>아트갤러리 인원별 요금</caption><thead><tr><th scope="col">인원</th><th scope="col">총액</th><th scope="col">1인당</th></tr></thead><tbody><tr><th scope="row">2명</th><td>48,000원</td><td>24,000원</td></tr><tr><th scope="row">3명</th><td>72,000원</td><td>24,000원</td></tr><tr><th scope="row">4명</th><td>96,000원</td><td>24,000원</td></tr><tr><th scope="row">5명</th><td>120,000원</td><td>24,000원</td></tr><tr><th scope="row">6명</th><td>144,000원</td><td>24,000원</td></tr></tbody></table><p><a href="https://teraspace.co.kr/booking/bk_detail?bid=1" rel="noopener">테라스페이스 천안 아트갤러리점 공식 페이지에서 테마 소개 보기</a></p><h2>테라스페이스 천안 아트갤러리점 다른 테마와 비교</h2><table><caption>테마별 조건</caption><thead><tr><th scope="col">테마</th><th scope="col">조건</th></tr></thead><tbody><tr><th scope="row">아트갤러리 (지금 보는 테마)</th><td>2~6명 · 60분 · 난이도 3 · 2인이면 1인당 24,000원</td></tr><tr><th scope="row"><a href="/theme/teraspace-cheonan-2">오버클럭</a></th><td>2~6명 · 60분 · 난이도 3 · 2인이면 1인당 24,000원</td></tr><tr><th scope="row"><a href="/theme/teraspace-cheonan-3">이세계 선술집</a></th><td>2~6명 · 60분 · 난이도 3 · 2인이면 1인당 24,000원</td></tr><tr><th scope="row"><a href="/theme/teraspace-cheonan-1">한탕</a></th><td>2~6명 · 60분 · 난이도 4 · 2인이면 1인당 24,000원</td></tr></tbody></table><h2>가까운 매장의 비슷한 테마</h2><p>장르·난이도·플레이 시간이 비슷한 테마를 가까운 매장마다 하나씩 골랐어요. 거리는 직선거리예요.</p><ul><li><a href="/theme/sherlock-cheonan2-258">TIED</a> (셜록홈즈 천안2호점) · 바로 옆 · 드라마·감성 · 난이도 3 · 공포도 0 · 60분 · 2인 44,000원</li><li><a href="/theme/remember-cheonan-1cfcf6c9">마음 친구</a> (리멤버 방탈출 천안점) · 50m · 드라마·감성 · 난이도 3 · 공포도 0 · 60분 · 2인 44,000원</li><li><a href="/theme/sherlock-cheonan1-13">이상한 나라의 초대</a> (셜록홈즈 천안1호점) · 50m · 판타지 · 난이도 3 · 공포도 0 · 60분 · 2인 44,000원</li><li><a href="/theme/goldenkey-cheonan-32">괴물</a> (황금열쇠 아케이드 천안점) · 50m · 판타지 · 난이도 3 · 60분 · 2인 46,000원</li><li><a href="/theme/masterkey-cheonan-dujeong-65">시크릿가든</a> (플레이포인트랩 천안두정점) · 2.4km · 드라마·감성 · 난이도 4 · 60분 · 2인 44,000원</li><li><a href="/theme/masterkey-cheonan-premium-138">라퓨타</a> (플레이포인트랩 천안프리미엄점) · 100m · 판타지 · 난이도 4 · 70분 · 2인 50,000원</li></ul><p><a href="/region/cheonan">천안 방탈출 더 보기</a> · <a href="/genre/fantasy">판타지 방탈출</a> · <a href="/genre/drama">드라마·감성 방탈출</a> · <a href="/themes">다른 방탈출 테마 찾기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function keepStatic(dataUrl) {
+  const root = document.getElementById('root');
+  const seo = root && root.querySelector('.seo');
+  if (!seo) return;
+  // 본문이 짧은 앱 전용 주소는 대신 보여 줄 내용이 없음
+  const rich = seo.textContent.trim().length > 200;
+  const textSize = () => root.textContent.trim().length;
+  let dataReady = !dataUrl;
+  let cover = null;
+  let failed = false;
+  let scrolled = 0;
+
+  if (dataUrl) {
+    window.__bangttoSite = fetch(`${dataUrl}?t=${Math.floor(Date.now() / 600000)}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
+    window.__bangttoSite.then(() => {
+      dataReady = true;
+    });
+  }
+  seo.addEventListener('scroll', () => (scrolled = seo.scrollTop), { passive: true });
+
+  const putCover = () => {
+    const top = scrolled;
+    cover = document.createElement('div');
+    cover.style.cssText = 'position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;z-index:2147483646';
+    cover.append(seo);
+    document.body.append(cover);
+    seo.scrollTop = top;
+    root.style.visibility = 'hidden';
+  };
+
+  // 읽던 구획의 제목을 앱 화면에서 찾아 같은 높이로 맞춤
+  const keepPlace = () => {
+    const titles = [...seo.querySelectorAll('h1,h2,h3')].filter((title) => title.getBoundingClientRect().top < innerHeight / 2);
+    const title = titles.at(-1);
+    const same = title && [...root.querySelectorAll('h1,h2,h3')].find((node) => node.textContent.trim() === title.textContent.trim());
+    let scroller = same && same.parentElement;
+    while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+    if (scroller) scroller.scrollTop += same.getBoundingClientRect().top - title.getBoundingClientRect().top;
+  };
+  const takeCover = () => {
+    if (scrolled > 80) keepPlace();
+    root.style.visibility = '';
+    cover.remove();
+    cover = null;
+  };
+
+  // 글자가 더 늘지 않고 집계까지 받았을 때 앱 화면으로 바꿈, 집계가 늦거나 글자가 적은 화면은 잠시 기다린 뒤 바꿈
+  const waitScreen = (began, last, before) => {
+    if (failed) return;
+    const size = textSize();
+    const still = size === last ? before + 1 : 0;
+    const filled = size >= 40 && still > 0 && (dataReady || Date.now() - began > 1200);
+    if (filled || (size > 0 && still > 50)) takeCover();
+    else setTimeout(waitScreen, 80, began, size, still);
+  };
+  // 홈 화면 앱은 시작 그림이 화면을 덮고 있어 본문을 남기지 않음
+  if (rich && navigator.standalone !== true && !matchMedia('(display-mode: standalone)').matches) {
+    const observer = new MutationObserver(() => {
+      if (cover || root.contains(seo)) return;
+      observer.disconnect();
+      putCover();
+      waitScreen(Date.now(), 0, 0);
+    });
+    observer.observe(root, { childList: true });
+  }
+
+  const showNotice = () => {
+    if (!rich) return false;
+    if (failed) return true;
+    failed = true;
+    if (!cover) putCover();
+    const notice = document.createElement('p');
+    notice.style.cssText = 'margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif';
+    notice.innerHTML = '화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a>';
+    cover.prepend(notice);
+    return true;
+  };
+  const check = () => {
+    if (textSize() < 40) showNotice();
+  };
+  window.__bangttoSeoFallback = showNotice;
+  addEventListener(
+    'error',
+    ({ target }) => {
+      if (target && target.tagName === 'SCRIPT' && target.src.includes('/_expo/static/')) setTimeout(check, 2000);
+    },
+    true,
+  );
+  addEventListener('unhandledrejection', ({ reason }) => {
+    if (/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String((reason && reason.message) || reason))) setTimeout(check, 2000);
+  });
+})('/site-data.json')</script>
     <div id="boot-loading" role="progressbar" aria-label="방또 불러오는 중">
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

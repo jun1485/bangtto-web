@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -86,6 +86,7 @@
       html,
       body {
         height: 100%;
+        margin: 0;
         background: #ffffff;
       }
       /* 화면 전환 시 글자 크기 유지 */
@@ -134,13 +135,33 @@
       html:not(.phone) #root {
         word-break: keep-all;
       }
+      /* 앱 글꼴을 받는 동안 쓰는 기기 글꼴의 한글 폭을 앱 글꼴에 맞춤 */
+      @font-face {
+        font-family: 'Noto Sized';
+        src: local('Noto Sans KR'), local('NotoSansKR-Regular'), local('Noto Sans CJK KR'), local('NotoSansCJKkr-Regular');
+        size-adjust: 93.5%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 84.9%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      /* 한글 사이 가운뎃점을 넓게 그리는 글꼴 대신 사용 */
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 115%;
+        unicode-range: U+B7;
+      }
       /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
       .seo {
         flex: 1;
         overflow: auto;
         background: #ffffff;
         color: #16202b;
-        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-family: 'Pretendard Variable', Pretendard, 'Noto Sized', 'Malgun Sized', sans-serif;
         font-size: 15px;
         line-height: 1.65;
         word-break: keep-all;
@@ -235,6 +256,8 @@
       .seo-poster {
         max-width: 100%;
         height: auto;
+        aspect-ratio: 5 / 7;
+        object-fit: cover;
       }
       @media (min-width: 600px) {
         #root {
@@ -354,16 +377,104 @@
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/guide">방탈출 가이드</a> › <span aria-current="page">방또가 방탈출 정보를 모으고 집계하는 방법</span></nav><h1>방또가 방탈출 정보를 모으고 집계하는 방법</h1><p>매장 정보와 예약 기록을 어디서 가져오고 얼마나 자주 확인하는지, 숫자를 셀 때 무엇을 빼는지, 틀린 정보를 어떻게 고치는지 적었어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-12-22 · 최종 업데이트 2026-12-22</p><section><h2>매장이 공개한 정보만 옮겨요</h2><p>2026년 12월 22일 기준으로 방또에는 전국 매장 411곳과 테마 1,857개가 등록돼 있어요. 성인 표기가 있는 14개는 목록에서 빼기 때문에 테마 찾기에는 1,843개가 나와요. 테마 이름과 난이도, 공포도, 인원, 요금, 플레이 시간은 모두 매장이 공식 홈페이지나 예약 페이지에 공개한 내용이에요.</p><p>매장이 밝히지 않은 값은 비워 두고, 통계를 낼 때도 빼고 세요. 두 가지는 예외예요. 장르를 적지 않은 테마 301개는 소개글을 보고 분류했고, 공포도가 빈 테마 121개에는 추정한 값을 「방또 추정」이라고 적어 매장 값과 구분해요.</p><table><caption>테마 1,857개 가운데 매장이 값을 공개한 수</caption><thead><tr><th scope="col">항목</th><th scope="col">테마 수</th><th scope="col">비율</th></tr></thead><tbody><tr><th scope="row">플레이 시간</th><td>1,807개</td><td>97%</td></tr><tr><th scope="row">난이도</th><td>1,791개</td><td>96%</td></tr><tr><th scope="row">요금</th><td>1,796개</td><td>97%</td></tr><tr><th scope="row">장르</th><td>1,169개</td><td>63%</td></tr><tr><th scope="row">공포도</th><td>843개</td><td>45%</td></tr></tbody></table></section><section><h2>얼마나 자주 다시 확인하나요</h2><p>매장과 테마 정보는 매주 월요일에 매장 페이지를 다시 읽고, 바뀐 곳을 골라 검토한 뒤 반영해요. 12월 21일에는 테마 1,022개를 다시 확인했어요. 자동으로 읽을 수 없는 매장은 따로 시간을 내서 보기 때문에 반영이 더 늦을 수 있어요.</p><p>예약 화면은 남은 회차를 볼 수 있는 매장 280곳, 테마 1,261개를 확인해요. 2026년 11월 4일에 시작했고, 매장과 날짜에 따라 몇 분에서 몇 시간 간격으로 봐요. 플레이 날짜가 가까울수록 자주 확인해요.</p><p>예약 통계는 매일 새벽에 다시 계산해요. 그래서 통계에 적힌 마감률은 지금 예약 화면과 다를 수 있어요. 지금 남은 자리는 매장 예약 페이지에서 확인하세요.</p></section><section><h2>예약 오픈 시각은 공지와 화면을 맞춰 봐요</h2><p>예약이 몇 시에, 며칠 뒤 날짜까지 열리는지는 매장 공지를 보고 규칙으로 적어요. 매장 397곳의 규칙마다 확인한 주소와 날짜를 함께 남겨 둬요. 정해진 시각에 여는 매장이 221곳, 시각을 두지 않고 받는 매장이 176곳이에요.</p><p>적어 둔 규칙은 예약 화면에서 새 날짜가 실제로 열린 때와 맞춰 봐요. 어긋난 매장이 나오면 공지를 다시 보고 고쳐요. 이 대조 결과는 「방탈출 예약 오픈 시간에 맞춰 예약하는 요령」에 실었어요.</p></section><section><h2>첫날 마감과 차는 때는 따로 세요</h2><p>열리자마자 차는 회차와 며칠에 걸쳐 차는 회차를 한데 섞으면 어느 쪽에도 맞지 않는 숫자가 나와요. 그래서 둘로 나눠 세요.</p><ul><li>첫날 마감: 최근 2주에 예약이 열린 회차 가운데 하루 안에 찬 비율이에요. 처음 확인했을 때 이미 마감이던 회차도 첫날에 찬 것으로 세고, 첫날에 한 번도 확인하지 못한 회차는 빼요.</li><li>차는 때: 최근 4주에 플레이한 회차가 마지막으로 마감된 시각과 시작 시각의 차이예요. 첫날에 찬 회차는 위에서 이미 셌으니 빼요.</li><li>시작 3시간 전을 지나 마감된 회차는 차는 때에 넣지 않아요. 손님이 찬 것이 아니라 온라인 접수를 닫은 매장이 섞이기 때문이에요.</li><li>매장이 여러 회차를 한꺼번에 닫은 기록도 빼요. 한 번 확인하는 사이에 같은 날짜의 회차가 한 테마에서 세 개 이상 또는 한 매장에서 다섯 개 이상 함께 닫히거나, 한 테마의 회차가 여러 날짜에 걸쳐 여섯 개 이상 함께 닫히면 손님이 예약한 것으로 보지 않아요.</li><li>예약된 회차를 화면에서 아예 지우는 매장도 있어요. 보이다가 사라진 회차는 마감으로 세요.</li><li>보통 값으로는 평균 대신 가운데 값을 써요. 유난히 일찍 찬 몇 회차에 끌려가지 않아요.</li><li>기록이 15회차보다 적으면 숫자를 보여 주지 않아요. 첫날 마감 순위는 20회차 넘게 연 테마로만 만들어요.</li></ul></section><section><h2>빈자리는 마감됐다가 다시 열린 회차예요</h2><p>빈자리 기록은 마감이던 회차가 예약 가능으로 바뀐 순간을 적은 것이에요. 대부분 취소 자리지만 매장이 막아 둔 회차를 푼 경우도 섞일 수 있어요. 예약 화면만 보고는 둘을 구별할 수 없어요.</p><p>예약 오픈 시각 앞 10분부터 뒤 1시간 사이에 열린 회차는 취소가 아니라 새로 열린 것이라 빼요. 확인과 확인 사이에 열렸다가 바로 찬 자리는 기록에 남지 않으니, 실제로 나온 자리는 기록보다 조금 더 많아요.</p></section><section><h2>요금과 후기, 순위의 기준</h2><ul><li>1인당 요금은 그 인원의 총액을 인원으로 나눈 값이에요. 같은 인원에 요금이 여러 개라 하나로 정할 수 없는 테마는 통계에서 빼요.</li><li>별점과 후기는 방또 이용자가 남긴 것만 실어요. 작성 이벤트로 적립금을 받은 후기에는 「후기 이벤트 적립」 표시를 붙여요.</li><li>서로 다른 세 사람이 신고한 후기는 먼저 가리고 내용을 확인해요.</li><li>테마 순위는 예약 기록과 후기 수로만 정해요. 매장에서 돈을 받고 순서를 바꾸지 않아요.</li><li>방또는 예약과 결제를 대신하지 않고, 예약 수수료도 받지 않아요.</li></ul></section><section><h2>고친 기록</h2><p>숫자를 세는 기준이나 여러 화면에 영향을 주는 정보를 바꾸면 날짜와 이유를 남겨요.</p><ul><li>2026년 12월 22일: 빈자리 기록에서 예약 오픈으로 새로 열린 회차를 빼도록 기준을 고쳤어요. 최근 4주 기록이 18,491회차에서 16,354회차로 줄었고, 「방탈출 빈자리(취소표) 잡는 법」의 숫자도 새 기준으로 다시 계산했어요.</li><li>2026년 12월 22일: 토끼굴 홍대점의 예약 오픈 시각을 23:00에서 21:00으로 고쳤어요. 매장은 12월 1일부터 시각을 바꿨는데 방또가 늦게 반영했어요.</li><li>2026년 12월 22일: 둠이스케이프 FEAR점(수원)이 여는 날짜를 5일 뒤에서 7일 뒤로 고쳤어요.</li><li>2026년 12월 22일: 머더파커 13개 지점 테마 50개의 인원별 요금을 고쳤어요. 요금표의 「1인당」 글자를 인원 칸으로 잘못 읽어 금액이 한 칸씩 밀려 있었고, 웹에서는 요금이 비어 있었어요.</li><li>2026년 12월 22일: 네이버로 예약받는 매장 149곳의 예약 화면을 열어 요금이 적힌 곳을 저장된 값과 맞춰 봤어요. 바뀌었거나 틀린 테마 15개를 고치고, 요금이 비었거나 일부 인원만 있던 테마 57개에 인원별 금액을 채웠어요.</li></ul></section><section><h2>틀린 정보를 알려 주세요</h2><p>문의 페이지(bangtto.com/inquiry)에서 매장명, 테마명, 바뀐 항목과 공식 안내 주소를 보내 주세요. 로그인하지 않아도 보낼 수 있고, 매장 안내와 맞춰 본 뒤 고쳐요.</p><p>매장을 운영하는 분은 정보 수정뿐 아니라 게재 중단도 같은 곳에서 요청할 수 있어요.</p></section><h2>다른 가이드</h2><p><a href="/guide/data-report">방탈출 예약 데이터 리포트, 차는 때와 빈자리·오픈·가격</a> · <a href="/guide/price">방탈출 가격, 지역·인원·플레이 시간별로 비교하기</a> · <a href="/guide/seoul-regions">서울 방탈출 상권 비교, 일행에 맞는 동네 고르기</a> · <a href="/guide/gyeonggi-incheon-regions">경기·인천 방탈출 가격 비교, 지역별 1인당 금액</a> · <a href="/guide/busan-regions">부산 방탈출 지역 비교, 하루 일정 짜는 순서</a> · <a href="/guide/local-cities">지방 도시 방탈출, 서울과 다른 점 비교</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
-function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
-function check(){if((root.innerText||'').trim().length<40)show()}
-window.__bangttoSeoFallback=show;
-addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&String(t.src).indexOf('/_expo/static/')>=0)setTimeout(check,2000)},true);
-addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String(r&&r.message||r)))setTimeout(check,2000)})})();</script>
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/guide">방탈출 가이드</a> › <span aria-current="page">방또가 방탈출 정보를 모으고 집계하는 방법</span></nav><h1>방또가 방탈출 정보를 모으고 집계하는 방법</h1><p>매장 정보와 예약 기록을 어디서 가져오고 얼마나 자주 확인하는지, 숫자를 셀 때 무엇을 빼는지, 틀린 정보를 어떻게 고치는지 적었어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-12-22 · 최종 업데이트 2026-12-22</p><section><h2>매장이 공개한 정보만 옮겨요</h2><p>2026년 12월 22일 기준으로 방또에는 전국 매장 411곳과 테마 1,855개가 등록돼 있어요. 성인 표기가 있는 14개는 웹 목록과 통계에서 빼서, 가이드의 숫자는 나머지 1,841개를 세어 만들어요. 테마 이름과 난이도, 공포도, 인원, 요금, 플레이 시간은 모두 매장이 공식 홈페이지나 예약 페이지에 공개한 내용이에요.</p><p>매장이 밝히지 않은 값은 비워 두고, 통계를 낼 때도 빼고 세요. 두 가지만 예외예요. 매장이 장르를 적지 않은 683개 가운데 296개는 소개글을 보고 장르를 짐작했고, 공포도가 빈 1,009개 가운데 119개에는 「방또 추정」이라고 적은 값을 넣어 매장 값과 구분해요. 나머지는 빈칸으로 둬요.</p><table><caption>테마 1,841개 가운데 매장이 값을 공개한 수</caption><thead><tr><th scope="col">항목</th><th scope="col">테마 수</th><th scope="col">비율</th></tr></thead><tbody><tr><th scope="row">플레이 시간</th><td>1,791개</td><td>97%</td></tr><tr><th scope="row">난이도</th><td>1,775개</td><td>96%</td></tr><tr><th scope="row">요금</th><td>1,780개</td><td>97%</td></tr><tr><th scope="row">장르</th><td>1,158개</td><td>63%</td></tr><tr><th scope="row">공포도</th><td>832개</td><td>45%</td></tr></tbody></table></section><section><h2>얼마나 자주 다시 확인하나요</h2><p>매장과 테마 정보는 매주 월요일에 매장 페이지를 다시 읽고, 바뀐 곳을 골라 검토한 뒤 반영해요. 12월 21일에는 테마 1,022개를 다시 확인했어요. 자동으로 읽을 수 없는 매장은 따로 시간을 내서 보기 때문에 반영이 더 늦을 수 있어요.</p><p>예약 화면은 남은 회차를 볼 수 있는 매장 280곳, 테마 1,261개를 확인해요. 2026년 11월 4일에 시작했고, 매장과 날짜에 따라 몇 분에서 몇 시간 간격으로 봐요. 플레이 날짜가 가까울수록 자주 확인해요.</p><p>첫날 마감과 차는 때는 매일 새벽에 다시 계산해요. 날짜별 남은 회차 표는 표에 적힌 시각에 확인한 값이라 지금 예약 화면과 다를 수 있어요. 지금 남은 자리는 매장 예약 페이지에서 확인하세요.</p></section><section><h2>예약 오픈 시각은 공지와 화면을 맞춰 봐요</h2><p>예약이 몇 시에, 며칠 뒤 날짜까지 열리는지는 매장 공지를 보고 규칙으로 적어요. 매장 397곳의 규칙마다 확인한 주소와 날짜를 함께 남겨 둬요. 정해진 시각에 여는 매장이 221곳, 시각을 두지 않고 받는 매장이 176곳이에요.</p><p>적어 둔 규칙은 예약 화면에서 새 날짜가 실제로 열린 때와 맞춰 봐요. 어긋난 매장이 나오면 공지를 다시 보고 고쳐요. 이 대조 결과는 <a href="/guide/open-time">「방탈출 예약 오픈 시간에 맞춰 예약하는 요령」</a>에 실었어요.</p></section><section><h2>첫날 마감과 차는 때는 따로 세요</h2><p>열리자마자 차는 회차와 며칠에 걸쳐 차는 회차를 한데 섞으면 어느 쪽에도 맞지 않는 숫자가 나와요. 그래서 둘로 나눠 세요.</p><ul><li>첫날 마감: 최근 2주에 예약이 열린 회차 가운데 하루 안에 찬 비율이에요. 처음 확인했을 때 이미 마감이던 회차도 첫날에 찬 것으로 세고, 첫날에 한 번도 확인하지 못한 회차는 빼요.</li><li>차는 때: 최근 4주에 플레이한 회차가 마지막으로 마감된 시각과 시작 시각의 차이예요. 첫날에 찬 회차는 위에서 이미 셌으니 빼요.</li><li>시작 3시간 전을 지나 마감된 회차는 차는 때에 넣지 않아요. 손님이 찬 것이 아니라 온라인 접수를 닫은 매장이 섞이기 때문이에요.</li><li>매장이 여러 회차를 한꺼번에 닫은 기록도 빼요. 한 번 확인하는 사이에 같은 날짜의 회차가 한 테마에서 세 개 이상 또는 한 매장에서 다섯 개 이상 함께 닫히거나, 한 테마의 회차가 여러 날짜에 걸쳐 여섯 개 이상 함께 닫히면 손님이 예약한 것으로 보지 않아요.</li><li>예약된 회차를 화면에서 아예 지우는 매장도 있어요. 보이다가 사라진 회차는 마감으로 세요.</li><li>보통 값으로는 평균 대신 가운데 값을 써요. 유난히 일찍 찬 몇 회차에 끌려가지 않아요.</li><li>기록이 15회차보다 적으면 숫자를 보여 주지 않아요. 첫날 마감 순위는 20회차 넘게 연 테마로만 만들어요.</li></ul></section><section><h2>빈자리는 마감됐다가 다시 열린 회차예요</h2><p>빈자리 기록은 마감이던 회차가 예약 가능으로 바뀐 순간을 적은 것이에요. 대부분 취소 자리지만 매장이 막아 둔 회차를 푼 경우도 섞일 수 있어요. 예약 화면만 보고는 둘을 구별할 수 없어요.</p><p>그 회차의 예약이 처음 열리는 시각 앞 10분부터 뒤 1시간 사이에 열린 것은 취소가 아니라 새로 열린 것이라 빼요. 자정에 예약을 여는 매장이라도, 며칠 전에 이미 열려 있던 날짜의 회차가 자정 무렵 다시 열렸다면 취소 자리로 세요. 확인과 확인 사이에 열렸다가 바로 찬 자리는 기록에 남지 않으니, 실제로 나온 자리는 기록보다 조금 더 많아요.</p></section><section><h2>요금과 후기, 순위의 기준</h2><ul><li>1인당 요금은 그 인원의 총액을 인원으로 나눈 값이에요. 같은 인원에 요금이 여러 개라 하나로 정할 수 없는 테마는 통계에서 빼요.</li><li>별점과 후기는 방또 이용자가 남긴 것만 실어요. 작성 이벤트로 적립금을 받은 후기에는 「후기 이벤트 적립」 표시를 붙여요.</li><li>서로 다른 세 사람이 신고한 후기는 먼저 가리고 내용을 확인해요.</li><li>테마 순위는 예약 기록과 후기 수로만 정해요. 매장에서 돈을 받고 순서를 바꾸지 않아요.</li><li>방또는 예약과 결제를 대신하지 않고, 예약 수수료도 받지 않아요.</li></ul></section><section><h2>고친 기록</h2><p>숫자를 세는 기준이나 여러 화면에 영향을 주는 정보를 바꾸면 날짜와 이유를 남겨요.</p><ul><li>2026년 12월 22일: 가이드 글에 적은 테마 수와 요금, 난이도 비율을 지금 등록된 테마로 전부 다시 셌어요. 11월 말에 적어 둔 숫자가 그 뒤에 바뀐 매장 정보와 어긋나 있었어요.</li><li>2026년 12월 22일: 예약 상품이 없어진 테마 3개를 내리고 새 테마 1개를 넣어, 등록된 테마가 1,857개에서 1,855개가 됐어요.</li><li>2026년 12월 22일: 빈자리 기록에서 예약 오픈으로 새로 열린 회차를 빼도록 기준을 고쳤어요. 최근 4주 기록이 18,491회차에서 16,354회차로 줄었고, <a href="/guide/vacancy">「방탈출 빈자리(취소표) 잡는 법」</a>의 숫자도 새 기준으로 다시 계산했어요.</li><li>2026년 12월 22일: 토끼굴 홍대점의 예약 오픈 시각을 23:00에서 21:00으로 고쳤어요. 매장은 12월 1일부터 시각을 바꿨는데 방또가 늦게 반영했어요.</li><li>2026년 12월 22일: 둠이스케이프 FEAR점(수원)이 여는 날짜를 5일 뒤에서 7일 뒤로 고쳤어요.</li><li>2026년 12월 22일: 머더파커 13개 지점 테마 50개의 인원별 요금을 고쳤어요. 요금표의 「1인당」 글자를 인원 칸으로 잘못 읽어 금액이 한 칸씩 밀려 있었고, 웹에서는 요금이 비어 있었어요.</li><li>2026년 12월 22일: 네이버로 예약받는 매장 149곳의 예약 화면을 열어 요금이 적힌 곳을 저장된 값과 맞춰 봤어요. 바뀌었거나 틀린 테마 15개를 고치고, 요금이 비었거나 일부 인원만 있던 테마 57개에 인원별 금액을 채웠어요.</li></ul></section><section><h2>틀린 정보를 알려 주세요</h2><p>문의 페이지(bangtto.com/inquiry)에서 매장명, 테마명, 바뀐 항목과 공식 안내 주소를 보내 주세요. 로그인하지 않아도 보낼 수 있고, 매장 안내와 맞춰 본 뒤 고쳐요.</p><p>매장을 운영하는 분은 정보 수정뿐 아니라 게재 중단도 같은 곳에서 요청할 수 있어요.</p></section><h2>다른 가이드</h2><p><a href="/guide/data-report">방탈출 예약 데이터 리포트, 차는 때와 빈자리·오픈·가격</a> · <a href="/guide/price">방탈출 가격, 지역·인원·플레이 시간별로 비교하기</a> · <a href="/guide/seoul-regions">서울 방탈출 상권 비교, 일행에 맞는 동네 고르기</a> · <a href="/guide/gyeonggi-incheon-regions">경기·인천 방탈출 가격 비교, 지역별 1인당 금액</a> · <a href="/guide/busan-regions">부산 방탈출 지역 비교, 하루 일정 짜는 순서</a> · <a href="/guide/local-cities">지방 도시 방탈출, 서울과 다른 점 비교</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function keepStatic(dataUrl) {
+  const root = document.getElementById('root');
+  const seo = root && root.querySelector('.seo');
+  if (!seo) return;
+  // 본문이 짧은 앱 전용 주소는 대신 보여 줄 내용이 없음
+  const rich = seo.textContent.trim().length > 200;
+  const textSize = () => root.textContent.trim().length;
+  let dataReady = !dataUrl;
+  let cover = null;
+  let failed = false;
+  let scrolled = 0;
+
+  if (dataUrl) {
+    window.__bangttoSite = fetch(`${dataUrl}?t=${Math.floor(Date.now() / 600000)}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
+    window.__bangttoSite.then(() => {
+      dataReady = true;
+    });
+  }
+  seo.addEventListener('scroll', () => (scrolled = seo.scrollTop), { passive: true });
+
+  const putCover = () => {
+    const top = scrolled;
+    cover = document.createElement('div');
+    cover.style.cssText = 'position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;z-index:2147483646';
+    cover.append(seo);
+    document.body.append(cover);
+    seo.scrollTop = top;
+    root.style.visibility = 'hidden';
+  };
+
+  // 읽던 구획의 제목을 앱 화면에서 찾아 같은 높이로 맞춤
+  const keepPlace = () => {
+    const titles = [...seo.querySelectorAll('h1,h2,h3')].filter((title) => title.getBoundingClientRect().top < innerHeight / 2);
+    const title = titles.at(-1);
+    const same = title && [...root.querySelectorAll('h1,h2,h3')].find((node) => node.textContent.trim() === title.textContent.trim());
+    let scroller = same && same.parentElement;
+    while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+    if (scroller) scroller.scrollTop += same.getBoundingClientRect().top - title.getBoundingClientRect().top;
+  };
+  const takeCover = () => {
+    if (scrolled > 80) keepPlace();
+    root.style.visibility = '';
+    cover.remove();
+    cover = null;
+  };
+
+  // 글자가 더 늘지 않고 집계까지 받았을 때 앱 화면으로 바꿈, 집계가 늦거나 글자가 적은 화면은 잠시 기다린 뒤 바꿈
+  const waitScreen = (began, last, before) => {
+    if (failed) return;
+    const size = textSize();
+    const still = size === last ? before + 1 : 0;
+    const filled = size >= 40 && still > 0 && (dataReady || Date.now() - began > 1200);
+    if (filled || (size > 0 && still > 50)) takeCover();
+    else setTimeout(waitScreen, 80, began, size, still);
+  };
+  // 홈 화면 앱은 시작 그림이 화면을 덮고 있어 본문을 남기지 않음
+  if (rich && navigator.standalone !== true && !matchMedia('(display-mode: standalone)').matches) {
+    const observer = new MutationObserver(() => {
+      if (cover || root.contains(seo)) return;
+      observer.disconnect();
+      putCover();
+      waitScreen(Date.now(), 0, 0);
+    });
+    observer.observe(root, { childList: true });
+  }
+
+  const showNotice = () => {
+    if (!rich) return false;
+    if (failed) return true;
+    failed = true;
+    if (!cover) putCover();
+    const notice = document.createElement('p');
+    notice.style.cssText = 'margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif';
+    notice.innerHTML = '화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a>';
+    cover.prepend(notice);
+    return true;
+  };
+  const check = () => {
+    if (textSize() < 40) showNotice();
+  };
+  window.__bangttoSeoFallback = showNotice;
+  addEventListener(
+    'error',
+    ({ target }) => {
+      if (target && target.tagName === 'SCRIPT' && target.src.includes('/_expo/static/')) setTimeout(check, 2000);
+    },
+    true,
+  );
+  addEventListener('unhandledrejection', ({ reason }) => {
+    if (/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String((reason && reason.message) || reason))) setTimeout(check, 2000);
+  });
+})('/site-data.json')</script>
     <div id="boot-loading" role="progressbar" aria-label="방또 불러오는 중">
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

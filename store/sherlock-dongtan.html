@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -84,6 +84,7 @@
       html,
       body {
         height: 100%;
+        margin: 0;
         background: #ffffff;
       }
       /* 화면 전환 시 글자 크기 유지 */
@@ -132,13 +133,33 @@
       html:not(.phone) #root {
         word-break: keep-all;
       }
+      /* 앱 글꼴을 받는 동안 쓰는 기기 글꼴의 한글 폭을 앱 글꼴에 맞춤 */
+      @font-face {
+        font-family: 'Noto Sized';
+        src: local('Noto Sans KR'), local('NotoSansKR-Regular'), local('Noto Sans CJK KR'), local('NotoSansCJKkr-Regular');
+        size-adjust: 93.5%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 84.9%;
+        unicode-range: U+20, U+3131-318E, U+AC00-D7A3;
+      }
+      /* 한글 사이 가운뎃점을 넓게 그리는 글꼴 대신 사용 */
+      @font-face {
+        font-family: 'Malgun Sized';
+        src: local('Malgun Gothic'), local('MalgunGothic');
+        size-adjust: 115%;
+        unicode-range: U+B7;
+      }
       /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
       .seo {
         flex: 1;
         overflow: auto;
         background: #ffffff;
         color: #16202b;
-        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-family: 'Pretendard Variable', Pretendard, 'Noto Sized', 'Malgun Sized', sans-serif;
         font-size: 15px;
         line-height: 1.65;
         word-break: keep-all;
@@ -233,6 +254,8 @@
       .seo-poster {
         max-width: 100%;
         height: auto;
+        aspect-ratio: 5 / 7;
+        object-fit: cover;
       }
       @media (min-width: 600px) {
         #root {
@@ -351,16 +374,104 @@
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/region/dongtan">동탄 방탈출</a> › <span aria-current="page">셜록홈즈 동탄점</span></nav><h1>셜록홈즈 동탄점</h1><p><a href="/region/dongtan">동탄 방탈출</a> · 경기 화성시 동탄중심상가2길 5 리더스프라자 3층</p><p>최종 업데이트 2026-12-22 · 방또</p><p>테마 6개를 운영해요. 플레이 시간은 60~70분이에요. 둘이 가면 한 사람이 22,000~24,000원을 내요.</p><p>장르는 판타지 2개, 공포 1개, 드라마·감성 1개 등이에요.</p><p>공개된 난이도는 「거짓말」 테마가 3으로 가장 낮고 「호텔:사라진 다이아몬드」 테마가 4로 가장 높아요.</p><p>「거짓말」, 「던전을 부탁해」, 「좀비여친」 등 4개 테마는 매장이 공포도를 0으로 공개했어요.</p><p>최근 기록으로는 「호텔:사라진 다이아몬드」 테마가 플레이 1.5일 전쯤 차서 가장 빠르고, 「거짓말」 테마는 플레이 20시간 전까지도 자리가 남아 있는 편이었어요.</p><h2>예약 오픈</h2><ul><li>1년 뒤까지 예약 가능 · 오픈 시각 없음</li></ul><p><a href="https://sherlock-holmes.co.kr/reservation/index.php?sido=9&amp;bno=79#reservation" rel="noopener">매장 공식 예약 페이지</a></p><h2>예약이 차는 때</h2><p><strong>최근 4주에 찬 회차의 절반은 플레이 22시간 전보다 일찍 찼어요.</strong></p><p>평일 회차(2일 전)가 토·일 회차(20시간 전)보다 오히려 먼저 차요.</p><p>동탄 기준(19시간 전)과 비슷한 속도로 차요.</p><table><caption>회차가 플레이 며칠 전에 찼는지</caption><thead><tr><th scope="col">당일</th><th scope="col">1~2일 전</th><th scope="col">3~6일 전</th><th scope="col">1주 전</th><th scope="col">2주 이상 전</th></tr></thead><tbody><tr><th scope="row">24%</th><td>54%</td><td>13%</td><td>9%</td><td>0%</td></tr></tbody></table><table><caption>시간대별로 보통 차는 때</caption><thead><tr><th scope="col">오후</th><th scope="col">저녁</th></tr></thead><tbody><tr><th scope="row">1.2일 전</th><td>9시간 전</td></tr></tbody></table><p>11월 24일~12월 21일에 플레이한 회차 중 마감 92개 기준 · <a href="/guide/how-we-collect">집계 기준</a></p><h2>앞으로 2주 예약 현황</h2><p>가장 많이 찬 날은 12월 25일(금)로 53회차 중 23회차가 마감이에요. 남은 회차는 모두 652개이고, 주말·공휴일 중에는 1월 1일(금)에 94개로 가장 많아요.</p><table><caption>날짜별 회차와 마감 (12월 22일 13:04 기준)</caption><thead><tr><th scope="col">플레이 날짜</th><th scope="col">전체</th><th scope="col">마감</th><th scope="col">남은 회차</th></tr></thead><tbody><tr><th scope="row">12월 22일(화)</th><td>41</td><td>2 (5%)</td><td>39</td></tr><tr><th scope="row">12월 23일(수)</th><td>41</td><td>2 (5%)</td><td>39</td></tr><tr><th scope="row">12월 24일(목)</th><td>41</td><td>2 (5%)</td><td>39</td></tr><tr><th scope="row">12월 25일(금) 성탄절</th><td>53</td><td>23 (43%)</td><td>30</td></tr><tr><th scope="row">12월 26일(토)</th><td>53</td><td>5 (9%)</td><td>48</td></tr><tr><th scope="row">12월 27일(일)</th><td>53</td><td>1 (2%)</td><td>52</td></tr><tr><th scope="row">12월 28일(월)</th><td>41</td><td>0 (0%)</td><td>41</td></tr><tr><th scope="row">12월 29일(화)</th><td>41</td><td>0 (0%)</td><td>41</td></tr><tr><th scope="row">12월 30일(수)</th><td>41</td><td>0 (0%)</td><td>41</td></tr><tr><th scope="row">12월 31일(목)</th><td>41</td><td>0 (0%)</td><td>41</td></tr><tr><th scope="row">1월 1일(금) 새해 첫날</th><td>94</td><td>0 (0%)</td><td>94</td></tr><tr><th scope="row">1월 2일(토)</th><td>53</td><td>0 (0%)</td><td>53</td></tr><tr><th scope="row">1월 3일(일)</th><td>53</td><td>0 (0%)</td><td>53</td></tr><tr><th scope="row">1월 4일(월)</th><td>41</td><td>0 (0%)</td><td>41</td></tr></tbody></table><h2>셜록홈즈 동탄점 테마 6개 비교</h2><table><caption>테마별 조건과 최근 4주 예약 기록</caption><thead><tr><th scope="col">테마</th><th scope="col">조건</th><th scope="col">예약과 후기</th></tr></thead><tbody><tr><th scope="row"><a href="/theme/sherlock-dongtan-165">호텔:사라진 다이아몬드</a></th><td>2~6명 · 60분 · 난이도 4 · 공포도 0 · 2인이면 1인당 22,000원</td><td>보통 1.5일 전 마감 · 앞으로 7일 9% 참 · 4주 빈자리 7회차</td></tr><tr><th scope="row"><a href="/theme/sherlock-dongtan-272">귀신이 산다</a></th><td>2~6명 · 70분 · 난이도 4 · 공포도 2 · 2인이면 1인당 24,000원</td><td>보통 21시간 전 마감 · 앞으로 7일 19% 참 · 4주 빈자리 3회차</td></tr><tr><th scope="row"><a href="/theme/sherlock-dongtan-273">거짓말</a></th><td>2~6명 · 60분 · 난이도 3 · 공포도 0 · 2인이면 1인당 22,000원</td><td>보통 20시간 전 마감 · 앞으로 7일 13% 참 · 4주 빈자리 5회차</td></tr><tr><th scope="row"><a href="/theme/sherlock-dongtan-254">던전을 부탁해</a></th><td>2~6명 · 60분 · 난이도 4 · 공포도 0 · 2인이면 1인당 22,000원</td><td>앞으로 7일 4% 참 · 4주 빈자리 4회차</td></tr><tr><th scope="row"><a href="/theme/sherlock-dongtan-274">좀비여친</a></th><td>2~6명 · 60분 · 난이도 3 · 공포도 0 · 2인이면 1인당 22,000원</td><td>앞으로 7일 15% 참 · 4주 빈자리 4회차</td></tr><tr><th scope="row"><a href="/theme/sherlock-dongtan-265">지옥의 배달부</a></th><td>2~6명 · 60분 · 난이도 3 · 공포도 1 · 2인이면 1인당 22,000원</td><td>앞으로 7일 7% 참 · 4주 빈자리 5회차</td></tr></tbody></table><h2>가까운 방탈출 매장</h2><table><caption>직선거리로 잰 가까운 매장</caption><thead><tr><th scope="col">매장</th><th scope="col">거리</th><th scope="col">테마</th><th scope="col">예약 오픈</th><th scope="col">보통 차는 때</th><th scope="col">앞으로 7일 마감</th></tr></thead><tbody><tr><th scope="row"><a href="/store/signalhunter-dongtan">시그널헌터 동탄점</a></th><td>바로 옆</td><td>5</td><td>-</td><td>18시간 전</td><td>2%</td></tr><tr><th scope="row"><a href="/store/masterkey-dongtan">마스터키 동탄프라임</a></th><td>50m</td><td>4</td><td>매일 00:00에 7일 뒤 날짜 오픈</td><td>-</td><td>-</td></tr><tr><th scope="row"><a href="/store/movieescape-dongtan">무비이스케이프 동탄 북광장점</a></th><td>100m</td><td>4</td><td>예약 상시 오픈</td><td>-</td><td>-</td></tr><tr><th scope="row"><a href="/store/movieescape-dongtan-south">무비이스케이프 동탄 남광장점</a></th><td>550m</td><td>4</td><td>예약 상시 오픈</td><td>-</td><td>-</td></tr><tr><th scope="row"><a href="/store/goldentime-suwon1">골든타임이스케이프 1호점</a></th><td>5.2km</td><td>4</td><td>매일 00:00에 7일 뒤 날짜 오픈</td><td>13시간 전</td><td>8%</td></tr><tr><th scope="row"><a href="/store/goldentime-suwon2">골든타임이스케이프 2호점</a></th><td>5.2km</td><td>2</td><td>매일 00:00에 7일 뒤 날짜 오픈</td><td>21시간 전</td><td>37%</td></tr></tbody></table></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
-function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
-function check(){if((root.innerText||'').trim().length<40)show()}
-window.__bangttoSeoFallback=show;
-addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&String(t.src).indexOf('/_expo/static/')>=0)setTimeout(check,2000)},true);
-addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String(r&&r.message||r)))setTimeout(check,2000)})})();</script>
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/region/dongtan">동탄 방탈출</a> › <span aria-current="page">셜록홈즈 동탄점</span></nav><h1>셜록홈즈 동탄점</h1><p><a href="/region/dongtan">동탄 방탈출</a> · 경기 화성시 동탄중심상가2길 5 리더스프라자 3층</p><p>최종 업데이트 2026-12-22 · 방또</p><p>테마 6개를 운영해요. 플레이 시간은 60~70분이에요. 둘이 가면 한 사람이 22,000~24,000원을 내요.</p><p>장르는 판타지 2개, 공포 1개, 드라마·감성 1개 등이에요.</p><p>공개된 난이도는 「거짓말」 테마가 3으로 가장 낮고 「호텔:사라진 다이아몬드」 테마가 4로 가장 높아요.</p><p>「거짓말」, 「던전을 부탁해」, 「좀비여친」 등 4개 테마는 매장이 공포도를 0으로 공개했어요.</p><p>최근 기록으로는 「호텔:사라진 다이아몬드」 테마가 플레이 1.5일 전쯤 차서 가장 빠르고, 「거짓말」 테마는 플레이 20시간 전까지도 자리가 남아 있는 편이었어요.</p><h2>예약 오픈</h2><ul><li>1년 뒤까지 예약 가능 · 오픈 시각 없음</li></ul><p><a href="https://sherlock-holmes.co.kr/reservation/index.php?sido=9&amp;bno=79#reservation" rel="noopener">매장 공식 예약 페이지</a></p><h2>예약이 차는 때</h2><p><strong>최근 4주에 찬 회차의 절반은 플레이 22시간 전보다 일찍 찼어요.</strong></p><p>평일 회차(2일 전)가 토·일 회차(20시간 전)보다 오히려 먼저 차요.</p><p>동탄 기준(19시간 전)과 비슷한 때에 차요.</p><table><caption>회차가 플레이 며칠 전에 찼는지</caption><thead><tr><th scope="col">당일</th><th scope="col">1~2일 전</th><th scope="col">3~6일 전</th><th scope="col">1주 전</th><th scope="col">2주 이상 전</th></tr></thead><tbody><tr><th scope="row">24%</th><td>54%</td><td>13%</td><td>9%</td><td>0%</td></tr></tbody></table><table><caption>시간대별로 보통 차는 때</caption><thead><tr><th scope="col">오후</th><th scope="col">저녁</th></tr></thead><tbody><tr><th scope="row">1.2일 전</th><td>9시간 전</td></tr></tbody></table><p>11월 24일~12월 21일에 플레이한 회차 중 마감 92개 기준 · <a href="/guide/how-we-collect">집계 기준</a></p><h2>날짜별 예약 현황</h2><p>가장 많이 찬 날은 12월 25일(금)로 53회차 중 23회차가 마감이에요. 남은 회차는 모두 635개이고, 주말·공휴일 중에는 1월 1일(금)에 94개로 가장 많아요.</p><table><caption>날짜별 회차와 마감 (12월 22일 16:46 기준)</caption><thead><tr><th scope="col">플레이 날짜</th><th scope="col">전체</th><th scope="col">마감</th><th scope="col">남은 회차</th></tr></thead><tbody><tr><th scope="row">12월 22일(화)</th><td>23</td><td>1 (4%)</td><td>22</td></tr><tr><th scope="row">12월 23일(수)</th><td>41</td><td>2 (5%)</td><td>39</td></tr><tr><th scope="row">12월 24일(목)</th><td>41</td><td>2 (5%)</td><td>39</td></tr><tr><th scope="row">12월 25일(금) 성탄절</th><td>53</td><td>23 (43%)</td><td>30</td></tr><tr><th scope="row">12월 26일(토)</th><td>53</td><td>5 (9%)</td><td>48</td></tr><tr><th scope="row">12월 27일(일)</th><td>53</td><td>1 (2%)</td><td>52</td></tr><tr><th scope="row">12월 28일(월)</th><td>41</td><td>0 (0%)</td><td>41</td></tr><tr><th scope="row">12월 29일(화)</th><td>41</td><td>0 (0%)</td><td>41</td></tr><tr><th scope="row">12월 30일(수)</th><td>41</td><td>0 (0%)</td><td>41</td></tr><tr><th scope="row">12월 31일(목)</th><td>41</td><td>0 (0%)</td><td>41</td></tr><tr><th scope="row">1월 1일(금) 새해 첫날</th><td>94</td><td>0 (0%)</td><td>94</td></tr><tr><th scope="row">1월 2일(토)</th><td>53</td><td>0 (0%)</td><td>53</td></tr><tr><th scope="row">1월 3일(일)</th><td>53</td><td>0 (0%)</td><td>53</td></tr><tr><th scope="row">1월 4일(월)</th><td>41</td><td>0 (0%)</td><td>41</td></tr></tbody></table><h2>셜록홈즈 동탄점 테마 6개 비교</h2><table><caption>테마별 조건과 최근 4주 예약 기록</caption><thead><tr><th scope="col">테마</th><th scope="col">조건</th><th scope="col">예약과 후기</th></tr></thead><tbody><tr><th scope="row"><a href="/theme/sherlock-dongtan-165">호텔:사라진 다이아몬드</a></th><td>2~6명 · 60분 · 난이도 4 · 공포도 0 · 2인이면 1인당 22,000원</td><td>보통 1.5일 전 마감 · 앞으로 7일 8% 참 · 4주 빈자리 8회차</td></tr><tr><th scope="row"><a href="/theme/sherlock-dongtan-272">귀신이 산다</a></th><td>2~6명 · 70분 · 난이도 4 · 공포도 2 · 2인이면 1인당 24,000원</td><td>보통 21시간 전 마감 · 앞으로 7일 20% 참 · 4주 빈자리 3회차</td></tr><tr><th scope="row"><a href="/theme/sherlock-dongtan-273">거짓말</a></th><td>2~6명 · 60분 · 난이도 3 · 공포도 0 · 2인이면 1인당 22,000원</td><td>보통 20시간 전 마감 · 앞으로 7일 13% 참 · 4주 빈자리 5회차</td></tr><tr><th scope="row"><a href="/theme/sherlock-dongtan-254">던전을 부탁해</a></th><td>2~6명 · 60분 · 난이도 4 · 공포도 0 · 2인이면 1인당 22,000원</td><td>앞으로 7일 4% 참 · 4주 빈자리 5회차</td></tr><tr><th scope="row"><a href="/theme/sherlock-dongtan-274">좀비여친</a></th><td>2~6명 · 60분 · 난이도 3 · 공포도 0 · 2인이면 1인당 22,000원</td><td>앞으로 7일 15% 참 · 4주 빈자리 4회차</td></tr><tr><th scope="row"><a href="/theme/sherlock-dongtan-265">지옥의 배달부</a></th><td>2~6명 · 60분 · 난이도 3 · 공포도 1 · 2인이면 1인당 22,000원</td><td>앞으로 7일 8% 참 · 4주 빈자리 5회차</td></tr></tbody></table><h2>가까운 방탈출 매장</h2><table><caption>직선거리로 잰 가까운 매장</caption><thead><tr><th scope="col">매장</th><th scope="col">거리</th><th scope="col">테마</th><th scope="col">예약 오픈</th><th scope="col">보통 차는 때</th><th scope="col">앞으로 7일 마감</th></tr></thead><tbody><tr><th scope="row"><a href="/store/signalhunter-dongtan">시그널헌터 동탄점</a></th><td>바로 옆</td><td>5</td><td>-</td><td>18시간 전</td><td>2%</td></tr><tr><th scope="row"><a href="/store/masterkey-dongtan">마스터키 동탄프라임</a></th><td>50m</td><td>4</td><td>매일 00:00에 7일 뒤 날짜 오픈</td><td>-</td><td>-</td></tr><tr><th scope="row"><a href="/store/movieescape-dongtan">무비이스케이프 동탄 북광장점</a></th><td>100m</td><td>4</td><td>예약 상시 오픈</td><td>-</td><td>-</td></tr><tr><th scope="row"><a href="/store/movieescape-dongtan-south">무비이스케이프 동탄 남광장점</a></th><td>550m</td><td>4</td><td>예약 상시 오픈</td><td>-</td><td>-</td></tr><tr><th scope="row"><a href="/store/goldentime-suwon1">골든타임이스케이프 1호점</a></th><td>5.2km</td><td>4</td><td>매일 00:00에 7일 뒤 날짜 오픈</td><td>13시간 전</td><td>9%</td></tr><tr><th scope="row"><a href="/store/goldentime-suwon2">골든타임이스케이프 2호점</a></th><td>5.2km</td><td>2</td><td>매일 00:00에 7일 뒤 날짜 오픈</td><td>21시간 전</td><td>37%</td></tr></tbody></table></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function keepStatic(dataUrl) {
+  const root = document.getElementById('root');
+  const seo = root && root.querySelector('.seo');
+  if (!seo) return;
+  // 본문이 짧은 앱 전용 주소는 대신 보여 줄 내용이 없음
+  const rich = seo.textContent.trim().length > 200;
+  const textSize = () => root.textContent.trim().length;
+  let dataReady = !dataUrl;
+  let cover = null;
+  let failed = false;
+  let scrolled = 0;
+
+  if (dataUrl) {
+    window.__bangttoSite = fetch(`${dataUrl}?t=${Math.floor(Date.now() / 600000)}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
+    window.__bangttoSite.then(() => {
+      dataReady = true;
+    });
+  }
+  seo.addEventListener('scroll', () => (scrolled = seo.scrollTop), { passive: true });
+
+  const putCover = () => {
+    const top = scrolled;
+    cover = document.createElement('div');
+    cover.style.cssText = 'position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;z-index:2147483646';
+    cover.append(seo);
+    document.body.append(cover);
+    seo.scrollTop = top;
+    root.style.visibility = 'hidden';
+  };
+
+  // 읽던 구획의 제목을 앱 화면에서 찾아 같은 높이로 맞춤
+  const keepPlace = () => {
+    const titles = [...seo.querySelectorAll('h1,h2,h3')].filter((title) => title.getBoundingClientRect().top < innerHeight / 2);
+    const title = titles.at(-1);
+    const same = title && [...root.querySelectorAll('h1,h2,h3')].find((node) => node.textContent.trim() === title.textContent.trim());
+    let scroller = same && same.parentElement;
+    while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+    if (scroller) scroller.scrollTop += same.getBoundingClientRect().top - title.getBoundingClientRect().top;
+  };
+  const takeCover = () => {
+    if (scrolled > 80) keepPlace();
+    root.style.visibility = '';
+    cover.remove();
+    cover = null;
+  };
+
+  // 글자가 더 늘지 않고 집계까지 받았을 때 앱 화면으로 바꿈, 집계가 늦거나 글자가 적은 화면은 잠시 기다린 뒤 바꿈
+  const waitScreen = (began, last, before) => {
+    if (failed) return;
+    const size = textSize();
+    const still = size === last ? before + 1 : 0;
+    const filled = size >= 40 && still > 0 && (dataReady || Date.now() - began > 1200);
+    if (filled || (size > 0 && still > 50)) takeCover();
+    else setTimeout(waitScreen, 80, began, size, still);
+  };
+  // 홈 화면 앱은 시작 그림이 화면을 덮고 있어 본문을 남기지 않음
+  if (rich && navigator.standalone !== true && !matchMedia('(display-mode: standalone)').matches) {
+    const observer = new MutationObserver(() => {
+      if (cover || root.contains(seo)) return;
+      observer.disconnect();
+      putCover();
+      waitScreen(Date.now(), 0, 0);
+    });
+    observer.observe(root, { childList: true });
+  }
+
+  const showNotice = () => {
+    if (!rich) return false;
+    if (failed) return true;
+    failed = true;
+    if (!cover) putCover();
+    const notice = document.createElement('p');
+    notice.style.cssText = 'margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif';
+    notice.innerHTML = '화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a>';
+    cover.prepend(notice);
+    return true;
+  };
+  const check = () => {
+    if (textSize() < 40) showNotice();
+  };
+  window.__bangttoSeoFallback = showNotice;
+  addEventListener(
+    'error',
+    ({ target }) => {
+      if (target && target.tagName === 'SCRIPT' && target.src.includes('/_expo/static/')) setTimeout(check, 2000);
+    },
+    true,
+  );
+  addEventListener('unhandledrejection', ({ reason }) => {
+    if (/Loading module|dynamically imported|Importing a module|Loading chunk/.test(String((reason && reason.message) || reason))) setTimeout(check, 2000);
+  });
+})('/site-data.json')</script>
     <div id="boot-loading" role="progressbar" aria-label="방또 불러오는 중">
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

@@ -23,7 +23,7 @@ self.addEventListener('push', (event) => {
       tag: data.type === 'record' ? `record-${data.reservationId}` : data.type === 'vacancy' ? `vacancy-${data.pushId}` : (data.type === 'invite' || data.type === 'invite_accepted') && data.notificationId ? `invite-${data.notificationId}` : data.type === 'poll' ? `poll-${data.path}` : data.themeId ? `open-${data.themeId}` : data.type === 'reply' ? `reply-${data.path}` : undefined,
       data: {
         type: data.type, themeId: data.themeId, reservationUrl: data.reservationUrl, reservationId: data.reservationId, playedOn: data.playedOn, partySize: data.partySize, path: data.path,
-        pushId: data.pushId, track: data.track, notificationId: data.notificationId,
+        pushId: data.pushId, track: data.track, notificationId: data.notificationId, playDate: data.playDate, playTime: data.playTime,
       },
     }),
   );
@@ -32,7 +32,7 @@ self.addEventListener('push', (event) => {
 // 알림 종류별 화면 연결
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const { type, themeId, reservationUrl, playedOn, partySize, path, pushId, track, notificationId } = event.notification.data || {};
+  const { type, themeId, reservationUrl, playedOn, partySize, path, pushId, track, notificationId, playDate, playTime } = event.notification.data || {};
   // 빈자리 알림은 누른 시각 기록 (그때 자리가 남아 있었는지 측정), 실패해도 예약 화면은 열기
   const tracked =
     type === 'vacancy' && typeof pushId === 'string' && track && typeof track.url === 'string' && typeof track.key === 'string'
@@ -50,12 +50,14 @@ self.addEventListener('notificationclick', (event) => {
       event.waitUntil(self.clients.openWindow(reservationUrl));
       return;
     }
+    // 빈자리 알림은 자리가 난 날짜·회차까지 남겨 돌아왔을 때 예약 추가 화면에 채움
+    const visited = { themeId, ...(type === 'vacancy' && playDate && playTime ? { playDate, playTimes: [playTime] } : {}) };
     // 아이폰은 방또를 거치면 사용자가 한 번 더 눌러야 해서, 돌아올 때 흰 창이 뜨더라도 예약 페이지를 바로 엶 (이냥 결정 11/20)
     // 방문 기록은 남겨 두어 다음에 방또를 열면 '방금 예약하고 오셨나요?'로 이어 감
     if (/iPhone|iPad|iPod/.test(self.navigator.userAgent)) {
       const visit = caches
         .open('reservation-visit-v1')
-        .then((cache) => cache.put('/reservation-visit', new Response(JSON.stringify({ themeId, openedAt: Date.now() }))))
+        .then((cache) => cache.put('/reservation-visit', new Response(JSON.stringify({ ...visited, openedAt: Date.now() }))))
         .catch(() => undefined);
       event.waitUntil(visit.then(() => self.clients.openWindow(reservationUrl)));
       return;
@@ -63,7 +65,7 @@ self.addEventListener('notificationclick', (event) => {
     // 앱이 닫혀 있어도 예약 홈페이지 방문 대상과 열 예약 주소 보존
     const remember = caches.open('reservation-visit-v1').then((cache) =>
       Promise.all([
-        cache.put('/reservation-visit', new Response(JSON.stringify({ themeId, openedAt: Date.now() }))),
+        cache.put('/reservation-visit', new Response(JSON.stringify({ ...visited, openedAt: Date.now() }))),
         cache.put('/reservation-open', new Response(JSON.stringify({ url: reservationUrl, at: Date.now() }))),
       ]),
     );
