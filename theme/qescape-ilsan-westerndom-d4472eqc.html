@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-956ef4217f9a32a30e2d5450c1548f98.js" fetchpriority="high" crossorigin="anonymous" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-2cf7c7400a29b917d67fa1020286f7bd.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -359,7 +359,6 @@
     <meta name="google-adsense-account" content="ca-pub-1289246991166233" />
   <link rel="icon" href="/favicon.ico"/>    <link data-rh="true" rel="canonical" href="https://bangtto.com/theme/qescape-ilsan-westerndom-d4472eqc" />
     <meta data-rh="true" property="og:url" content="https://bangtto.com/theme/qescape-ilsan-westerndom-d4472eqc" />
-    
   </head>
 
   <body>
@@ -378,10 +377,12 @@
   if (!seo) return;
   // 본문이 짧은 앱 전용 주소는 대신 보여 줄 내용이 없음
   const rich = seo.textContent.trim().length > 200;
+  const firstUrl = location.pathname + location.search;
   const textSize = () => root.textContent.trim().length;
   let dataReady = !dataUrl;
   let cover = null;
   let failed = false;
+  let moved = false;
   let scrolled = 0;
 
   if (dataUrl) {
@@ -440,14 +441,25 @@
     observer.observe(root, { childList: true });
   }
 
+  // 앱 화면을 누르거나 뒤로 간 뒤에는 처음 연 쪽이 아닐 수 있음
+  const leave = () => {
+    if (!cover && !root.contains(seo)) moved = true;
+  };
+  document.addEventListener('click', leave, true);
+  addEventListener('popstate', leave);
+
+  // 처음 연 쪽에서 난 오류는 정적 본문으로 되돌리고 앱이 바꾼 주소도 되돌림
   const showNotice = () => {
-    if (!rich) return false;
+    if (!rich || moved) return false;
     if (failed) return true;
     failed = true;
     if (!cover) putCover();
+    root.style.display = 'none';
+    setTimeout(() => history.replaceState(null, '', firstUrl), 500);
     const notice = document.createElement('p');
     notice.style.cssText = 'margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif';
-    notice.innerHTML = '화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a>';
+    notice.innerHTML = '화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a style="white-space:nowrap">다시 불러오기</a>';
+    notice.querySelector('a').href = firstUrl;
     cover.prepend(notice);
     return true;
   };
@@ -470,6 +482,6 @@
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-956ef4217f9a32a30e2d5450c1548f98.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-2cf7c7400a29b917d67fa1020286f7bd.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

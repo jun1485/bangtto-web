@@ -1,6 +1,6 @@
 # 방또
 
-> 전국 방탈출 테마 1841개(매장 411곳)의 예약 오픈 시각, 빈자리 알림, 인원·시간·가격·난이도·공포도, 이용자 후기를 모은 방탈출 정보 서비스입니다. (2026-12-22 기준)
+> 전국 방탈출 테마 1,841개(매장 411곳)의 예약 오픈 시각, 빈자리 알림, 인원·시간·가격·난이도·공포도, 이용자 후기를 모은 방탈출 정보 서비스입니다. (2026-12-22 기준)
 
 방또 정보 안내:
 - 테마 페이지마다 예약 오픈 규칙(예: 매주 월요일 10:00 오픈 · 14일 뒤까지), 인원별 가격, 플레이 시간, 난이도·공포도, 매장 주소, 방또 이용자 후기·평점이 있습니다.
@@ -16,12 +16,12 @@
 - 예약을 여는 방식은 매일 213곳, 수시 176곳, 매주 7곳, 매월 1곳 순이에요.
 - 예약 오픈 시각이 정해진 매장 221곳은 자정(00:00) 162곳, 22:00 14곳, 10:00 6곳 순으로 많이 열어요.
 - 2인 요금이 한 가지인 테마 1,732개의 1인당 중앙값은 22,000원이에요.
-- 3인 요금이 한 가지인 테마 1632개의 총액 중앙값은 63,000원, 1인당 21,000원이에요.
-- 4인 요금이 한 가지인 테마 1607개의 총액 중앙값은 80,000원, 1인당 20,000원이에요.
-- 최근 4주 동안 전국 테마 1,151개에서 마감됐다가 다시 열린 회차 16,455개를 방또가 기록했어요.
-- 이틀 전부터 당일까지 다시 열린 회차는 8,932개(54%)예요. 이 중 4,964개는 플레이 당일에 나왔어요.
-- 최근 4주 방또 기록 기준으로 토요일(3,804개)·일요일(3,080개) 회차에서 빈자리가 가장 자주 다시 열렸어요. 시간대는 오후(12~18시) 회차가 가장 많았어요.
-- 지역으로는 홍대에서 가장 많이 다시 열렸어요. 테마 106개에서 2,960개를 관측했어요.
+- 3인 요금이 한 가지인 테마 1,632개의 총액 중앙값은 63,000원, 1인당 21,000원이에요.
+- 4인 요금이 한 가지인 테마 1,607개의 총액 중앙값은 80,000원, 1인당 20,000원이에요.
+- 최근 4주 동안 전국 테마 1,152개에서 마감됐다가 다시 열린 회차 16,509개를 방또가 기록했어요.
+- 이틀 전부터 당일까지 다시 열린 회차는 8,973개(54%)예요. 이 중 4,980개는 플레이 당일에 나왔어요.
+- 최근 4주 방또 기록 기준으로 토요일(3,798개)·일요일(3,077개) 회차에서 빈자리가 가장 자주 다시 열렸어요. 시간대는 오후(12~18시) 회차가 가장 많았어요.
+- 지역으로는 홍대에서 가장 많이 다시 열렸어요. 테마 106개에서 2,965개를 관측했어요.
 - 요일과 시간대는 플레이 시작 기준이에요. 오전은 12시 전, 오후는 12~18시, 저녁은 18~21시, 밤은 21시 이후예요. 같은 회차는 처음 다시 열린 날에 한 번만 세고, 예약 오픈 시각에 새로 열린 회차는 빼요.
 
 ## 지역별 방탈출
@@ -53,8 +53,51 @@
 - [제주 방탈출](https://bangtto.com/region/jeju): 매장 5곳, 테마 21개
 - [용인 방탈출](https://bangtto.com/region/yongin): 매장 4곳, 테마 21개
 - [노원 방탈출](https://bangtto.com/region/nowon): 매장 3곳, 테마 20개
+- [포항 방탈출](https://bangtto.com/region/pohang): 매장 3곳, 테마 19개
 - [신림 방탈출](https://bangtto.com/region/sinrim): 매장 6곳, 테마 17개
 - [창원 방탈출](https://bangtto.com/region/changwon): 매장 3곳, 테마 17개
+- [김포 방탈출](https://bangtto.com/region/gimpo): 매장 2곳, 테마 16개
+- [부산 해운대 방탈출](https://bangtto.com/region/busan-haeundae): 매장 2곳, 테마 14개
+- [수유 방탈출](https://bangtto.com/region/suyu): 매장 2곳, 테마 12개
+- [구리 방탈출](https://bangtto.com/region/guri): 매장 3곳, 테마 12개
+- [영등포 방탈출](https://bangtto.com/region/yeongdeungpo): 매장 2곳, 테마 12개
+- [부산 경성대 방탈출](https://bangtto.com/region/busan-gyeongseongdae): 매장 3곳, 테마 11개
+- [양산 방탈출](https://bangtto.com/region/yangsan): 매장 2곳, 테마 11개
+- [여수 방탈출](https://bangtto.com/region/yeosu): 매장 2곳, 테마 10개
+- [부산대 방탈출](https://bangtto.com/region/busandae): 매장 2곳, 테마 10개
+- [부산 하단 방탈출](https://bangtto.com/region/busan-hadan): 매장 2곳, 테마 10개
+- [성신여대 방탈출](https://bangtto.com/region/seongsinyeodae): 매장 2곳, 테마 9개
+- [부산 남포 방탈출](https://bangtto.com/region/busan-nampo): 매장 2곳, 테마 9개
+- [천호 방탈출](https://bangtto.com/region/cheonho): 매장 1곳, 테마 7개
+- [시흥 방탈출](https://bangtto.com/region/siheung): 매장 1곳, 테마 7개
+- [송도 방탈출](https://bangtto.com/region/songdo): 매장 1곳, 테마 7개
+- [춘천 방탈출](https://bangtto.com/region/chuncheon): 매장 2곳, 테마 6개
+- [은평 방탈출](https://bangtto.com/region/eunpyeong): 매장 1곳, 테마 6개
+- [아산 방탈출](https://bangtto.com/region/asan): 매장 1곳, 테마 6개
+- [광명 방탈출](https://bangtto.com/region/gwangmyeong): 매장 1곳, 테마 6개
+- [진주 방탈출](https://bangtto.com/region/jinju): 매장 1곳, 테마 6개
+- [부산 광안리 방탈출](https://bangtto.com/region/busan-gwanganri): 매장 1곳, 테마 5개
+- [인하대 방탈출](https://bangtto.com/region/inhadae): 매장 1곳, 테마 5개
+- [성수 방탈출](https://bangtto.com/region/seongsu): 매장 2곳, 테마 5개
+- [회기·외대 방탈출](https://bangtto.com/region/hoegi-oedae): 매장 2곳, 테마 5개
+- [부산 덕천 방탈출](https://bangtto.com/region/busan-deokcheon): 매장 1곳, 테마 5개
+- [이천 방탈출](https://bangtto.com/region/icheon): 매장 1곳, 테마 5개
+- [군산 방탈출](https://bangtto.com/region/gunsan): 매장 1곳, 테마 5개
+- [종각 방탈출](https://bangtto.com/region/jonggak): 매장 1곳, 테마 5개
+- [원주 방탈출](https://bangtto.com/region/wonju): 매장 1곳, 테마 5개
+- [명동 방탈출](https://bangtto.com/region/myeongdong): 매장 1곳, 테마 4개
+- [구미 방탈출](https://bangtto.com/region/gumi): 매장 1곳, 테마 4개
+- [목포 방탈출](https://bangtto.com/region/mokpo): 매장 1곳, 테마 4개
+- [익산 방탈출](https://bangtto.com/region/iksan): 매장 1곳, 테마 4개
+- [하남 미사 방탈출](https://bangtto.com/region/hanam-misa): 매장 1곳, 테마 4개
+- [경주 방탈출](https://bangtto.com/region/gyeongju): 매장 1곳, 테마 4개
+- [왕십리 방탈출](https://bangtto.com/region/wangsipri): 매장 1곳, 테마 4개
+- [정선 방탈출](https://bangtto.com/region/jeongseon): 매장 1곳, 테마 3개
+- [목동 방탈출](https://bangtto.com/region/mokdong): 매장 1곳, 테마 3개
+- [화성 향남 방탈출](https://bangtto.com/region/hwaseong-hyangnam): 매장 1곳, 테마 3개
+- [군포 방탈출](https://bangtto.com/region/gunpo): 매장 1곳, 테마 2개
+- [부산 기장 방탈출](https://bangtto.com/region/busan-gijang): 매장 1곳, 테마 2개
+- [성남 방탈출](https://bangtto.com/region/seongnam): 매장 1곳, 테마 1개
 
 ## 장르별 방탈출
 - [공포 방탈출 추천](https://bangtto.com/genre/horror): 테마 219개
@@ -74,23 +117,31 @@
 - [경성 연쇄실종사건 (비트포비아 던전 홍대던전Ⅲ)](https://bangtto.com/theme/bitphobia-hongdae3-19): 홍대, 방또 후기 4개 평균 ★4.1
 - [러너웨이 (싸인이스케이프 강남시티점)](https://bangtto.com/theme/signescape-gangnam-a): 강남, 방또 후기 4개 평균 ★4.4
 - [스위티 (지구별 방탈출 홍대라스트시티점)](https://bangtto.com/theme/jigu-hongdae-lastcity-13): 홍대, 방또 후기 4개 평균 ★3.9
+- [FILM BY STEVE (키이스케이프 메모리컴퍼니)](https://bangtto.com/theme/keyescape-memorycompany-35): 강남, 방또 후기 4개 평균 ★4.8
+- [NOX (제로월드 홍대점)](https://bangtto.com/theme/zeroworld-hongdae-33): 홍대, 방또 후기 4개 평균 ★4.3
 - [3일 (비트포비아 던전 던전루나)](https://bangtto.com/theme/bitphobia-luna-49): 강남, 방또 후기 3개 평균 ★3.7
 - [검은 운명의 밤 (비트포비아 던전 던전루나)](https://bangtto.com/theme/bitphobia-luna-8): 강남, 방또 후기 3개 평균 ★4
 - [게임의 법칙 (티켓투이스케이프 홍대점)](https://bangtto.com/theme/ttescape-hongdae-6974789): 홍대, 방또 후기 3개 평균 ★4.2
+- [꼬레아 우라 (코드케이 홍대점)](https://bangtto.com/theme/codek-hongdae-s16): 홍대, 방또 후기 3개 평균 ★4.3
+- [머니머니패키지 (키이스케이프 LOG_IN 1)](https://bangtto.com/theme/keyescape-login1-38): 강남, 방또 후기 3개 평균 ★4.8
 - [버디 (오늘의 한 페이지 강남점)](https://bangtto.com/theme/pagetoday-gangnam-333): 강남, 방또 후기 3개 평균 ★4.7
+- [비공식수사 (엔터팟)](https://bangtto.com/theme/enterpot-hoegi-unofficial): 회기·외대, 방또 후기 3개 평균 ★4.8
+- [업사이드 다운 (오아시스 뮤지엄 홍대점)](https://bangtto.com/theme/oasismuseum-hongdae-1): 홍대, 방또 후기 3개 평균 ★3.8
 - [용하다 용해!! 용팔도령 (오늘의 한 페이지 강남점)](https://bangtto.com/theme/pagetoday-gangnam-358): 강남, 방또 후기 3개 평균 ★4.5
+- [우정 (라이브시네마 홍대점)](https://bangtto.com/theme/livecinema-hongdae-friendship): 홍대, 방또 후기 3개 평균 ★4.8
+- [충무공 이순신 (코드케이 구월점)](https://bangtto.com/theme/codek-guwol-s8): 인천 구월, 방또 후기 3개 평균 ★3.3
 - [태초의 신부 (판타스트릭 1호점)](https://bangtto.com/theme/fantastrick-1-firstfoundbride): 강남, 방또 후기 3개 평균 ★3.8
 - [호텔 레토 (호텔레토)](https://bangtto.com/theme/hotelletoh-seongsu-1): 성수, 방또 후기 3개 평균 ★4.3
+- [화생설화 : Blooming (비트포비아 던전 던전101)](https://bangtto.com/theme/bitphobia-101-1): 홍대, 방또 후기 3개 평균 ★4.7
 - [DONE (제로월드 강남점)](https://bangtto.com/theme/zeroworld-gangnam-26): 강남, 방또 후기 3개 평균 ★4.3
-- [Tempo Rubato (로봇 이야기) (디코더)](https://bangtto.com/theme/decoder-hongdae-rubato): 홍대, 방또 후기 3개 평균 ★4.3
-- [그달동네 (비트포비아 던전 홍대던전Ⅲ)](https://bangtto.com/theme/bitphobia-hongdae3-5): 홍대, 방또 후기 2개 평균 ★4.3
-- [바야흐로,여름이었다. (드림이스케이프 건대점)](https://bangtto.com/theme/dreamescape-kondae-summer): 건대, 방또 후기 2개 평균 ★5
-- [카부트 (지구별 방탈출 홍대라스트시티점)](https://bangtto.com/theme/jigu-hongdae-lastcity-22): 홍대, 방또 후기 2개 평균 ★3.8
-- [탐정브레드맨:도넛살인사건 (해피앤딩)](https://bangtto.com/theme/happyanding-hongdae-1): 홍대, 방또 후기 2개 평균 ★4.3
-- [FOR FREE (키이스케이프 LOG_IN 1)](https://bangtto.com/theme/keyescape-login1-41): 강남, 방또 후기 2개 평균 ★4.3
-- [MAYDAY (비트포비아 던전 강남던전Ⅱ)](https://bangtto.com/theme/bitphobia-gangnam2-16): 강남, 방또 후기 2개 평균 ★3.8
-- [NOW HERE (황금열쇠 건대점)](https://bangtto.com/theme/goldenkey-kondae-23): 건대, 방또 후기 2개 평균 ★3.8
-- [서울의봄 (크라임챔버)](https://bangtto.com/theme/crimechamber-hongdae-2): 홍대, 방또 후기 1개 평균 ★4
+- [EP1 : 시간이 멈춘 마을 (포인트나인 강남점)](https://bangtto.com/theme/pointnine-gangnam-8): 강남, 방또 후기 3개 평균 ★3.7
+- [FILM BY BOB (키이스케이프 메모리컴퍼니)](https://bangtto.com/theme/keyescape-memorycompany-36): 강남, 방또 후기 3개 평균 ★4.8
+- [FILM BY EDDY (키이스케이프 메모리컴퍼니)](https://bangtto.com/theme/keyescape-memorycompany-34): 강남, 방또 후기 3개 평균 ★4.8
+- [HASHIMA (어메이즈드 부평2호점)](https://bangtto.com/theme/amazed-bupyeong2-hashima): 부평, 방또 후기 3개 평균 ★4.5
+- [Italian Job (어메이즈드 부평2호점)](https://bangtto.com/theme/amazed-bupyeong2-italianjob): 부평, 방또 후기 3개 평균 ★4.3
+- [LET’S PLAY TOGETHER (비트포비아 던전 던전101)](https://bangtto.com/theme/bitphobia-101-9): 홍대, 방또 후기 3개 평균 ★4
+- [LOST KINGDOM : 잊혀진 전설 (비트포비아 던전 강남던전)](https://bangtto.com/theme/bitphobia-gangnam-12): 강남, 방또 후기 3개 평균 ★4.3
+- [LOST KINGDOM2 : 대탐험의 시작 (비트포비아 던전 강남던전Ⅱ)](https://bangtto.com/theme/bitphobia-gangnam2-4): 강남, 방또 후기 3개 평균 ★4.7
 
 ## 기타
 - [사이트맵](https://bangtto.com/sitemap.xml): 검색에 공개하는 테마·지역·가이드 페이지 주소

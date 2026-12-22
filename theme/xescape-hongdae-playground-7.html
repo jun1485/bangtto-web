@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-956ef4217f9a32a30e2d5450c1548f98.js" fetchpriority="high" crossorigin="anonymous" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-2cf7c7400a29b917d67fa1020286f7bd.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -14,7 +14,7 @@
     <title>인육식당 예약 정보 - 엑스이스케이프 홍대놀이터점 방탈출 | 방또</title>
     <!-- 검색 결과·공유 미리보기 기본 정보 -->
     <meta data-rh="true" name="description" content="홍대 엑스이스케이프 홍대놀이터점의 방탈출 테마 인육식당. 예약 오픈 예약 상시 오픈 · 오픈 시각 없음. 추천 2~8명 · 50분 · 1인 21,000원~. 난이도 2.5/5. 공포도 3/5." />
-    <meta data-rh="true" name="robots" content="noindex,follow" />
+    <meta data-rh="true" name="robots" content="index,follow,max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="방또" />
     <meta data-rh="true" property="og:title" content="인육식당 예약 정보 - 엑스이스케이프 홍대놀이터점 방탈출 | 방또" />
@@ -359,7 +359,8 @@
     <meta name="google-adsense-account" content="ca-pub-1289246991166233" />
   <link rel="icon" href="/favicon.ico"/>    <link data-rh="true" rel="canonical" href="https://bangtto.com/theme/xescape-hongdae-playground-7" />
     <meta data-rh="true" property="og:url" content="https://bangtto.com/theme/xescape-hongdae-playground-7" />
-    
+    <meta data-rh="true" name="googlebot" content="noindex,follow" />
+    <script data-seo-url="https://bangtto.com/theme/xescape-hongdae-playground-7" type="application/ld+json">[{"@context":"https://schema.org","@type":"Game","name":"인육식당 (엑스이스케이프 홍대놀이터점)","description":"홍대 엑스이스케이프 홍대놀이터점의 방탈출 테마 인육식당. 예약 오픈 예약 상시 오픈 · 오픈 시각 없음. 추천 2~8명 · 50분 · 1인 21,000원~. 난이도 2.5/5. 공포도 3/5.","url":"https://bangtto.com/theme/xescape-hongdae-playground-7","image":"https://wsrv.nl/?url=https%3A%2F%2Fxescape.com%2Ffile%2Ftheme%2F20170221002_63_a.jpg&w=1080&we&output=jpg&q=82","provider":{"@type":"EntertainmentBusiness","@id":"https://bangtto.com/store/xescape-hongdae-playground#store","name":"엑스이스케이프 홍대놀이터점","url":"https://bangtto.com/store/xescape-hongdae-playground"},"numberOfPlayers":{"@type":"QuantitativeValue","minValue":2,"maxValue":8},"timeRequired":"PT50M","dateModified":"2026-12-22"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"방또","item":"https://bangtto.com/"},{"@type":"ListItem","position":2,"name":"홍대 방탈출","item":"https://bangtto.com/region/hongdae"},{"@type":"ListItem","position":3,"name":"엑스이스케이프 홍대놀이터점","item":"https://bangtto.com/store/xescape-hongdae-playground"},{"@type":"ListItem","position":4,"name":"인육식당","item":"https://bangtto.com/theme/xescape-hongdae-playground-7"}]}]</script>
   </head>
 
   <body>
@@ -378,10 +379,12 @@
   if (!seo) return;
   // 본문이 짧은 앱 전용 주소는 대신 보여 줄 내용이 없음
   const rich = seo.textContent.trim().length > 200;
+  const firstUrl = location.pathname + location.search;
   const textSize = () => root.textContent.trim().length;
   let dataReady = !dataUrl;
   let cover = null;
   let failed = false;
+  let moved = false;
   let scrolled = 0;
 
   if (dataUrl) {
@@ -440,14 +443,25 @@
     observer.observe(root, { childList: true });
   }
 
+  // 앱 화면을 누르거나 뒤로 간 뒤에는 처음 연 쪽이 아닐 수 있음
+  const leave = () => {
+    if (!cover && !root.contains(seo)) moved = true;
+  };
+  document.addEventListener('click', leave, true);
+  addEventListener('popstate', leave);
+
+  // 처음 연 쪽에서 난 오류는 정적 본문으로 되돌리고 앱이 바꾼 주소도 되돌림
   const showNotice = () => {
-    if (!rich) return false;
+    if (!rich || moved) return false;
     if (failed) return true;
     failed = true;
     if (!cover) putCover();
+    root.style.display = 'none';
+    setTimeout(() => history.replaceState(null, '', firstUrl), 500);
     const notice = document.createElement('p');
     notice.style.cssText = 'margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif';
-    notice.innerHTML = '화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a>';
+    notice.innerHTML = '화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a style="white-space:nowrap">다시 불러오기</a>';
+    notice.querySelector('a').href = firstUrl;
     cover.prepend(notice);
     return true;
   };
@@ -470,6 +484,6 @@
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-6cd5dd0be9f59f193659b58486933d33.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-aedb0380432a1443c1d31e7e4c66da04.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-956ef4217f9a32a30e2d5450c1548f98.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-a879806449497b6c42a9c06f5611aaf4.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-2cf7c7400a29b917d67fa1020286f7bd.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

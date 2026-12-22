@@ -50,8 +50,8 @@ self.addEventListener('notificationclick', (event) => {
       event.waitUntil(self.clients.openWindow(reservationUrl));
       return;
     }
-    // 빈자리 알림은 자리가 난 날짜·회차까지 남겨 돌아왔을 때 예약 추가 화면에 채움
-    const visited = { themeId, ...(type === 'vacancy' && playDate && playTime ? { playDate, playTimes: [playTime] } : {}) };
+    // 자리가 난 날짜·회차나 예약이 열리는 날짜까지 남겨 돌아왔을 때 예약 추가 화면에 채움
+    const visited = { themeId, ...(playDate ? { playDate, playTimes: playTime ? [playTime] : [] } : {}) };
     // 아이폰은 방또를 거치면 사용자가 한 번 더 눌러야 해서, 돌아올 때 흰 창이 뜨더라도 예약 페이지를 바로 엶 (이냥 결정 11/20)
     // 방문 기록은 남겨 두어 다음에 방또를 열면 '방금 예약하고 오셨나요?'로 이어 감
     if (/iPhone|iPad|iPod/.test(self.navigator.userAgent)) {
@@ -66,7 +66,7 @@ self.addEventListener('notificationclick', (event) => {
     const remember = caches.open('reservation-visit-v1').then((cache) =>
       Promise.all([
         cache.put('/reservation-visit', new Response(JSON.stringify({ ...visited, openedAt: Date.now() }))),
-        cache.put('/reservation-open', new Response(JSON.stringify({ url: reservationUrl, at: Date.now() }))),
+        cache.put('/reservation-open', new Response(JSON.stringify({ ...visited, url: reservationUrl, at: Date.now() }))),
       ]),
     );
     event.waitUntil(
