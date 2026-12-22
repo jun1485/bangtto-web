@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-b30b1fb190c9238945446b273d857952.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-04df7ac9059a0a4b04735a88d9dc9357.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-b4250d8cddfa537b7b382ddd87216484.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -17,7 +17,7 @@
     <meta data-rh="true" name="robots" content="index,follow,max-image-preview:large" />
     <meta property="og:type" content="article" />
     <meta property="article:published_time" content="2026-11-25" />
-    <meta property="article:modified_time" content="2026-12-21" />
+    <meta property="article:modified_time" content="2026-12-22" />
     <meta property="og:site_name" content="방또" />
     <meta data-rh="true" property="og:title" content="방탈출 장르별 특징과 고르는 법 | 방또" />
     <meta data-rh="true" property="og:description" content="스릴러·공포·판타지·드라마·추리·코믹·잠입 등 자주 보이는 장르가 실제로 어떤 경험인지, 일행에 맞게 고르는 법을 정리했어요." />
@@ -130,24 +130,128 @@
         /* 연속 탭으로 인한 화면 확대 방지 */
         touch-action: manipulation;
       }
+      /* 사이트 화면의 한글은 낱말 단위로 줄바꿈 */
+      html:not(.phone) #root {
+        word-break: keep-all;
+      }
+      /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
+      .seo {
+        flex: 1;
+        overflow: auto;
+        background: #ffffff;
+        color: #16202b;
+        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      .seo a {
+        color: #0b6bc2;
+      }
+      .seo-head {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-height: 56px;
+        padding: 0 20px;
+        border-bottom: 1px solid #e2ecf5;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .seo-head a {
+        color: #16202b;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .seo-head .seo-logo {
+        color: #008bfc;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .seo-head nav {
+        display: flex;
+        gap: 18px;
+      }
+      .seo main,
+      .seo footer {
+        box-sizing: border-box;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .seo footer {
+        margin-top: 24px;
+        border-top: 1px solid #e2ecf5;
+        color: #637384;
+        font-size: 13px;
+      }
+      .seo-crumbs {
+        color: #637384;
+        font-size: 13px;
+      }
+      .seo h1 {
+        margin: 12px 0;
+        font-size: 24px;
+        line-height: 1.35;
+      }
+      .seo h2 {
+        margin: 32px 0 8px;
+        font-size: 19px;
+        line-height: 1.4;
+      }
+      .seo h3 {
+        margin: 20px 0 8px;
+        font-size: 16px;
+      }
+      .seo table {
+        display: block;
+        margin: 12px 0;
+        overflow-x: auto;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .seo caption {
+        padding: 4px 0;
+        color: #637384;
+        font-size: 13px;
+        text-align: left;
+      }
+      .seo th,
+      .seo td {
+        min-width: 56px;
+        padding: 8px 12px 8px 0;
+        border-bottom: 1px solid #e2ecf5;
+        text-align: left;
+        vertical-align: top;
+      }
+      .seo dt {
+        margin-top: 8px;
+        font-weight: 600;
+      }
+      .seo dd {
+        margin: 0;
+      }
       .seo-poster {
         max-width: 100%;
         height: auto;
       }
-      /* PC 처럼 넓은 화면은 휴대폰 폭으로 가운데에 담음 */
       @media (min-width: 600px) {
-        html,
-        body {
-          background: #eef2f6;
-        }
         #root {
-          max-width: 560px;
           width: 100%;
           margin: 0 auto;
           /* 화면 전환 애니메이션이 바깥 여백에 비치지 않게 가림 */
           position: relative;
           overflow: hidden;
           background: #ffffff;
+        }
+        /* 로그인·기록처럼 앱으로 쓰는 화면은 휴대폰 폭으로 가운데에 담음 */
+        html.phone,
+        html.phone body {
+          background: #eef2f6;
+        }
+        html.phone #root {
+          max-width: 560px;
           box-shadow: 0 0 24px rgba(22, 131, 218, 0.08);
         }
       }
@@ -237,7 +341,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1289246991166233" crossorigin="anonymous"></script>
   <link rel="icon" href="/favicon.ico"/>    <link data-rh="true" rel="canonical" href="https://bangtto.com/guide/genre" />
     <meta data-rh="true" property="og:url" content="https://bangtto.com/guide/genre" />
-    <script data-seo-url="https://bangtto.com/guide/genre" type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"방탈출 장르별 특징과 고르는 법","description":"스릴러·공포·판타지·드라마·추리·코믹·잠입 등 자주 보이는 장르가 실제로 어떤 경험인지, 일행에 맞게 고르는 법을 정리했어요.","url":"https://bangtto.com/guide/genre","mainEntityOfPage":"https://bangtto.com/guide/genre","image":"https://bangtto.com/og-image.png?v=20261106","inLanguage":"ko-KR","datePublished":"2026-11-25","dateModified":"2026-12-21","author":{"@type":"Organization","name":"방또 운영팀","url":"https://bangtto.com/about"},"publisher":{"@type":"Organization","@id":"https://bangtto.com/#organization","name":"방또","url":"https://bangtto.com/","logo":"https://bangtto.com/icon-512.png"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"방또","item":"https://bangtto.com/"},{"@type":"ListItem","position":2,"name":"방탈출 가이드","item":"https://bangtto.com/guide"},{"@type":"ListItem","position":3,"name":"방탈출 장르별 특징과 고르는 법","item":"https://bangtto.com/guide/genre"}]}]</script>
+    <script data-seo-url="https://bangtto.com/guide/genre" type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"방탈출 장르별 특징과 고르는 법","description":"스릴러·공포·판타지·드라마·추리·코믹·잠입 등 자주 보이는 장르가 실제로 어떤 경험인지, 일행에 맞게 고르는 법을 정리했어요.","url":"https://bangtto.com/guide/genre","mainEntityOfPage":"https://bangtto.com/guide/genre","image":"https://bangtto.com/og-image.png?v=20261106","inLanguage":"ko-KR","datePublished":"2026-11-25","dateModified":"2026-12-22","author":{"@type":"Organization","name":"방또 운영팀","url":"https://bangtto.com/about"},"publisher":{"@type":"Organization","@id":"https://bangtto.com/#organization","name":"방또","url":"https://bangtto.com/","logo":"https://bangtto.com/icon-512.png"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"방또","item":"https://bangtto.com/"},{"@type":"ListItem","position":2,"name":"방탈출 가이드","item":"https://bangtto.com/guide"},{"@type":"ListItem","position":3,"name":"방탈출 장르별 특징과 고르는 법","item":"https://bangtto.com/guide/genre"}]}]</script>
   </head>
 
   <body>
@@ -247,11 +351,10 @@
         #boot-loading, #boot-splash { display: none !important; }
         body { overflow: auto; }
         #root { height: auto; min-height: 100%; }
-        #root > main { visibility: visible !important; animation: none !important; }
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><main style="padding:24px 20px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#1E2A44;line-height:1.6;overflow:auto"><p><a href="/">방또</a> · 방탈출 예약 오픈·빈자리 알림·검색·후기</p><h1>방탈출 장르별 특징과 고르는 법</h1><p>스릴러·공포·판타지·드라마·추리·코믹·잠입 등 자주 보이는 장르가 실제로 어떤 경험인지, 일행에 맞게 고르는 법을 정리했어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-11-25 · 최종 업데이트 2026-12-21</p><section><h2>장르는 매장이 붙인 이름이에요</h2><p>방탈출 장르는 정해진 기준 없이 매장이 직접 붙여요. 방또에 장르가 등록된 1,167개 테마의 표기를 보면 스릴러(173개), 공포(139개), 판타지(132개), 드라마(112개), 추리(107개), 코믹(80개), 잠입(65개) 순으로 자주 나와요.</p><p>한 테마에 장르를 두세 개씩 붙이는 경우가 많고, 같은 &quot;스릴러&quot;라도 매장마다 무서움의 정도가 달라요. 장르 이름만 보지 말고 공포도와 후기를 함께 확인하세요.</p><p>매장이 장르를 적지 않은 테마는 방또가 소개글을 보고 장르를 추정해 점선 테두리로 따로 표시해요.</p></section><section><h2>숫자로 본 장르별 차이</h2><p>매장이 적은 장르 표기를 방또의 장르 분류로 묶어, 장르마다 테마 수와 난이도 3 이하 비율, 공포도 0 비율을 세었어요. 서스펜스·생존·추격은 스릴러로, 스토리·감성·로맨스는 드라마·감성으로 묶어서 위 문단의 표기별 숫자보다 커요.</p><p>한 테마에 장르가 여러 개면 장르마다 한 번씩 셌고, 비율은 그 값을 공개한 테마만 기준으로 했어요. 공포 장르는 공포도 0인 테마가 거의 없고, 코믹이나 게임·미션은 대부분 공포도 0이에요.</p><table><caption>숫자로 본 장르별 차이</caption><tbody><tr><th scope="row">드라마·감성</th><td>228개 · 난이도 3 이하 50% · 공포도 0 57%</td></tr><tr><th scope="row">스릴러</th><td>218개 · 난이도 3 이하 59% · 공포도 0 32%</td></tr><tr><th scope="row">추리</th><td>213개 · 난이도 3 이하 46% · 공포도 0 40%</td></tr><tr><th scope="row">공포</th><td>179개 · 난이도 3 이하 58% · 공포도 0 0%</td></tr><tr><th scope="row">판타지</th><td>168개 · 난이도 3 이하 59% · 공포도 0 63%</td></tr><tr><th scope="row">모험·액션</th><td>123개 · 난이도 3 이하 56% · 공포도 0 67%</td></tr><tr><th scope="row">게임·미션</th><td>122개 · 난이도 3 이하 46% · 공포도 0 91%</td></tr><tr><th scope="row">코믹</th><td>100개 · 난이도 3 이하 61% · 공포도 0 77%</td></tr><tr><th scope="row">잠입·탈옥</th><td>91개 · 난이도 3 이하 43% · 공포도 0 65%</td></tr><tr><th scope="row">SF</th><td>30개 · 난이도 3 이하 53% · 공포도 0 67%</td></tr></tbody></table></section><section><h2>공포·스릴러</h2><p>어두운 공간, 갑자기 나타나는 연출, 쫓기는 이야기가 중심이에요. 같은 공포 테마라도 분위기만 으스스한 곳과 배우가 직접 나오는 곳은 체감이 완전히 달라요.</p><p>방또에 공포도가 공개된 842개 테마 가운데 공포도 4 이상은 51개뿐이에요. 무서운 테마에 처음 도전한다면 공포도 2~3에서 시작해 보세요.</p></section><section><h2>추리·미스터리</h2><p>단서를 모아 범인이나 사건의 진실을 밝히는 장르예요. 문제를 푸는 재미가 크고, 단서끼리 연결하는 과정에서 메모가 중요해져요. 이야기를 끝까지 따라가는 것을 좋아하는 일행에게 잘 맞아요.</p></section><section><h2>드라마·감성</h2><p>문제 풀이보다 이야기와 연출에 무게를 둔 장르예요. 마지막 장면이 기억에 오래 남는 테마가 많아서, 끝난 뒤 이야기를 나누는 시간을 즐기는 사람에게 좋아요. 난이도가 높지 않은 경우가 많아 처음 가는 일행에게도 무난해요.</p></section><section><h2>판타지·모험</h2><p>마법 학교, 보물찾기, 다른 세계 같은 설정이 많아요. 인테리어와 장치를 보는 재미가 크고 공포 요소가 적은 편이라, 가족이나 처음 해 보는 사람과 함께 가기 좋아요.</p></section><section><h2>코믹</h2><p>상황 자체가 웃기거나 엉뚱한 미션을 수행하는 장르예요. 문제를 풀다 막혀도 분위기가 무거워지지 않아서, 친해지고 싶은 모임이나 회사 사람들과 가기 좋아요.</p></section><section><h2>잠입·미션·활동성</h2><p>들키지 않게 움직이거나 몸을 써야 하는 장치가 많은 장르예요. 기어가기, 좁은 통로 지나기, 버튼 빨리 누르기 같은 요소가 있을 수 있어요. 움직이기 편한 옷과 신발을 준비하고, 몸이 불편한 일행이 있다면 후기에서 활동성을 먼저 확인하세요.</p></section><section><h2>일행에 맞게 고르는 순서</h2><ul><li>먼저 공포를 피해야 하는 사람이 있는지 정하고, 있다면 공포도 0인 테마로 범위를 좁혀요. 방또에 공포도가 공개된 테마 가운데 절반 이상(450개)이 공포도 0이에요.</li><li>다음으로 이야기 중심(드라마·감성)인지 문제 중심(추리·미션)인지 일행의 취향을 정해요.</li><li>마지막으로 난이도를 일행의 경험에 맞춰요. 처음이 섞여 있다면 난이도 2~3이 무난해요.</li><li>후보가 몇 개로 줄면 후기의 체감 난이도와 장치 비중을 비교해 최종으로 골라요.</li></ul></section><h2>다른 가이드</h2><p><a href="/guide/first-time">방탈출 처음 가기 전 알아둘 것</a> · <a href="/guide/glossary">방탈출 용어 정리: 꽃길·흙길부터 노힌트·양도까지</a> · <a href="/guide/hints-and-manners">방탈출 힌트 쓰는 법과 매장에서 지킬 예절</a> · <a href="/guide/difficulty-fear">방탈출 난이도·공포도 숫자 보는 법</a> · <a href="/guide/review-tips">스포일러 없이 방탈출 후기 쓰는 법</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer style="padding:0 20px 24px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#5B6478;font-size:13px;line-height:1.6"><p>방또 · 방탈출 예약 오픈·빈자리 알림과 테마 정보 · 문의 contact@bangtto.com</p><p><a href="/guide">방탈출 가이드</a> · <a href="/about">방또 소개</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/guide">방탈출 가이드</a> › <span aria-current="page">방탈출 장르별 특징과 고르는 법</span></nav><h1>방탈출 장르별 특징과 고르는 법</h1><p>스릴러·공포·판타지·드라마·추리·코믹·잠입 등 자주 보이는 장르가 실제로 어떤 경험인지, 일행에 맞게 고르는 법을 정리했어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-11-25 · 최종 업데이트 2026-12-22</p><section><h2>장르는 매장이 붙인 이름이에요</h2><p>방탈출 장르는 정해진 기준 없이 매장이 직접 붙여요. 방또에 장르가 등록된 1,167개 테마의 표기를 보면 스릴러(173개), 공포(139개), 판타지(132개), 드라마(112개), 추리(107개), 코믹(80개), 잠입(65개) 순으로 자주 나와요.</p><p>한 테마에 장르를 두세 개씩 붙이는 경우가 많고, 같은 &quot;스릴러&quot;라도 매장마다 무서움의 정도가 달라요. 장르 이름만 보지 말고 공포도와 후기를 함께 확인하세요.</p><p>매장이 장르를 적지 않은 테마는 방또가 소개글을 보고 장르를 추정해 점선 테두리로 따로 표시해요.</p></section><section><h2>숫자로 본 장르별 차이</h2><p>매장이 적은 장르 표기를 방또의 장르 분류로 묶어, 장르마다 테마 수와 난이도 3 이하 비율, 공포도 0 비율을 세었어요. 서스펜스·생존·추격은 스릴러로, 스토리·감성·로맨스는 드라마·감성으로 묶어서 위 문단의 표기별 숫자보다 커요.</p><p>한 테마에 장르가 여러 개면 장르마다 한 번씩 셌고, 비율은 그 값을 공개한 테마만 기준으로 했어요. 공포 장르는 공포도 0인 테마가 거의 없고, 코믹이나 게임·미션은 대부분 공포도 0이에요.</p><table><caption>숫자로 본 장르별 차이</caption><tbody><tr><th scope="row">드라마·감성</th><td>228개 · 난이도 3 이하 50% · 공포도 0 57%</td></tr><tr><th scope="row">스릴러</th><td>218개 · 난이도 3 이하 59% · 공포도 0 32%</td></tr><tr><th scope="row">추리</th><td>213개 · 난이도 3 이하 46% · 공포도 0 40%</td></tr><tr><th scope="row">공포</th><td>179개 · 난이도 3 이하 58% · 공포도 0 0%</td></tr><tr><th scope="row">판타지</th><td>168개 · 난이도 3 이하 59% · 공포도 0 63%</td></tr><tr><th scope="row">모험·액션</th><td>123개 · 난이도 3 이하 56% · 공포도 0 67%</td></tr><tr><th scope="row">게임·미션</th><td>122개 · 난이도 3 이하 46% · 공포도 0 91%</td></tr><tr><th scope="row">코믹</th><td>100개 · 난이도 3 이하 61% · 공포도 0 77%</td></tr><tr><th scope="row">잠입·탈옥</th><td>91개 · 난이도 3 이하 43% · 공포도 0 65%</td></tr><tr><th scope="row">SF</th><td>30개 · 난이도 3 이하 53% · 공포도 0 67%</td></tr></tbody></table></section><section><h2>공포·스릴러</h2><p>어두운 공간, 갑자기 나타나는 연출, 쫓기는 이야기가 중심이에요. 같은 공포 테마라도 분위기만 으스스한 곳과 배우가 직접 나오는 곳은 체감이 완전히 달라요.</p><p>방또에 공포도가 공개된 842개 테마 가운데 공포도 4 이상은 51개뿐이에요. 무서운 테마에 처음 도전한다면 공포도 2~3에서 시작해 보세요.</p></section><section><h2>추리·미스터리</h2><p>단서를 모아 범인이나 사건의 진실을 밝히는 장르예요. 문제를 푸는 재미가 크고, 단서끼리 연결하는 과정에서 메모가 중요해져요. 이야기를 끝까지 따라가는 것을 좋아하는 일행에게 잘 맞아요.</p></section><section><h2>드라마·감성</h2><p>문제 풀이보다 이야기와 연출에 무게를 둔 장르예요. 마지막 장면이 기억에 오래 남는 테마가 많아서, 끝난 뒤 이야기를 나누는 시간을 즐기는 사람에게 좋아요. 난이도가 높지 않은 경우가 많아 처음 가는 일행에게도 무난해요.</p></section><section><h2>판타지·모험</h2><p>마법 학교, 보물찾기, 다른 세계 같은 설정이 많아요. 인테리어와 장치를 보는 재미가 크고 공포 요소가 적은 편이라, 가족이나 처음 해 보는 사람과 함께 가기 좋아요.</p></section><section><h2>코믹</h2><p>상황 자체가 웃기거나 엉뚱한 미션을 수행하는 장르예요. 문제를 풀다 막혀도 분위기가 무거워지지 않아서, 친해지고 싶은 모임이나 회사 사람들과 가기 좋아요.</p></section><section><h2>잠입·미션·활동성</h2><p>들키지 않게 움직이거나 몸을 써야 하는 장치가 많은 장르예요. 기어가기, 좁은 통로 지나기, 버튼 빨리 누르기 같은 요소가 있을 수 있어요. 움직이기 편한 옷과 신발을 준비하고, 몸이 불편한 일행이 있다면 후기에서 활동성을 먼저 확인하세요.</p></section><section><h2>일행에 맞게 고르는 순서</h2><ul><li>먼저 공포를 피해야 하는 사람이 있는지 정하고, 있다면 공포도 0인 테마로 범위를 좁혀요. 방또에 공포도가 공개된 테마 가운데 절반 이상(450개)이 공포도 0이에요.</li><li>다음으로 이야기 중심(드라마·감성)인지 문제 중심(추리·미션)인지 일행의 취향을 정해요.</li><li>마지막으로 난이도를 일행의 경험에 맞춰요. 처음이 섞여 있다면 난이도 2~3이 무난해요.</li><li>후보가 몇 개로 줄면 후기의 체감 난이도와 장치 비중을 비교해 최종으로 골라요.</li></ul></section><h2>다른 가이드</h2><p><a href="/guide/first-time">방탈출 처음 가기 전 알아둘 것</a> · <a href="/guide/glossary">방탈출 용어 정리: 꽃길·흙길부터 노힌트·양도까지</a> · <a href="/guide/hints-and-manners">방탈출 힌트 쓰는 법과 매장에서 지킬 예절</a> · <a href="/guide/difficulty-fear">방탈출 난이도·공포도 숫자 보는 법</a> · <a href="/guide/review-tips">스포일러 없이 방탈출 후기 쓰는 법</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
 function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
 function check(){if((root.innerText||'').trim().length<40)show()}
 window.__bangttoSeoFallback=show;
@@ -261,6 +364,6 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading mod
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-b30b1fb190c9238945446b273d857952.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-04df7ac9059a0a4b04735a88d9dc9357.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-b4250d8cddfa537b7b382ddd87216484.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

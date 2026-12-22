@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-b30b1fb190c9238945446b273d857952.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-04df7ac9059a0a4b04735a88d9dc9357.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-b4250d8cddfa537b7b382ddd87216484.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -13,14 +13,14 @@
     <meta name="referrer" content="no-referrer" />
     <title>방탈출 빈자리(취소표) 잡는 법 | 방또</title>
     <!-- 검색 결과·공유 미리보기 기본 정보 -->
-    <meta data-rh="true" name="description" content="마감된 테마에 자리가 다시 나는 때와 그 자리가 얼마나 남아 있는지, 방또가 3주 동안 예약 화면을 지켜본 기록으로 정리했어요." />
+    <meta data-rh="true" name="description" content="마감된 테마에 자리가 다시 나는 때와 그 자리가 얼마나 남아 있는지, 방또가 48일 동안 예약 화면을 지켜본 기록으로 정리했어요." />
     <meta data-rh="true" name="robots" content="index,follow,max-image-preview:large" />
     <meta property="og:type" content="article" />
     <meta property="article:published_time" content="2026-11-25" />
-    <meta property="article:modified_time" content="2026-12-20" />
+    <meta property="article:modified_time" content="2026-12-22" />
     <meta property="og:site_name" content="방또" />
     <meta data-rh="true" property="og:title" content="방탈출 빈자리(취소표) 잡는 법 | 방또" />
-    <meta data-rh="true" property="og:description" content="마감된 테마에 자리가 다시 나는 때와 그 자리가 얼마나 남아 있는지, 방또가 3주 동안 예약 화면을 지켜본 기록으로 정리했어요." />
+    <meta data-rh="true" property="og:description" content="마감된 테마에 자리가 다시 나는 때와 그 자리가 얼마나 남아 있는지, 방또가 48일 동안 예약 화면을 지켜본 기록으로 정리했어요." />
     <meta data-rh="true" property="og:image" content="https://bangtto.com/og-image.png?v=20261106" />
     <meta data-rh="true" property="og:image:width" content="1200" />
     <meta data-rh="true" property="og:image:height" content="630" />
@@ -28,7 +28,7 @@
     <meta property="og:locale" content="ko_KR" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta data-rh="true" name="twitter:title" content="방탈출 빈자리(취소표) 잡는 법 | 방또" />
-    <meta data-rh="true" name="twitter:description" content="마감된 테마에 자리가 다시 나는 때와 그 자리가 얼마나 남아 있는지, 방또가 3주 동안 예약 화면을 지켜본 기록으로 정리했어요." />
+    <meta data-rh="true" name="twitter:description" content="마감된 테마에 자리가 다시 나는 때와 그 자리가 얼마나 남아 있는지, 방또가 48일 동안 예약 화면을 지켜본 기록으로 정리했어요." />
     <meta data-rh="true" name="twitter:image" content="https://bangtto.com/og-image.png?v=20261106" />
     <!-- 홈 화면에 추가한 웹 앱 설정, 아이폰 웹 알림은 홈 화면 앱에서만 동작 -->
     <link rel="manifest" href="/manifest.json" />
@@ -130,24 +130,128 @@
         /* 연속 탭으로 인한 화면 확대 방지 */
         touch-action: manipulation;
       }
+      /* 사이트 화면의 한글은 낱말 단위로 줄바꿈 */
+      html:not(.phone) #root {
+        word-break: keep-all;
+      }
+      /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
+      .seo {
+        flex: 1;
+        overflow: auto;
+        background: #ffffff;
+        color: #16202b;
+        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      .seo a {
+        color: #0b6bc2;
+      }
+      .seo-head {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-height: 56px;
+        padding: 0 20px;
+        border-bottom: 1px solid #e2ecf5;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .seo-head a {
+        color: #16202b;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .seo-head .seo-logo {
+        color: #008bfc;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .seo-head nav {
+        display: flex;
+        gap: 18px;
+      }
+      .seo main,
+      .seo footer {
+        box-sizing: border-box;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .seo footer {
+        margin-top: 24px;
+        border-top: 1px solid #e2ecf5;
+        color: #637384;
+        font-size: 13px;
+      }
+      .seo-crumbs {
+        color: #637384;
+        font-size: 13px;
+      }
+      .seo h1 {
+        margin: 12px 0;
+        font-size: 24px;
+        line-height: 1.35;
+      }
+      .seo h2 {
+        margin: 32px 0 8px;
+        font-size: 19px;
+        line-height: 1.4;
+      }
+      .seo h3 {
+        margin: 20px 0 8px;
+        font-size: 16px;
+      }
+      .seo table {
+        display: block;
+        margin: 12px 0;
+        overflow-x: auto;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .seo caption {
+        padding: 4px 0;
+        color: #637384;
+        font-size: 13px;
+        text-align: left;
+      }
+      .seo th,
+      .seo td {
+        min-width: 56px;
+        padding: 8px 12px 8px 0;
+        border-bottom: 1px solid #e2ecf5;
+        text-align: left;
+        vertical-align: top;
+      }
+      .seo dt {
+        margin-top: 8px;
+        font-weight: 600;
+      }
+      .seo dd {
+        margin: 0;
+      }
       .seo-poster {
         max-width: 100%;
         height: auto;
       }
-      /* PC 처럼 넓은 화면은 휴대폰 폭으로 가운데에 담음 */
       @media (min-width: 600px) {
-        html,
-        body {
-          background: #eef2f6;
-        }
         #root {
-          max-width: 560px;
           width: 100%;
           margin: 0 auto;
           /* 화면 전환 애니메이션이 바깥 여백에 비치지 않게 가림 */
           position: relative;
           overflow: hidden;
           background: #ffffff;
+        }
+        /* 로그인·기록처럼 앱으로 쓰는 화면은 휴대폰 폭으로 가운데에 담음 */
+        html.phone,
+        html.phone body {
+          background: #eef2f6;
+        }
+        html.phone #root {
+          max-width: 560px;
           box-shadow: 0 0 24px rgba(22, 131, 218, 0.08);
         }
       }
@@ -237,7 +341,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1289246991166233" crossorigin="anonymous"></script>
   <link rel="icon" href="/favicon.ico"/>    <link data-rh="true" rel="canonical" href="https://bangtto.com/guide/vacancy" />
     <meta data-rh="true" property="og:url" content="https://bangtto.com/guide/vacancy" />
-    <script data-seo-url="https://bangtto.com/guide/vacancy" type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"방탈출 빈자리(취소표) 잡는 법","description":"마감된 테마에 자리가 다시 나는 때와 그 자리가 얼마나 남아 있는지, 방또가 3주 동안 예약 화면을 지켜본 기록으로 정리했어요.","url":"https://bangtto.com/guide/vacancy","mainEntityOfPage":"https://bangtto.com/guide/vacancy","image":"https://bangtto.com/og-image.png?v=20261106","inLanguage":"ko-KR","datePublished":"2026-11-25","dateModified":"2026-12-20","author":{"@type":"Organization","name":"방또 운영팀","url":"https://bangtto.com/about"},"publisher":{"@type":"Organization","@id":"https://bangtto.com/#organization","name":"방또","url":"https://bangtto.com/","logo":"https://bangtto.com/icon-512.png"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"방또","item":"https://bangtto.com/"},{"@type":"ListItem","position":2,"name":"방탈출 가이드","item":"https://bangtto.com/guide"},{"@type":"ListItem","position":3,"name":"방탈출 빈자리(취소표) 잡는 법","item":"https://bangtto.com/guide/vacancy"}]}]</script>
+    <script data-seo-url="https://bangtto.com/guide/vacancy" type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"방탈출 빈자리(취소표) 잡는 법","description":"마감된 테마에 자리가 다시 나는 때와 그 자리가 얼마나 남아 있는지, 방또가 48일 동안 예약 화면을 지켜본 기록으로 정리했어요.","url":"https://bangtto.com/guide/vacancy","mainEntityOfPage":"https://bangtto.com/guide/vacancy","image":"https://bangtto.com/og-image.png?v=20261106","inLanguage":"ko-KR","datePublished":"2026-11-25","dateModified":"2026-12-22","author":{"@type":"Organization","name":"방또 운영팀","url":"https://bangtto.com/about"},"publisher":{"@type":"Organization","@id":"https://bangtto.com/#organization","name":"방또","url":"https://bangtto.com/","logo":"https://bangtto.com/icon-512.png"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"방또","item":"https://bangtto.com/"},{"@type":"ListItem","position":2,"name":"방탈출 가이드","item":"https://bangtto.com/guide"},{"@type":"ListItem","position":3,"name":"방탈출 빈자리(취소표) 잡는 법","item":"https://bangtto.com/guide/vacancy"}]}]</script>
   </head>
 
   <body>
@@ -247,11 +351,10 @@
         #boot-loading, #boot-splash { display: none !important; }
         body { overflow: auto; }
         #root { height: auto; min-height: 100%; }
-        #root > main { visibility: visible !important; animation: none !important; }
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><main style="padding:24px 20px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#1E2A44;line-height:1.6;overflow:auto"><p><a href="/">방또</a> · 방탈출 예약 오픈·빈자리 알림·검색·후기</p><h1>방탈출 빈자리(취소표) 잡는 법</h1><p>마감된 테마에 자리가 다시 나는 때와 그 자리가 얼마나 남아 있는지, 방또가 3주 동안 예약 화면을 지켜본 기록으로 정리했어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-11-25 · 최종 업데이트 2026-12-20</p><section><h2>마감된 테마도 자리가 다시 나요</h2><p>예약이 꽉 찬 테마도 일정이 바뀐 손님이 취소하면 그 회차가 다시 열려요. 인기 테마를 오픈 시각에 놓쳤다면 빈자리를 기다리는 것이 가장 현실적인 방법이에요.</p><p>방또는 2026년 11월 4일부터 25일까지 예약 화면을 확인할 수 있는 전국 659개 테마를 주기적으로 살펴, 마감됐다가 다시 열린 회차 5,525건을 기록했어요. 아래 숫자는 모두 이 기록에서 나온 값이에요.</p></section><section><h2>플레이 3~7일 전에 가장 많이 열려요</h2><p>다시 열린 회차를 플레이 시작까지 남은 시간으로 나눠 보면, 일주일 안쪽에 대부분이 몰려 있어요.</p><ul><li>플레이 3~7일 전: 45%로 가장 많아요. 일정이 확정되는 시점에 취소가 많이 나오는 것으로 보여요.</li><li>플레이 1~3일 전: 18%</li><li>플레이 3시간~하루 전: 13%</li><li>플레이 3시간 안: 10%. 당일 갑자기 열리는 자리도 적지 않아요.</li><li>플레이 7일보다 전: 14%</li></ul></section><section><h2>하루 중에는 오후에 많이 나와요</h2><p>빈자리가 다시 열린 시각은 낮 12시부터 오후 6시 사이가 42%로 가장 많았고, 저녁 6시부터 자정 사이가 29%, 오전 6시부터 낮 12시 사이가 20%, 자정부터 오전 6시 사이가 9%였어요.</p><p>손님이 일정을 정리하고 매장에 연락하는 낮과 저녁 시간에 취소가 몰리는 셈이에요. 새벽에 계속 들여다보기보다 오후와 저녁에 확인하는 편이 효율적이에요.</p></section><section><h2>열린 자리는 생각보다 오래 남기도 해요</h2><p>다시 열렸다가 다시 마감된 3,728건을 보면, 자리가 남아 있던 시간의 가운데 값은 약 7시간 30분이었어요. 10분 안에 다시 마감된 자리는 4%, 1시간 안에 마감된 자리는 20%였어요.</p><p>그러니 알림을 받고 바로 예약하지 못했더라도 포기할 필요는 없어요. 다만 후기가 많은 인기 테마일수록 빨리 사라지니, 꼭 가고 싶은 테마라면 알림을 받자마자 예약 페이지를 여는 것이 안전해요.</p></section><section><h2>주말 자리도 다시 나와요</h2><p>다시 열린 회차의 57%는 평일, 43%는 주말 날짜였어요. 주말은 일주일 가운데 이틀뿐인데도 다시 열린 회차의 절반 가까이를 차지해요. 예약이 많은 만큼 취소도 많이 나오는 거예요.</p><p>주말 인기 시간대를 놓쳤어도 플레이 일주일 전부터는 빈자리를 기다려 볼 만해요.</p></section><section><h2>빈자리를 놓치지 않는 방법</h2><ul><li>방또에서 테마의 빈자리 알림을 켜고 가고 싶은 날짜와 시간대를 골라 두세요. 예약이 열린 날짜라면 멀리 있는 날짜도 고를 수 있어요.</li><li>날짜를 하루로 정하지 말고 같은 주의 여러 날을 함께 걸어 두면 잡을 확률이 올라가요.</li><li>인원을 조금 유연하게 잡아 두세요. 매장마다 회차당 받을 수 있는 인원이 달라서, 인원이 맞지 않으면 자리가 있어도 예약할 수 없어요.</li><li>알림을 받으면 바로 매장 예약 페이지로 가서 날짜와 시간을 다시 확인하고 예약하세요. 방또는 자리를 대신 잡아 주지 않아요.</li><li>빈자리로 잡은 예약도 매장의 취소·변경 규정은 똑같이 적용돼요. 예약 전에 규정을 확인하세요.</li></ul></section><section><h2>이 기록을 볼 때 알아 둘 것</h2><p>방또는 예약 화면을 일정한 간격으로 확인하기 때문에, 확인과 확인 사이에 열렸다가 바로 닫힌 자리는 기록에 남지 않아요. 실제로 열리는 빈자리는 이 기록보다 조금 더 많을 수 있어요.</p><p>수치는 방또가 예약 화면을 확인할 수 있는 매장 기준이라 모든 매장을 대표하지는 않아요. 테마 화면에서는 그 테마의 최근 빈자리 기록을 따로 볼 수 있어요.</p></section><h2>다른 가이드</h2><p><a href="/guide/open-time">방탈출 예약 오픈 시간에 맞춰 예약하는 요령</a> · <a href="/guide/open-stats">방탈출 예약 오픈 시각과 날짜 통계</a> · <a href="/guide/brand-open-rules">같은 브랜드도 지점마다 다른 방탈출 예약 오픈 규칙</a> · <a href="/guide/year-end-booking">2026 크리스마스·연말 방탈출 예약, 언제 열리나</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer style="padding:0 20px 24px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#5B6478;font-size:13px;line-height:1.6"><p>방또 · 방탈출 예약 오픈·빈자리 알림과 테마 정보 · 문의 contact@bangtto.com</p><p><a href="/guide">방탈출 가이드</a> · <a href="/about">방또 소개</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/guide">방탈출 가이드</a> › <span aria-current="page">방탈출 빈자리(취소표) 잡는 법</span></nav><h1>방탈출 빈자리(취소표) 잡는 법</h1><p>마감된 테마에 자리가 다시 나는 때와 그 자리가 얼마나 남아 있는지, 방또가 48일 동안 예약 화면을 지켜본 기록으로 정리했어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-11-25 · 최종 업데이트 2026-12-22</p><section><h2>마감된 테마도 자리가 다시 나요</h2><p>예약이 꽉 찬 테마도 일정이 바뀐 손님이 취소하면 그 회차가 다시 열려요. 인기 테마를 오픈 시각에 놓쳤다면 빈자리를 기다리는 것이 가장 현실적인 방법이에요.</p><p>방또는 2026년 11월 4일부터 12월 21일까지 매장 275곳, 테마 1,161개에서 마감됐다가 다시 열린 회차 21,694건을 기록했어요. 아래 숫자는 모두 이 기록에서 나온 값이에요.</p><p>이 글은 12월 22일에 세는 기준을 고쳐 다시 계산했어요. 11월 25일에 처음 올린 글에는 예약 오픈 시각에 새로 열린 회차가 취소 자리로 일부 섞여 있었어요. 그런 회차를 빼니 플레이 3~7일 전에 열리는 비율은 45%에서 36%로 내려가고, 시작 하루 안쪽에 열리는 비율은 23%에서 35%로 올라갔어요.</p></section><section><h2>절반 넘게 플레이 사흘 안쪽에 열려요</h2><p>다시 열린 회차를 플레이 시작까지 남은 시간으로 나눠 보면 사흘 안쪽이 55%예요. 시작 3시간 안에 열린 자리도 16%라서, 근처에 있다면 당일까지 지켜볼 만해요.</p><p>한 구간만 놓고 보면 3~7일 전이 36%로 가장 많아요. 주말 약속이 정리되는 주중에 취소가 한 번 몰리는 것으로 보여요.</p><table><caption>플레이 시작까지 얼마나 남았을 때 다시 열렸는지</caption><thead><tr><th scope="col">남은 시간</th><th scope="col">다시 열린 회차</th></tr></thead><tbody><tr><th scope="row">3시간 안</th><td>16%</td></tr><tr><th scope="row">3시간~하루 전</th><td>19%</td></tr><tr><th scope="row">1~3일 전</th><td>20%</td></tr><tr><th scope="row">3~7일 전</th><td>36%</td></tr><tr><th scope="row">7~14일 전</th><td>7%</td></tr><tr><th scope="row">14일보다 전</th><td>3%</td></tr></tbody></table></section><section><h2>하루 중에는 낮 12시부터 6시 사이에 많이 나와요</h2><p>빈자리가 열린 시각은 낮 12시부터 오후 6시 사이가 44%로 가장 많았어요. 저녁 6시부터 자정까지가 29%, 오전 6시부터 낮 12시까지가 17%, 자정부터 오전 6시까지가 10%였어요.</p><p>새벽까지 들여다볼 필요는 없어요. 점심시간과 퇴근 무렵에 한 번씩 확인하고 나머지는 알림에 맡기세요.</p></section><section><h2>열린 자리는 보통 몇 시간 남아 있어요</h2><p>다시 열렸다가 다시 마감된 13,854건을 보면 자리가 남아 있던 시간의 가운데 값은 7시간 36분이에요. 10분 안에 다시 찬 자리는 6%, 1시간 안에 찬 자리는 20%였어요. 다시 열린 회차 셋 가운데 하나는 플레이 시각까지 그대로 남았어요.</p><p>언제 열렸느냐에 따라 급한 정도가 달라요. 플레이 당일에 열린 자리는 가운데 값이 2시간이고 30%가 1시간 안에 찼어요. 하루 이상 앞두고 열린 자리는 10시간쯤, 일주일 넘게 앞두고 열린 자리는 이틀쯤 남아 있었어요.</p><table><caption>다시 열린 자리가 그때까지 다시 찬 비율</caption><thead><tr><th scope="col">열린 뒤 지난 시간</th><th scope="col">다시 찬 비율</th></tr></thead><tbody><tr><th scope="row">10분</th><td>6%</td></tr><tr><th scope="row">30분</th><td>12%</td></tr><tr><th scope="row">1시간</th><td>20%</td></tr><tr><th scope="row">3시간</th><td>36%</td></tr><tr><th scope="row">6시간</th><td>47%</td></tr><tr><th scope="row">하루</th><td>71%</td></tr></tbody></table></section><section><h2>인기 테마의 자리는 한 시간을 못 넘겨요</h2><p>첫날에 다 차는 테마는 취소 자리도 빨리 없어져요. 다시 열린 자리가 남아 있던 시간의 가운데 값이 FILM BY EDDY는 15분, 투투 어드벤쳐는 17분, 타쿠의 심야괴담은 36분, 층간소음은 43분, 피안화는 51분이었어요.</p><p>이런 테마는 알림을 받고 예약 화면을 여는 데까지가 승부예요. 매장 예약 페이지에 미리 로그인해 두고 인원과 결제 방법도 정해 두세요.</p></section><section><h2>주말 자리도 다시 나와요</h2><p>다시 열린 회차의 45%가 토요일과 일요일 날짜였고, 금요일까지 더하면 60%예요. 예약이 많은 날이라 취소도 많이 나와요.</p><p>대신 주말 자리는 더 빨리 차요. 남아 있던 시간의 가운데 값이 평일 날짜는 9시간, 주말 날짜는 6시간 13분이었어요.</p></section><section><h2>빈자리를 놓치지 않는 방법</h2><ul><li>방또에서 테마의 빈자리 알림을 켜고 가고 싶은 날짜와 시간대를 골라 두세요. 예약이 열린 날짜라면 멀리 있는 날짜도 고를 수 있어요.</li><li>날짜를 하루로 정하지 말고 같은 주의 여러 날을 함께 걸어 두면 잡을 확률이 올라가요.</li><li>인원을 조금 유연하게 잡아 두세요. 매장마다 회차당 받을 수 있는 인원이 달라서, 인원이 맞지 않으면 자리가 있어도 예약할 수 없어요.</li><li>알림을 받으면 바로 매장 예약 페이지로 가서 날짜와 시간을 다시 확인하고 예약하세요. 방또는 자리를 대신 잡아 주지 않아요.</li><li>빈자리로 잡은 예약도 매장의 취소·변경 규정은 똑같이 적용돼요. 예약 전에 규정을 확인하세요.</li></ul></section><section><h2>이 기록을 볼 때 알아 둘 것</h2><p>방또는 예약 화면을 일정한 간격으로 확인하기 때문에, 확인과 확인 사이에 열렸다가 바로 닫힌 자리는 기록에 남지 않아요. 실제로 나오는 빈자리는 이 기록보다 조금 더 많을 수 있어요.</p><p>수치는 방또가 예약 화면을 확인할 수 있는 매장 기준이라 모든 매장을 대표하지는 않아요. 테마 화면에서는 그 테마의 최근 빈자리 기록을 따로 볼 수 있고, 무엇을 빼고 세는지는 「방또가 방탈출 정보를 모으고 집계하는 방법」에 적었어요.</p></section><h2>다른 가이드</h2><p><a href="/guide/how-early-to-book">방탈출 예약은 며칠 전에 해야 할까</a> · <a href="/guide/first-day-sellout">예약 첫날에 다 차는 방탈출 테마 34개, 무엇이 다를까</a> · <a href="/guide/open-time">방탈출 예약 오픈 시간에 맞춰 예약하는 요령</a> · <a href="/guide/open-stats">방탈출 예약 오픈 시각과 날짜 통계</a> · <a href="/guide/brand-open-rules">같은 브랜드도 지점마다 다른 방탈출 예약 오픈 규칙</a> · <a href="/guide/year-end-booking">2026 크리스마스·연말 방탈출 예약, 남은 자리와 열리는 날</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
 function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
 function check(){if((root.innerText||'').trim().length<40)show()}
 window.__bangttoSeoFallback=show;
@@ -261,6 +364,6 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading mod
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-b30b1fb190c9238945446b273d857952.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-04df7ac9059a0a4b04735a88d9dc9357.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-b4250d8cddfa537b7b382ddd87216484.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

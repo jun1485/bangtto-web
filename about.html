@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-b30b1fb190c9238945446b273d857952.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-04df7ac9059a0a4b04735a88d9dc9357.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-b4250d8cddfa537b7b382ddd87216484.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -128,24 +128,128 @@
         /* 연속 탭으로 인한 화면 확대 방지 */
         touch-action: manipulation;
       }
+      /* 사이트 화면의 한글은 낱말 단위로 줄바꿈 */
+      html:not(.phone) #root {
+        word-break: keep-all;
+      }
+      /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
+      .seo {
+        flex: 1;
+        overflow: auto;
+        background: #ffffff;
+        color: #16202b;
+        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      .seo a {
+        color: #0b6bc2;
+      }
+      .seo-head {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-height: 56px;
+        padding: 0 20px;
+        border-bottom: 1px solid #e2ecf5;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .seo-head a {
+        color: #16202b;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .seo-head .seo-logo {
+        color: #008bfc;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .seo-head nav {
+        display: flex;
+        gap: 18px;
+      }
+      .seo main,
+      .seo footer {
+        box-sizing: border-box;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .seo footer {
+        margin-top: 24px;
+        border-top: 1px solid #e2ecf5;
+        color: #637384;
+        font-size: 13px;
+      }
+      .seo-crumbs {
+        color: #637384;
+        font-size: 13px;
+      }
+      .seo h1 {
+        margin: 12px 0;
+        font-size: 24px;
+        line-height: 1.35;
+      }
+      .seo h2 {
+        margin: 32px 0 8px;
+        font-size: 19px;
+        line-height: 1.4;
+      }
+      .seo h3 {
+        margin: 20px 0 8px;
+        font-size: 16px;
+      }
+      .seo table {
+        display: block;
+        margin: 12px 0;
+        overflow-x: auto;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .seo caption {
+        padding: 4px 0;
+        color: #637384;
+        font-size: 13px;
+        text-align: left;
+      }
+      .seo th,
+      .seo td {
+        min-width: 56px;
+        padding: 8px 12px 8px 0;
+        border-bottom: 1px solid #e2ecf5;
+        text-align: left;
+        vertical-align: top;
+      }
+      .seo dt {
+        margin-top: 8px;
+        font-weight: 600;
+      }
+      .seo dd {
+        margin: 0;
+      }
       .seo-poster {
         max-width: 100%;
         height: auto;
       }
-      /* PC 처럼 넓은 화면은 휴대폰 폭으로 가운데에 담음 */
       @media (min-width: 600px) {
-        html,
-        body {
-          background: #eef2f6;
-        }
         #root {
-          max-width: 560px;
           width: 100%;
           margin: 0 auto;
           /* 화면 전환 애니메이션이 바깥 여백에 비치지 않게 가림 */
           position: relative;
           overflow: hidden;
           background: #ffffff;
+        }
+        /* 로그인·기록처럼 앱으로 쓰는 화면은 휴대폰 폭으로 가운데에 담음 */
+        html.phone,
+        html.phone body {
+          background: #eef2f6;
+        }
+        html.phone #root {
+          max-width: 560px;
           box-shadow: 0 0 24px rgba(22, 131, 218, 0.08);
         }
       }
@@ -245,11 +349,10 @@
         #boot-loading, #boot-splash { display: none !important; }
         body { overflow: auto; }
         #root { height: auto; min-height: 100%; }
-        #root > main { visibility: visible !important; animation: none !important; }
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><main style="padding:24px 20px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#1E2A44;line-height:1.6;overflow:auto"><p><a href="/">방또</a> · 방탈출 예약 오픈·빈자리 알림·검색·후기</p><h1>방또 소개</h1><p>방또는 전국 방탈출 테마의 예약 오픈 시각을 알려 주고, 빈자리 알림과 테마 검색, 후기를 한곳에 모은 방탈출 정보 서비스예요. 웹사이트(bangtto.com)와 안드로이드 앱으로 이용할 수 있어요.</p><section><h2>방또로 할 수 있는 것</h2><p>테마 찾기: 지역·장르·난이도·공포도·인원·가격으로 전국 방탈출 테마를 검색하고 비교해요.</p><p>예약 오픈 알림: 알림을 켠 테마의 예약이 열리기 5분 전과 1분 전에 알려 드려요.</p><p>빈자리 알림: 마감된 시간대에 취소 자리가 생기면 알려 드려요.</p><p>후기와 기록: 다녀온 테마의 별점·체감 공포·장치 비중을 남기고, 다른 이용자의 후기를 볼 수 있어요.</p><p>같이 가기: 같이 갈 테마를 투표로 정하고, 예약 일정을 친구와 공유해요.</p></section><section><h2>정보는 어디서 오나요</h2><p>테마 이름·장르·난이도·공포도·인원·가격·플레이 시간과 예약 오픈 규칙은 각 매장이 공식 홈페이지와 예약 페이지에 공개한 내용을 모아 정리한 것이에요.</p><p>매장 정보는 정기적으로 다시 확인하지만, 매장 사정에 따라 실제와 다를 수 있어요. 가격과 예약 가능 여부는 매장 공식 예약 페이지에서 마지막으로 확인해 주세요.</p><p>방또는 예약과 결제를 대신하지 않아요. 실제 예약과 결제는 각 매장의 예약 페이지에서 진행해요.</p><p>별점과 후기는 방또 이용자가 직접 남긴 것으로, 매장이 제공한 공식 정보와 구분해서 보여 드려요.</p><p>후기에는 방또의 후기 작성 이벤트에 참여한 글도 포함될 수 있어요. 이벤트에서는 작성 조건을 충족한 후기에 적립금을 지급하고, 적립금을 받은 후기에는 「후기 이벤트 적립」 표시를 붙여요.</p></section><section><h2>통계를 읽는 기준</h2><p>방또 운영팀은 매장 공시 요금과 예약 화면의 변화를 따로 집계해요. 가이드 본문에 적힌 조사 시점과 현재 목록의 집계 시점이 다르면 가격이나 테마 수가 달라질 수 있어요.</p><p>가격 비교에는 해당 인원으로 금액을 하나만 확인할 수 있는 테마를 사용해요. 난이도를 알 수 없으면 따로 표시하고, 공포도 0에는 매장이 0으로 공개한 테마만 포함해요.</p><p>빈자리 통계는 방또가 확인할 수 있는 예약 화면에 한정돼요. 매장의 회차 추가나 운영 변경도 영향을 줄 수 있어 실제 취소 건수와 다를 수 있어요.</p><p>정보가 달라졌다면 매장명, 테마명, 바뀐 항목과 공식 안내 주소를 보내 주세요. 운영팀이 매장 안내와 대조해 수정해요.</p></section><section><h2>매장 운영자분께</h2><p>매장이나 테마 정보가 실제와 다르거나, 게재를 원하지 않는 정보가 있으면 My 화면의 문의·요청에서 정보 수정·삭제 요청을 남겨 주세요. 확인한 뒤 빠르게 반영해요.</p><p>방또에 없는 매장이나 새 테마도 같은 곳에서 추가를 요청할 수 있어요.</p></section><section><h2>운영과 문의</h2><p>방또는 작은 팀이 직접 만들고 운영하는 서비스예요.</p><p>이용 중 불편한 점이나 제안, 매장 정보 수정 요청은 웹 문의 페이지(bangtto.com/inquiry)나 앱 My 화면의 문의하기로 보내 주세요. 로그인하지 않아도 보낼 수 있고, 답변은 같은 화면에서 확인할 수 있어요.</p><p>메일 문의는 contact@bangtto.com 으로 보내 주세요.</p><p>서비스 운영을 위해 화면 일부에 광고가 표시될 수 있어요.</p></section><p><a href="/guide">방탈출 가이드</a> · <a href="/about">방또 소개</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p></main><footer style="padding:0 20px 24px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#5B6478;font-size:13px;line-height:1.6"><p>방또 · 방탈출 예약 오픈·빈자리 알림과 테마 정보 · 문의 contact@bangtto.com</p><p><a href="/guide">방탈출 가이드</a> · <a href="/about">방또 소개</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <span aria-current="page">서비스 소개</span></nav><h1>방또 소개</h1><p>방또는 전국 방탈출 매장과 테마 정보를 모으고, 예약이 언제 열리고 언제 차는지 기록해서 알려 드리는 서비스예요. 웹사이트(bangtto.com)와 안드로이드 앱으로 이용할 수 있어요.</p><section><h2>누가 만드나요</h2><p>방또는 개발 한 명, 기획 한 명이 만들고 운영해요. 매장 정보를 모으는 일부터 글, 문의 답변까지 두 사람이 맡아요.</p><p>방탈출은 매장마다 예약이 열리는 시각과 날짜가 달라서, 가고 싶은 테마를 정해도 예약을 놓치기 쉬워요. 2026년 10월에 전국 매장의 예약 오픈 규칙을 모으는 일로 시작했고, 11월부터는 예약 화면을 확인해 언제 차고 언제 다시 열리는지도 기록하고 있어요.</p></section><section><h2>지금까지 모은 것</h2><p>전국 매장 411곳과 테마 1,857개의 정보 (2026년 12월 22일 기준)</p><p>매장 397곳의 예약 오픈 규칙과 그 출처</p><p>예약 화면을 볼 수 있는 매장 280곳에서 11월 4일부터 쌓은 예약 기록</p><p>그 기록으로 쓴 방탈출 가이드와 지역·매장·테마별 예약 통계</p></section><section><h2>방또로 할 수 있는 것</h2><p>테마 찾기: 지역·장르·난이도·공포도·인원·가격으로 전국 방탈출 테마를 검색하고 비교해요.</p><p>예약 오픈 알림: 알림을 켠 테마의 예약이 열리기 5분 전과 1분 전에 알려 드려요.</p><p>빈자리 알림: 마감된 시간대에 취소 자리가 생기면 알려 드려요.</p><p>후기와 기록: 다녀온 테마의 별점·체감 공포·장치 비중을 남기고, 다른 이용자의 후기를 볼 수 있어요.</p><p>같이 가기: 같이 갈 테마를 투표로 정하고, 예약 일정을 친구와 공유해요.</p></section><section><h2>정보는 어디서 오나요</h2><p>테마 이름·장르·난이도·공포도·인원·가격·플레이 시간과 예약 오픈 규칙은 각 매장이 공식 홈페이지와 예약 페이지에 공개한 내용을 모아 정리한 것이에요.</p><p>매장 정보는 정기적으로 다시 확인하지만, 매장 사정에 따라 실제와 다를 수 있어요. 가격과 예약 가능 여부는 매장 공식 예약 페이지에서 마지막으로 확인해 주세요.</p><p>방또는 예약과 결제를 대신하지 않아요. 실제 예약과 결제는 각 매장의 예약 페이지에서 진행해요.</p><p>별점과 후기는 방또 이용자가 직접 남긴 것으로, 매장이 제공한 공식 정보와 구분해서 보여 드려요.</p><p>무엇을 얼마나 자주 확인하고 어떤 기록을 빼고 세는지는 「방또가 방탈출 정보를 모으고 집계하는 방법」에 자세히 적었어요.</p><p>후기에는 방또의 후기 작성 이벤트에 참여한 글도 포함될 수 있어요. 이벤트에서는 작성 조건을 충족한 후기에 적립금을 지급하고, 적립금을 받은 후기에는 「후기 이벤트 적립」 표시를 붙여요.</p></section><section><h2>글과 순위를 만드는 원칙</h2><p>가이드 글은 방또가 직접 집계한 기록과 매장 공식 안내를 근거로 써요. 숫자에는 기준 날짜를 적고, 확인하지 못한 내용은 싣지 않아요.</p><p>테마 순위는 예약 기록과 후기 수로만 정해요. 매장이나 브랜드에서 돈을 받고 순서를 바꾸거나 소개 글을 쓰지 않아요.</p><p>틀린 내용을 확인하면 고치고, 여러 화면에 영향을 주는 수정은 날짜와 이유를 집계 방법 글의 「고친 기록」에 남겨요.</p></section><section><h2>통계를 읽는 기준</h2><p>방또 운영팀은 매장 공시 요금과 예약 화면의 변화를 따로 집계해요. 가이드 본문에 적힌 조사 시점과 현재 목록의 집계 시점이 다르면 가격이나 테마 수가 달라질 수 있어요.</p><p>가격 비교에는 해당 인원으로 금액을 하나만 확인할 수 있는 테마를 사용해요. 난이도를 알 수 없으면 따로 표시하고, 공포도 0에는 매장이 0으로 공개한 테마만 포함해요.</p><p>빈자리 통계는 방또가 확인할 수 있는 예약 화면에 한정돼요. 매장의 회차 추가나 운영 변경도 영향을 줄 수 있어 실제 취소 건수와 다를 수 있어요.</p><p>정보가 달라졌다면 매장명, 테마명, 바뀐 항목과 공식 안내 주소를 보내 주세요. 운영팀이 매장 안내와 대조해 수정해요.</p></section><section><h2>매장 운영자분께</h2><p>매장이나 테마 정보가 실제와 다르거나, 게재를 원하지 않는 정보가 있으면 문의 페이지(bangtto.com/inquiry)에 수정하거나 내릴 내용을 적어 보내 주세요. 확인한 뒤 빠르게 반영해요.</p><p>방또에 없는 매장이나 새 테마도 같은 곳에서 추가를 요청할 수 있어요.</p></section><section><h2>운영과 문의</h2><p>이용 중 불편한 점이나 제안, 매장 정보 수정 요청은 웹 문의 페이지(bangtto.com/inquiry)나 앱 My 화면의 문의하기로 보내 주세요. 로그인하지 않아도 보낼 수 있고, 답변은 같은 화면에서 확인할 수 있어요.</p><p>메일 문의는 contact@bangtto.com 으로 보내 주세요.</p><p>서비스 운영을 위해 화면 일부에 광고가 표시될 수 있어요.</p></section><section><h2>걸어온 길</h2><p>2026년 10월: 전국 매장과 테마 정보, 예약 오픈 규칙을 모으고 예약 오픈 알림을 시작했어요.</p><p>2026년 10월 27일: 마감된 시간대에 자리가 나면 알려 주는 빈자리 알림을 추가했어요.</p><p>2026년 11월 2일: 같이 갈 테마를 친구와 정하는 투표를 추가했어요.</p><p>2026년 11월 16일: 방탈출 가이드와 지역별 예약 오픈 시간표를 공개했어요.</p><p>2026년 11월 27일: 예약 기록으로 만든 데이터 리포트를 공개했어요.</p><p>2026년 12월 11일: 빈자리 알림을 예약이 열린 모든 날짜로 넓혔어요.</p><p>2026년 12월 22일: 지역·매장·테마마다 예약이 차는 때를 볼 수 있게 했고, 빈자리 통계를 세는 기준을 고쳤어요.</p></section></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
 function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
 function check(){if((root.innerText||'').trim().length<40)show()}
 window.__bangttoSeoFallback=show;
@@ -259,6 +362,6 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading mod
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-b30b1fb190c9238945446b273d857952.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-04df7ac9059a0a4b04735a88d9dc9357.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-b4250d8cddfa537b7b382ddd87216484.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

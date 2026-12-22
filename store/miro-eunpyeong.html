@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-b30b1fb190c9238945446b273d857952.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-04df7ac9059a0a4b04735a88d9dc9357.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-b4250d8cddfa537b7b382ddd87216484.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -128,24 +128,128 @@
         /* 연속 탭으로 인한 화면 확대 방지 */
         touch-action: manipulation;
       }
+      /* 사이트 화면의 한글은 낱말 단위로 줄바꿈 */
+      html:not(.phone) #root {
+        word-break: keep-all;
+      }
+      /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
+      .seo {
+        flex: 1;
+        overflow: auto;
+        background: #ffffff;
+        color: #16202b;
+        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      .seo a {
+        color: #0b6bc2;
+      }
+      .seo-head {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-height: 56px;
+        padding: 0 20px;
+        border-bottom: 1px solid #e2ecf5;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .seo-head a {
+        color: #16202b;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .seo-head .seo-logo {
+        color: #008bfc;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .seo-head nav {
+        display: flex;
+        gap: 18px;
+      }
+      .seo main,
+      .seo footer {
+        box-sizing: border-box;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .seo footer {
+        margin-top: 24px;
+        border-top: 1px solid #e2ecf5;
+        color: #637384;
+        font-size: 13px;
+      }
+      .seo-crumbs {
+        color: #637384;
+        font-size: 13px;
+      }
+      .seo h1 {
+        margin: 12px 0;
+        font-size: 24px;
+        line-height: 1.35;
+      }
+      .seo h2 {
+        margin: 32px 0 8px;
+        font-size: 19px;
+        line-height: 1.4;
+      }
+      .seo h3 {
+        margin: 20px 0 8px;
+        font-size: 16px;
+      }
+      .seo table {
+        display: block;
+        margin: 12px 0;
+        overflow-x: auto;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .seo caption {
+        padding: 4px 0;
+        color: #637384;
+        font-size: 13px;
+        text-align: left;
+      }
+      .seo th,
+      .seo td {
+        min-width: 56px;
+        padding: 8px 12px 8px 0;
+        border-bottom: 1px solid #e2ecf5;
+        text-align: left;
+        vertical-align: top;
+      }
+      .seo dt {
+        margin-top: 8px;
+        font-weight: 600;
+      }
+      .seo dd {
+        margin: 0;
+      }
       .seo-poster {
         max-width: 100%;
         height: auto;
       }
-      /* PC 처럼 넓은 화면은 휴대폰 폭으로 가운데에 담음 */
       @media (min-width: 600px) {
-        html,
-        body {
-          background: #eef2f6;
-        }
         #root {
-          max-width: 560px;
           width: 100%;
           margin: 0 auto;
           /* 화면 전환 애니메이션이 바깥 여백에 비치지 않게 가림 */
           position: relative;
           overflow: hidden;
           background: #ffffff;
+        }
+        /* 로그인·기록처럼 앱으로 쓰는 화면은 휴대폰 폭으로 가운데에 담음 */
+        html.phone,
+        html.phone body {
+          background: #eef2f6;
+        }
+        html.phone #root {
+          max-width: 560px;
           box-shadow: 0 0 24px rgba(22, 131, 218, 0.08);
         }
       }
@@ -244,11 +348,10 @@
         #boot-loading, #boot-splash { display: none !important; }
         body { overflow: auto; }
         #root { height: auto; min-height: 100%; }
-        #root > main { visibility: visible !important; animation: none !important; }
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><main style="padding:24px 20px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#1E2A44;line-height:1.6;overflow:auto"><p><a href="/">방또</a> · 방탈출 예약 오픈·빈자리 알림·검색·후기</p><h1>방탈출 미로</h1><p><a href="/region/eunpyeong">은평 방탈출</a> · 서울 은평구 연서로29길 16 3층</p><p>최종 업데이트 2026-11-09 · 방또</p><h2>테마 6개</h2><ul><li><a href="/theme/miro-eunpyeong-shaman">무속인 살인사건</a> · 방탈출 미로</li><li><a href="/theme/miro-eunpyeong-yeon">연: 그날의 기억</a> · 방탈출 미로</li><li><a href="/theme/miro-eunpyeong-noah">프로젝트: 노아</a> · 방탈출 미로</li><li><a href="/theme/miro-eunpyeong-hotel">호텔: 사라진 다이아몬드</a> · 방탈출 미로</li><li><a href="/theme/miro-eunpyeong-pino">PINO 피노</a> · 방탈출 미로</li><li><a href="/theme/miro-eunpyeong-saveme">SAVE ME</a> · 방탈출 미로</li></ul><h2>자주 묻는 질문</h2><dl><dt>방탈출 미로 위치는 어디인가요?</dt><dd>은평에 있으며 주소는 서울 은평구 연서로29길 16 3층입니다.</dd><dt>방탈출 미로 테마는 몇 개인가요?</dt><dd>방또 기준 테마 6개가 있습니다: 무속인 살인사건, 연: 그날의 기억, 프로젝트: 노아, 호텔: 사라진 다이아몬드, PINO 피노, SAVE ME.</dd></dl></main><footer style="padding:0 20px 24px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#5B6478;font-size:13px;line-height:1.6"><p>방또 · 방탈출 예약 오픈·빈자리 알림과 테마 정보 · 문의 contact@bangtto.com</p><p><a href="/guide">방탈출 가이드</a> · <a href="/about">방또 소개</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/region/eunpyeong">은평 방탈출</a> › <span aria-current="page">방탈출 미로</span></nav><h1>방탈출 미로</h1><p><a href="/region/eunpyeong">은평 방탈출</a> · 서울 은평구 연서로29길 16 3층</p><p>최종 업데이트 2026-12-22 · 방또</p><p>테마 6개를 운영해요. 플레이 시간은 60~75분이에요. 둘이 가면 한 사람이 15,000~24,000원을 내요.</p><p>공개된 난이도는 「SAVE ME」 테마가 1로 가장 낮고 「무속인 살인사건」 테마가 5로 가장 높아요.</p><p>「연: 그날의 기억」, 「호텔: 사라진 다이아몬드」, 「PINO 피노」 등 4개 테마는 매장이 공포도를 0으로 공개했어요.</p><p>최근 기록으로는 「프로젝트: 노아」 테마가 플레이 1.9일 전쯤 차서 가장 빠르고, 「무속인 살인사건」 테마는 플레이 1.3일 전까지도 자리가 남아 있는 편이었어요.</p><h2>예약 오픈</h2><ul><li>예약 상시 오픈 · 오픈 시각 없음</li></ul><p><a href="https://booking.naver.com/booking/12/bizes/600145" rel="noopener">매장 공식 예약 페이지</a></p><h2>예약이 차는 때</h2><p><strong>최근 4주에 찬 회차의 절반은 플레이 1.6일 전보다 일찍 찼어요.</strong></p><p>평일 회차(1.9일 전)가 토·일 회차(1.2일 전)보다 오히려 먼저 차요.</p><p>은평 기준(1.6일 전)과 비슷한 속도로 차요.</p><table><caption>회차가 플레이 며칠 전에 찼는지</caption><thead><tr><th scope="col">당일</th><th scope="col">1~2일 전</th><th scope="col">3~6일 전</th><th scope="col">1주 전</th><th scope="col">2주 이상 전</th></tr></thead><tbody><tr><th scope="row">24%</th><td>45%</td><td>19%</td><td>10%</td><td>2%</td></tr></tbody></table><table><caption>시간대별로 보통 차는 때</caption><thead><tr><th scope="col">오후</th><th scope="col">저녁</th></tr></thead><tbody><tr><th scope="row">1.5일 전</th><td>1.4일 전</td></tr></tbody></table><p>11월 24일~12월 21일에 플레이한 회차 중 마감 89개 기준 · <a href="/guide/how-we-collect">집계 기준</a></p><h2>앞으로 2주 예약 현황</h2><p>가장 많이 찬 날은 12월 25일(금)로 55회차 중 5회차가 마감이에요. 남은 회차는 모두 688개이고, 주말·공휴일 중에는 1월 1일(금)에 55개로 가장 많아요.</p><table><caption>날짜별 회차와 마감 (12월 22일 13:04 기준)</caption><thead><tr><th scope="col">플레이 날짜</th><th scope="col">전체</th><th scope="col">마감</th><th scope="col">남은 회차</th></tr></thead><tbody><tr><th scope="row">12월 22일(화)</th><td>46</td><td>1 (2%)</td><td>45</td></tr><tr><th scope="row">12월 23일(수)</th><td>46</td><td>0 (0%)</td><td>46</td></tr><tr><th scope="row">12월 24일(목)</th><td>46</td><td>1 (2%)</td><td>45</td></tr><tr><th scope="row">12월 25일(금) 성탄절</th><td>55</td><td>5 (9%)</td><td>50</td></tr><tr><th scope="row">12월 26일(토)</th><td>55</td><td>2 (4%)</td><td>53</td></tr><tr><th scope="row">12월 27일(일)</th><td>55</td><td>1 (2%)</td><td>54</td></tr><tr><th scope="row">12월 28일(월)</th><td>46</td><td>0 (0%)</td><td>46</td></tr><tr><th scope="row">12월 29일(화)</th><td>46</td><td>0 (0%)</td><td>46</td></tr><tr><th scope="row">12월 30일(수)</th><td>46</td><td>0 (0%)</td><td>46</td></tr><tr><th scope="row">12월 31일(목)</th><td>46</td><td>0 (0%)</td><td>46</td></tr><tr><th scope="row">1월 1일(금) 새해 첫날</th><td>55</td><td>0 (0%)</td><td>55</td></tr><tr><th scope="row">1월 2일(토)</th><td>55</td><td>0 (0%)</td><td>55</td></tr><tr><th scope="row">1월 3일(일)</th><td>55</td><td>0 (0%)</td><td>55</td></tr><tr><th scope="row">1월 4일(월)</th><td>46</td><td>0 (0%)</td><td>46</td></tr></tbody></table><h2>방탈출 미로 테마 6개 비교</h2><table><caption>테마별 조건과 최근 4주 예약 기록</caption><thead><tr><th scope="col">테마</th><th scope="col">조건</th><th scope="col">예약과 후기</th></tr></thead><tbody><tr><th scope="row"><a href="/theme/miro-eunpyeong-noah">프로젝트: 노아</a></th><td>1~5명 · 60분 · 난이도 4 · 공포도 0.5 · 2인이면 1인당 23,000원</td><td>보통 1.9일 전 마감 · 앞으로 7일 2% 참 · 4주 빈자리 1회차</td></tr><tr><th scope="row"><a href="/theme/miro-eunpyeong-hotel">호텔: 사라진 다이아몬드</a></th><td>1~5명 · 60분 · 난이도 2 · 공포도 0 · 2인이면 1인당 23,000원</td><td>보통 1.7일 전 마감 · 앞으로 7일 2% 참 · 4주 빈자리 4회차</td></tr><tr><th scope="row"><a href="/theme/miro-eunpyeong-saveme">SAVE ME</a></th><td>1~5명 · 60분 · 난이도 1 · 공포도 0 · 2인이면 1인당 23,000원</td><td>보통 1.6일 전 마감 · 앞으로 7일 5% 참 · 4주 빈자리 8회차</td></tr><tr><th scope="row"><a href="/theme/miro-eunpyeong-shaman">무속인 살인사건</a></th><td>1~5명 · 60분 · 난이도 5 · 2인이면 1인당 23,000원</td><td>보통 1.3일 전 마감 · 앞으로 7일 6% 참 · 4주 빈자리 4회차</td></tr><tr><th scope="row"><a href="/theme/miro-eunpyeong-yeon">연: 그날의 기억</a></th><td>1~5명 · 75분 · 난이도 4 · 공포도 0 · 2인이면 1인당 15,000원</td><td>앞으로 7일 0% 참</td></tr><tr><th scope="row"><a href="/theme/miro-eunpyeong-pino">PINO 피노</a></th><td>2~5명 · 60분 · 난이도 4 · 공포도 0 · 2인이면 1인당 24,000원</td><td>앞으로 7일 2% 참 · 4주 빈자리 3회차</td></tr></tbody></table><h2>가까운 방탈출 매장</h2><table><caption>직선거리로 잰 가까운 매장</caption><thead><tr><th scope="col">매장</th><th scope="col">거리</th><th scope="col">테마</th><th scope="col">예약 오픈</th><th scope="col">보통 차는 때</th><th scope="col">앞으로 7일 마감</th></tr></thead><tbody><tr><th scope="row"><a href="/store/escapers-hongdae1">이스케이퍼스 홍대 1호점</a></th><td>6.7km</td><td>5</td><td>예약 상시 오픈</td><td>-</td><td>-</td></tr><tr><th scope="row"><a href="/store/goedam-hangang">괴담저장소 한강대 담력훈련</a></th><td>6.7km</td><td>1</td><td>예약 가능</td><td>6.1일 전</td><td>38%</td></tr><tr><th scope="row"><a href="/store/escapecity-sinchon">이스케이프시티 그랜드 시티 신촌점</a></th><td>6.9km</td><td>3</td><td>예약 상시 오픈</td><td>-</td><td>-</td></tr><tr><th scope="row"><a href="/store/roomexcape-olive">룸익스케이프 올리브점</a></th><td>6.9km</td><td>2</td><td>매일 00:00에 6일 뒤 날짜 오픈</td><td>1.1일 전</td><td>23%</td></tr><tr><th scope="row"><a href="/store/livecinema-hongdae">라이브시네마 홍대점</a></th><td>6.9km</td><td>2</td><td>예약 상시 오픈</td><td>12.8일 전</td><td>85%</td></tr><tr><th scope="row"><a href="/store/masterkey-sinchon-public">마스터키 프라임 신촌퍼블릭점</a></th><td>7km</td><td>3</td><td>예약 가능</td><td>20시간 전</td><td>14%</td></tr></tbody></table></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
 function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
 function check(){if((root.innerText||'').trim().length<40)show()}
 window.__bangttoSeoFallback=show;
@@ -258,6 +361,6 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading mod
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-b30b1fb190c9238945446b273d857952.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-04df7ac9059a0a4b04735a88d9dc9357.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-b4250d8cddfa537b7b382ddd87216484.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

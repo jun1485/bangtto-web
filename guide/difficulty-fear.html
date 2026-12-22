@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-b30b1fb190c9238945446b273d857952.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-04df7ac9059a0a4b04735a88d9dc9357.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-b4250d8cddfa537b7b382ddd87216484.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -17,7 +17,7 @@
     <meta data-rh="true" name="robots" content="index,follow,max-image-preview:large" />
     <meta property="og:type" content="article" />
     <meta property="article:published_time" content="2026-11-16" />
-    <meta property="article:modified_time" content="2026-12-21" />
+    <meta property="article:modified_time" content="2026-12-22" />
     <meta property="og:site_name" content="방또" />
     <meta data-rh="true" property="og:title" content="방탈출 난이도·공포도 숫자 보는 법 | 방또" />
     <meta data-rh="true" property="og:description" content="난이도 3과 4는 얼마나 다른지, 공포도가 비어 있는 테마는 어떻게 가늠하는지 숫자를 읽는 방법을 정리했어요." />
@@ -130,24 +130,128 @@
         /* 연속 탭으로 인한 화면 확대 방지 */
         touch-action: manipulation;
       }
+      /* 사이트 화면의 한글은 낱말 단위로 줄바꿈 */
+      html:not(.phone) #root {
+        word-break: keep-all;
+      }
+      /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
+      .seo {
+        flex: 1;
+        overflow: auto;
+        background: #ffffff;
+        color: #16202b;
+        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      .seo a {
+        color: #0b6bc2;
+      }
+      .seo-head {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-height: 56px;
+        padding: 0 20px;
+        border-bottom: 1px solid #e2ecf5;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .seo-head a {
+        color: #16202b;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .seo-head .seo-logo {
+        color: #008bfc;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .seo-head nav {
+        display: flex;
+        gap: 18px;
+      }
+      .seo main,
+      .seo footer {
+        box-sizing: border-box;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .seo footer {
+        margin-top: 24px;
+        border-top: 1px solid #e2ecf5;
+        color: #637384;
+        font-size: 13px;
+      }
+      .seo-crumbs {
+        color: #637384;
+        font-size: 13px;
+      }
+      .seo h1 {
+        margin: 12px 0;
+        font-size: 24px;
+        line-height: 1.35;
+      }
+      .seo h2 {
+        margin: 32px 0 8px;
+        font-size: 19px;
+        line-height: 1.4;
+      }
+      .seo h3 {
+        margin: 20px 0 8px;
+        font-size: 16px;
+      }
+      .seo table {
+        display: block;
+        margin: 12px 0;
+        overflow-x: auto;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .seo caption {
+        padding: 4px 0;
+        color: #637384;
+        font-size: 13px;
+        text-align: left;
+      }
+      .seo th,
+      .seo td {
+        min-width: 56px;
+        padding: 8px 12px 8px 0;
+        border-bottom: 1px solid #e2ecf5;
+        text-align: left;
+        vertical-align: top;
+      }
+      .seo dt {
+        margin-top: 8px;
+        font-weight: 600;
+      }
+      .seo dd {
+        margin: 0;
+      }
       .seo-poster {
         max-width: 100%;
         height: auto;
       }
-      /* PC 처럼 넓은 화면은 휴대폰 폭으로 가운데에 담음 */
       @media (min-width: 600px) {
-        html,
-        body {
-          background: #eef2f6;
-        }
         #root {
-          max-width: 560px;
           width: 100%;
           margin: 0 auto;
           /* 화면 전환 애니메이션이 바깥 여백에 비치지 않게 가림 */
           position: relative;
           overflow: hidden;
           background: #ffffff;
+        }
+        /* 로그인·기록처럼 앱으로 쓰는 화면은 휴대폰 폭으로 가운데에 담음 */
+        html.phone,
+        html.phone body {
+          background: #eef2f6;
+        }
+        html.phone #root {
+          max-width: 560px;
           box-shadow: 0 0 24px rgba(22, 131, 218, 0.08);
         }
       }
@@ -237,7 +341,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1289246991166233" crossorigin="anonymous"></script>
   <link rel="icon" href="/favicon.ico"/>    <link data-rh="true" rel="canonical" href="https://bangtto.com/guide/difficulty-fear" />
     <meta data-rh="true" property="og:url" content="https://bangtto.com/guide/difficulty-fear" />
-    <script data-seo-url="https://bangtto.com/guide/difficulty-fear" type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"방탈출 난이도·공포도 숫자 보는 법","description":"난이도 3과 4는 얼마나 다른지, 공포도가 비어 있는 테마는 어떻게 가늠하는지 숫자를 읽는 방법을 정리했어요.","url":"https://bangtto.com/guide/difficulty-fear","mainEntityOfPage":"https://bangtto.com/guide/difficulty-fear","image":"https://bangtto.com/og-image.png?v=20261106","inLanguage":"ko-KR","datePublished":"2026-11-16","dateModified":"2026-12-21","author":{"@type":"Organization","name":"방또 운영팀","url":"https://bangtto.com/about"},"publisher":{"@type":"Organization","@id":"https://bangtto.com/#organization","name":"방또","url":"https://bangtto.com/","logo":"https://bangtto.com/icon-512.png"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"방또","item":"https://bangtto.com/"},{"@type":"ListItem","position":2,"name":"방탈출 가이드","item":"https://bangtto.com/guide"},{"@type":"ListItem","position":3,"name":"방탈출 난이도·공포도 숫자 보는 법","item":"https://bangtto.com/guide/difficulty-fear"}]}]</script>
+    <script data-seo-url="https://bangtto.com/guide/difficulty-fear" type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"방탈출 난이도·공포도 숫자 보는 법","description":"난이도 3과 4는 얼마나 다른지, 공포도가 비어 있는 테마는 어떻게 가늠하는지 숫자를 읽는 방법을 정리했어요.","url":"https://bangtto.com/guide/difficulty-fear","mainEntityOfPage":"https://bangtto.com/guide/difficulty-fear","image":"https://bangtto.com/og-image.png?v=20261106","inLanguage":"ko-KR","datePublished":"2026-11-16","dateModified":"2026-12-22","author":{"@type":"Organization","name":"방또 운영팀","url":"https://bangtto.com/about"},"publisher":{"@type":"Organization","@id":"https://bangtto.com/#organization","name":"방또","url":"https://bangtto.com/","logo":"https://bangtto.com/icon-512.png"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"방또","item":"https://bangtto.com/"},{"@type":"ListItem","position":2,"name":"방탈출 가이드","item":"https://bangtto.com/guide"},{"@type":"ListItem","position":3,"name":"방탈출 난이도·공포도 숫자 보는 법","item":"https://bangtto.com/guide/difficulty-fear"}]}]</script>
   </head>
 
   <body>
@@ -247,11 +351,10 @@
         #boot-loading, #boot-splash { display: none !important; }
         body { overflow: auto; }
         #root { height: auto; min-height: 100%; }
-        #root > main { visibility: visible !important; animation: none !important; }
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><main style="padding:24px 20px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#1E2A44;line-height:1.6;overflow:auto"><p><a href="/">방또</a> · 방탈출 예약 오픈·빈자리 알림·검색·후기</p><h1>방탈출 난이도·공포도 숫자 보는 법</h1><p>난이도 3과 4는 얼마나 다른지, 공포도가 비어 있는 테마는 어떻게 가늠하는지 숫자를 읽는 방법을 정리했어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-11-16 · 최종 업데이트 2026-12-21</p><section><h2>난이도는 매장이 정한 값이에요</h2><p>난이도는 매장이 테마마다 스스로 매긴 값이에요. 보통 1부터 5까지로 표시하고, 방또는 매장이 공개한 값을 그대로 보여 드려요.</p><p>매장마다 기준이 달라서 다른 매장의 난이도 3끼리 꼭 같지는 않아요. 같은 매장 안에서 테마를 비교할 때 가장 믿을 만해요.</p><p>방또에 등록된 테마는 난이도 3과 4가 가장 많아요. 그래서 3은 보통, 4는 조금 어려운 편이라고 보면 돼요.</p><p>아래 표는 지금 방또에 등록된 테마 가운데 매장이 난이도를 공개한 테마를 단계별로 센 결과예요. 3.5처럼 반 단위로 매긴 값은 아래 단계에 넣어 셌어요.</p><table><caption>난이도는 매장이 정한 값이에요</caption><tbody><tr><th scope="row">난이도 공개</th><td>1,777개</td></tr><tr><th scope="row">난이도 1~1.5</th><td>47개 (3%)</td></tr><tr><th scope="row">난이도 2~2.5</th><td>221개 (12%)</td></tr><tr><th scope="row">난이도 3~3.5</th><td>750개 (42%)</td></tr><tr><th scope="row">난이도 4~4.5</th><td>602개 (34%)</td></tr><tr><th scope="row">난이도 5</th><td>157개 (9%)</td></tr></tbody></table></section><section><h2>난이도별로 이렇게 생각하면 돼요</h2><ul><li>1~2: 처음 가는 사람이나 아이와 함께 가는 경우에 맞아요.</li><li>3: 가장 흔한 단계예요. 처음이어도 3명 이상이면 도전할 만해요.</li><li>4: 몇 번 해 본 사람에게 맞아요. 처음이라면 힌트를 넉넉히 쓴다고 생각하세요.</li><li>5: 경험이 많은 사람을 위한 단계예요. 문제 수가 많거나 풀이 과정이 길어요.</li></ul></section><section><h2>공포도는 0인지부터 확인해요</h2><p>공포도도 매장이 공개한 값이에요. 0이면 놀라게 하는 연출이 없다는 뜻이고, 숫자가 클수록 어둡거나 갑자기 놀라게 하는 연출이 많아요.</p><p>공포도를 공개하지 않는 매장도 많아요. 이런 테마는 방또가 장르와 소개글로 가늠한 값을 추정이라고 표시해 보여 드려요. 추정값은 참고용이니 무서운 것을 못 본다면 후기를 함께 확인하세요.</p><p>아래 표는 매장이 직접 공개한 공포도만 센 결과예요. 방또가 장르와 소개글로 가늠한 추정값은 넣지 않았어요.</p><table><caption>공포도는 0인지부터 확인해요</caption><tbody><tr><th scope="row">공포도 공개</th><td>전체 1,843개 중 833개 (45%)</td></tr><tr><th scope="row">공포도 0</th><td>441개 (53%)</td></tr><tr><th scope="row">공포도 0.5~1.5</th><td>201개 (24%)</td></tr><tr><th scope="row">공포도 2~2.5</th><td>80개 (10%)</td></tr><tr><th scope="row">공포도 3~3.5</th><td>60개 (7%)</td></tr><tr><th scope="row">공포도 4~5</th><td>51개 (6%)</td></tr></tbody></table></section><section><h2>후기의 체감 공포와 장치 비중</h2><p>같은 공포도 2라도 사람마다 느끼는 정도가 달라요. 방또 후기에는 다녀온 사람이 직접 고른 체감 공포가 함께 남아서, 매장이 적은 숫자와 실제 느낌이 얼마나 다른지 볼 수 있어요.</p><p>장치 비중은 자물쇠를 여는 문제가 많은지, 버튼·센서 같은 장치로 움직이는 문제가 많은지를 알려 줘요. 장치가 많은 테마는 연출을 보는 재미가 크고, 자물쇠가 많은 테마는 문제 풀이에 집중하기 좋아요.</p></section><section><h2>같은 난이도도 체감이 다른 이유</h2><p>난이도에는 문제의 어려움만이 아니라 문제 수, 공간 크기, 단서를 찾아야 하는 범위가 함께 담겨요. 문제는 쉬운데 공간이 넓어 찾을 것이 많은 테마는 숫자보다 어렵게 느껴질 수 있어요.</p><p>인원도 체감에 영향을 줘요. 같은 난이도 4라도 4명이 가면 수월하고 2명이 가면 시간이 빠듯할 수 있어요. 후기를 볼 때 작성자가 몇 명이서 갔는지 함께 보면 도움이 돼요.</p><p>플레이 시간도 함께 보세요. 90분짜리 난이도 3은 60분짜리 난이도 3보다 문제 수가 많아서, 끝까지 집중력을 유지해야 해요.</p></section><section><h2>일행에 맞게 숫자를 조합해 보세요</h2><p>난이도와 공포도를 따로 보지 말고 일행의 경험과 취향에 맞춰 함께 고르면 실패가 줄어요.</p><ul><li>처음 가는 일행: 난이도 2~3, 공포도 0</li><li>몇 번 해 본 일행: 난이도 3~4, 공포도는 취향대로</li><li>공포 테마를 좋아하는 일행: 공포도 3 이상, 난이도는 3 이하로 낮춰 연출에 집중</li><li>문제 풀이를 즐기는 일행: 난이도 4 이상, 장치보다 자물쇠 비중이 높은 테마</li><li>아이와 함께 가는 가족: 난이도 1~2, 공포도 0, 플레이 시간 60분 이하</li></ul></section><section><h2>후기 점수에서 함께 볼 것</h2><p>방또 후기에는 별점 말고도 스토리, 활동성, 인테리어 점수가 따로 남아요. 이야기를 좋아한다면 스토리 점수를, 몸을 쓰는 연출을 좋아한다면 활동성 점수를 먼저 보세요.</p><p>체감 난이도와 체감 공포는 다녀온 사람이 직접 고른 값이에요. 매장이 적은 숫자보다 높게 나온 후기가 많다면, 실제로는 더 어렵거나 무섭다고 생각하고 준비하는 편이 안전해요.</p></section><section><h2>공포 테마가 걱정될 때</h2><p>무서운 것을 잘 못 보지만 일행이 공포 테마를 원한다면 아래 방법으로 부담을 줄일 수 있어요.</p><ul><li>시작 전에 직원에게 무서운 것을 잘 못 본다고 말해 두세요. 진행 중에 멈추거나 나갈 수 있는지 알려 줘요.</li><li>인원을 4명 이상으로 늘리면 혼자 남는 구간이 줄어요.</li><li>공포도 2 이하이면서 장르가 스릴러나 추리인 테마는 긴장감은 있지만 놀라게 하는 연출은 적은 편이에요.</li></ul></section><h2>다른 가이드</h2><p><a href="/guide/first-time">방탈출 처음 가기 전 알아둘 것</a> · <a href="/guide/glossary">방탈출 용어 정리: 꽃길·흙길부터 노힌트·양도까지</a> · <a href="/guide/hints-and-manners">방탈출 힌트 쓰는 법과 매장에서 지킬 예절</a> · <a href="/guide/genre">방탈출 장르별 특징과 고르는 법</a> · <a href="/guide/review-tips">스포일러 없이 방탈출 후기 쓰는 법</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer style="padding:0 20px 24px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#5B6478;font-size:13px;line-height:1.6"><p>방또 · 방탈출 예약 오픈·빈자리 알림과 테마 정보 · 문의 contact@bangtto.com</p><p><a href="/guide">방탈출 가이드</a> · <a href="/about">방또 소개</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/guide">방탈출 가이드</a> › <span aria-current="page">방탈출 난이도·공포도 숫자 보는 법</span></nav><h1>방탈출 난이도·공포도 숫자 보는 법</h1><p>난이도 3과 4는 얼마나 다른지, 공포도가 비어 있는 테마는 어떻게 가늠하는지 숫자를 읽는 방법을 정리했어요.</p><p>방또 운영팀 작성 · 처음 게시 2026-11-16 · 최종 업데이트 2026-12-22</p><section><h2>난이도는 매장이 정한 값이에요</h2><p>난이도는 매장이 테마마다 스스로 매긴 값이에요. 보통 1부터 5까지로 표시하고, 방또는 매장이 공개한 값을 그대로 보여 드려요.</p><p>매장마다 기준이 달라서 다른 매장의 난이도 3끼리 꼭 같지는 않아요. 같은 매장 안에서 테마를 비교할 때 가장 믿을 만해요.</p><p>방또에 등록된 테마는 난이도 3과 4가 가장 많아요. 그래서 3은 보통, 4는 조금 어려운 편이라고 보면 돼요.</p><p>아래 표는 지금 방또에 등록된 테마 가운데 매장이 난이도를 공개한 테마를 단계별로 센 결과예요. 3.5처럼 반 단위로 매긴 값은 아래 단계에 넣어 셌어요.</p><table><caption>난이도는 매장이 정한 값이에요</caption><tbody><tr><th scope="row">난이도 공개</th><td>1,777개</td></tr><tr><th scope="row">난이도 1~1.5</th><td>47개 (3%)</td></tr><tr><th scope="row">난이도 2~2.5</th><td>221개 (12%)</td></tr><tr><th scope="row">난이도 3~3.5</th><td>750개 (42%)</td></tr><tr><th scope="row">난이도 4~4.5</th><td>602개 (34%)</td></tr><tr><th scope="row">난이도 5</th><td>157개 (9%)</td></tr></tbody></table></section><section><h2>난이도별로 이렇게 생각하면 돼요</h2><ul><li>1~2: 처음 가는 사람이나 아이와 함께 가는 경우에 맞아요.</li><li>3: 가장 흔한 단계예요. 처음이어도 3명 이상이면 도전할 만해요.</li><li>4: 몇 번 해 본 사람에게 맞아요. 처음이라면 힌트를 넉넉히 쓴다고 생각하세요.</li><li>5: 경험이 많은 사람을 위한 단계예요. 문제 수가 많거나 풀이 과정이 길어요.</li></ul></section><section><h2>공포도는 0인지부터 확인해요</h2><p>공포도도 매장이 공개한 값이에요. 0이면 놀라게 하는 연출이 없다는 뜻이고, 숫자가 클수록 어둡거나 갑자기 놀라게 하는 연출이 많아요.</p><p>공포도를 공개하지 않는 매장도 많아요. 이런 테마는 방또가 장르와 소개글로 가늠한 값을 추정이라고 표시해 보여 드려요. 추정값은 참고용이니 무서운 것을 못 본다면 후기를 함께 확인하세요.</p><p>아래 표는 매장이 직접 공개한 공포도만 센 결과예요. 방또가 장르와 소개글로 가늠한 추정값은 넣지 않았어요.</p><table><caption>공포도는 0인지부터 확인해요</caption><tbody><tr><th scope="row">공포도 공개</th><td>전체 1,843개 중 833개 (45%)</td></tr><tr><th scope="row">공포도 0</th><td>441개 (53%)</td></tr><tr><th scope="row">공포도 0.5~1.5</th><td>201개 (24%)</td></tr><tr><th scope="row">공포도 2~2.5</th><td>80개 (10%)</td></tr><tr><th scope="row">공포도 3~3.5</th><td>60개 (7%)</td></tr><tr><th scope="row">공포도 4~5</th><td>51개 (6%)</td></tr></tbody></table></section><section><h2>후기의 체감 공포와 장치 비중</h2><p>같은 공포도 2라도 사람마다 느끼는 정도가 달라요. 방또 후기에는 다녀온 사람이 직접 고른 체감 공포가 함께 남아서, 매장이 적은 숫자와 실제 느낌이 얼마나 다른지 볼 수 있어요.</p><p>장치 비중은 자물쇠를 여는 문제가 많은지, 버튼·센서 같은 장치로 움직이는 문제가 많은지를 알려 줘요. 장치가 많은 테마는 연출을 보는 재미가 크고, 자물쇠가 많은 테마는 문제 풀이에 집중하기 좋아요.</p></section><section><h2>같은 난이도도 체감이 다른 이유</h2><p>난이도에는 문제의 어려움만이 아니라 문제 수, 공간 크기, 단서를 찾아야 하는 범위가 함께 담겨요. 문제는 쉬운데 공간이 넓어 찾을 것이 많은 테마는 숫자보다 어렵게 느껴질 수 있어요.</p><p>인원도 체감에 영향을 줘요. 같은 난이도 4라도 4명이 가면 수월하고 2명이 가면 시간이 빠듯할 수 있어요. 후기를 볼 때 작성자가 몇 명이서 갔는지 함께 보면 도움이 돼요.</p><p>플레이 시간도 함께 보세요. 90분짜리 난이도 3은 60분짜리 난이도 3보다 문제 수가 많아서, 끝까지 집중력을 유지해야 해요.</p></section><section><h2>일행에 맞게 숫자를 조합해 보세요</h2><p>난이도와 공포도를 따로 보지 말고 일행의 경험과 취향에 맞춰 함께 고르면 실패가 줄어요.</p><ul><li>처음 가는 일행: 난이도 2~3, 공포도 0</li><li>몇 번 해 본 일행: 난이도 3~4, 공포도는 취향대로</li><li>공포 테마를 좋아하는 일행: 공포도 3 이상, 난이도는 3 이하로 낮춰 연출에 집중</li><li>문제 풀이를 즐기는 일행: 난이도 4 이상, 장치보다 자물쇠 비중이 높은 테마</li><li>아이와 함께 가는 가족: 난이도 1~2, 공포도 0, 플레이 시간 60분 이하</li></ul></section><section><h2>후기 점수에서 함께 볼 것</h2><p>방또 후기에는 별점 말고도 스토리, 활동성, 인테리어 점수가 따로 남아요. 이야기를 좋아한다면 스토리 점수를, 몸을 쓰는 연출을 좋아한다면 활동성 점수를 먼저 보세요.</p><p>체감 난이도와 체감 공포는 다녀온 사람이 직접 고른 값이에요. 매장이 적은 숫자보다 높게 나온 후기가 많다면, 실제로는 더 어렵거나 무섭다고 생각하고 준비하는 편이 안전해요.</p></section><section><h2>공포 테마가 걱정될 때</h2><p>무서운 것을 잘 못 보지만 일행이 공포 테마를 원한다면 아래 방법으로 부담을 줄일 수 있어요.</p><ul><li>시작 전에 직원에게 무서운 것을 잘 못 본다고 말해 두세요. 진행 중에 멈추거나 나갈 수 있는지 알려 줘요.</li><li>인원을 4명 이상으로 늘리면 혼자 남는 구간이 줄어요.</li><li>공포도 2 이하이면서 장르가 스릴러나 추리인 테마는 긴장감은 있지만 놀라게 하는 연출은 적은 편이에요.</li></ul></section><h2>다른 가이드</h2><p><a href="/guide/first-time">방탈출 처음 가기 전 알아둘 것</a> · <a href="/guide/glossary">방탈출 용어 정리: 꽃길·흙길부터 노힌트·양도까지</a> · <a href="/guide/hints-and-manners">방탈출 힌트 쓰는 법과 매장에서 지킬 예절</a> · <a href="/guide/genre">방탈출 장르별 특징과 고르는 법</a> · <a href="/guide/review-tips">스포일러 없이 방탈출 후기 쓰는 법</a> · <a href="/guide">가이드 전체 보기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
 function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
 function check(){if((root.innerText||'').trim().length<40)show()}
 window.__bangttoSeoFallback=show;
@@ -261,6 +364,6 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading mod
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-b30b1fb190c9238945446b273d857952.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-04df7ac9059a0a4b04735a88d9dc9357.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-b4250d8cddfa537b7b382ddd87216484.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

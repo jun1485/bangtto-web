@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-b30b1fb190c9238945446b273d857952.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-04df7ac9059a0a4b04735a88d9dc9357.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-b4250d8cddfa537b7b382ddd87216484.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -128,24 +128,128 @@
         /* 연속 탭으로 인한 화면 확대 방지 */
         touch-action: manipulation;
       }
+      /* 사이트 화면의 한글은 낱말 단위로 줄바꿈 */
+      html:not(.phone) #root {
+        word-break: keep-all;
+      }
+      /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
+      .seo {
+        flex: 1;
+        overflow: auto;
+        background: #ffffff;
+        color: #16202b;
+        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      .seo a {
+        color: #0b6bc2;
+      }
+      .seo-head {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-height: 56px;
+        padding: 0 20px;
+        border-bottom: 1px solid #e2ecf5;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .seo-head a {
+        color: #16202b;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .seo-head .seo-logo {
+        color: #008bfc;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .seo-head nav {
+        display: flex;
+        gap: 18px;
+      }
+      .seo main,
+      .seo footer {
+        box-sizing: border-box;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .seo footer {
+        margin-top: 24px;
+        border-top: 1px solid #e2ecf5;
+        color: #637384;
+        font-size: 13px;
+      }
+      .seo-crumbs {
+        color: #637384;
+        font-size: 13px;
+      }
+      .seo h1 {
+        margin: 12px 0;
+        font-size: 24px;
+        line-height: 1.35;
+      }
+      .seo h2 {
+        margin: 32px 0 8px;
+        font-size: 19px;
+        line-height: 1.4;
+      }
+      .seo h3 {
+        margin: 20px 0 8px;
+        font-size: 16px;
+      }
+      .seo table {
+        display: block;
+        margin: 12px 0;
+        overflow-x: auto;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .seo caption {
+        padding: 4px 0;
+        color: #637384;
+        font-size: 13px;
+        text-align: left;
+      }
+      .seo th,
+      .seo td {
+        min-width: 56px;
+        padding: 8px 12px 8px 0;
+        border-bottom: 1px solid #e2ecf5;
+        text-align: left;
+        vertical-align: top;
+      }
+      .seo dt {
+        margin-top: 8px;
+        font-weight: 600;
+      }
+      .seo dd {
+        margin: 0;
+      }
       .seo-poster {
         max-width: 100%;
         height: auto;
       }
-      /* PC 처럼 넓은 화면은 휴대폰 폭으로 가운데에 담음 */
       @media (min-width: 600px) {
-        html,
-        body {
-          background: #eef2f6;
-        }
         #root {
-          max-width: 560px;
           width: 100%;
           margin: 0 auto;
           /* 화면 전환 애니메이션이 바깥 여백에 비치지 않게 가림 */
           position: relative;
           overflow: hidden;
           background: #ffffff;
+        }
+        /* 로그인·기록처럼 앱으로 쓰는 화면은 휴대폰 폭으로 가운데에 담음 */
+        html.phone,
+        html.phone body {
+          background: #eef2f6;
+        }
+        html.phone #root {
+          max-width: 560px;
           box-shadow: 0 0 24px rgba(22, 131, 218, 0.08);
         }
       }
@@ -235,7 +339,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1289246991166233" crossorigin="anonymous"></script>
   <link rel="icon" href="/favicon.ico"/>    <link data-rh="true" rel="canonical" href="https://bangtto.com/region/jeju" />
     <meta data-rh="true" property="og:url" content="https://bangtto.com/region/jeju" />
-    <script data-seo-url="https://bangtto.com/region/jeju" type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"제주 방탈출","url":"https://bangtto.com/region/jeju","inLanguage":"ko-KR","dateModified":"2026-12-22","isPartOf":{"@type":"WebSite","@id":"https://bangtto.com/#website","name":"방또","url":"https://bangtto.com/"},"mainEntity":{"@type":"ItemList","numberOfItems":21,"itemListElement":[{"@type":"ListItem","position":1,"name":"강력1반 : 사라진 아이들 (더코드 제주 서귀포점)","url":"https://bangtto.com/theme/thecode-seogwipo-5"},{"@type":"ListItem","position":2,"name":"고흐의 방 (제주방탈출 시청점)","url":"https://bangtto.com/theme/jejuescape-cityhall-1"},{"@type":"ListItem","position":3,"name":"나를 찾아줘 (비밀코드 1호점)","url":"https://bangtto.com/theme/secretcode-seogwipo-findme"},{"@type":"ListItem","position":4,"name":"다시 시작된 살인사건 (더코드 제주 서귀포점)","url":"https://bangtto.com/theme/thecode-seogwipo-4"},{"@type":"ListItem","position":5,"name":"마법사의 세계 (제주방탈출 시청점)","url":"https://bangtto.com/theme/jejuescape-cityhall-5"},{"@type":"ListItem","position":6,"name":"만덕전 (더메이즈 제주점)","url":"https://bangtto.com/theme/themaze-jeju-9"},{"@type":"ListItem","position":7,"name":"백록병원 (더메이즈 제주점)","url":"https://bangtto.com/theme/themaze-jeju-11"},{"@type":"ListItem","position":8,"name":"빛과그림자 (제주방탈출 제원점)","url":"https://bangtto.com/theme/jejuescape-jewon-2"},{"@type":"ListItem","position":9,"name":"사라진 요원 M107 (더메이즈 제주점)","url":"https://bangtto.com/theme/themaze-jeju-7"},{"@type":"ListItem","position":10,"name":"산속의여인(3세대) (제주방탈출 제원점)","url":"https://bangtto.com/theme/jejuescape-jewon-4"},{"@type":"ListItem","position":11,"name":"세기의 명화를 훔치는 도둑들 (더코드 제주 서귀포점)","url":"https://bangtto.com/theme/thecode-seogwipo-3"},{"@type":"ListItem","position":12,"name":"스토커 (제주방탈출 시청점)","url":"https://bangtto.com/theme/jejuescape-cityhall-3"},{"@type":"ListItem","position":13,"name":"신입사원출근기 (제주방탈출 제원점)","url":"https://bangtto.com/theme/jejuescape-jewon-1"},{"@type":"ListItem","position":14,"name":"웨딩크루즈살인사건-2탄 (제주방탈출 제원점)","url":"https://bangtto.com/theme/jejuescape-jewon-3"},{"@type":"ListItem","position":15,"name":"위자보드 : 위험한 장난 (더코드 제주 서귀포점)","url":"https://bangtto.com/theme/thecode-seogwipo-2"},{"@type":"ListItem","position":16,"name":"위험한 레시피 (제주방탈출 시청점)","url":"https://bangtto.com/theme/jejuescape-cityhall-2"},{"@type":"ListItem","position":17,"name":"이도와이너리 (더메이즈 제주점)","url":"https://bangtto.com/theme/themaze-jeju-10"},{"@type":"ListItem","position":18,"name":"재즈바 W : 위험한 거래 (더코드 제주 서귀포점)","url":"https://bangtto.com/theme/thecode-seogwipo-1"},{"@type":"ListItem","position":19,"name":"저주받은집 (제주방탈출 제원점)","url":"https://bangtto.com/theme/jejuescape-jewon-5"},{"@type":"ListItem","position":20,"name":"제주신화 (비밀코드 1호점)","url":"https://bangtto.com/theme/secretcode-seogwipo-myth"},{"@type":"ListItem","position":21,"name":"학교괴담(3세대) (제주방탈출 시청점)","url":"https://bangtto.com/theme/jejuescape-cityhall-4"}]}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"방또","item":"https://bangtto.com/"},{"@type":"ListItem","position":2,"name":"제주 방탈출","item":"https://bangtto.com/region/jeju"}]}]</script>
+    <script data-seo-url="https://bangtto.com/region/jeju" type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"제주 방탈출","url":"https://bangtto.com/region/jeju","inLanguage":"ko-KR","dateModified":"2026-12-22","isPartOf":{"@type":"WebSite","@id":"https://bangtto.com/#website","name":"방또","url":"https://bangtto.com/"},"mainEntity":{"@type":"ItemList","numberOfItems":21,"itemListElement":[{"@type":"ListItem","position":1,"name":"강력1반 : 사라진 아이들 (더코드 제주 서귀포점)","url":"https://bangtto.com/theme/thecode-seogwipo-5"},{"@type":"ListItem","position":2,"name":"고흐의 방 (제주방탈출 시청점)","url":"https://bangtto.com/theme/jejuescape-cityhall-1"},{"@type":"ListItem","position":3,"name":"나를 찾아줘 (비밀코드 1호점)","url":"https://bangtto.com/theme/secretcode-seogwipo-findme"},{"@type":"ListItem","position":4,"name":"다시 시작된 살인사건 (더코드 제주 서귀포점)","url":"https://bangtto.com/theme/thecode-seogwipo-4"},{"@type":"ListItem","position":5,"name":"마법사의 세계 (제주방탈출 시청점)","url":"https://bangtto.com/theme/jejuescape-cityhall-5"},{"@type":"ListItem","position":6,"name":"만덕전 (더메이즈 제주점)","url":"https://bangtto.com/theme/themaze-jeju-9"},{"@type":"ListItem","position":7,"name":"백록병원 (더메이즈 제주점)","url":"https://bangtto.com/theme/themaze-jeju-11"},{"@type":"ListItem","position":8,"name":"빛과그림자 (제주방탈출 제원점)","url":"https://bangtto.com/theme/jejuescape-jewon-2"},{"@type":"ListItem","position":9,"name":"사라진 요원 M107 (더메이즈 제주점)","url":"https://bangtto.com/theme/themaze-jeju-7"},{"@type":"ListItem","position":10,"name":"산속의여인(3세대) (제주방탈출 제원점)","url":"https://bangtto.com/theme/jejuescape-jewon-4"},{"@type":"ListItem","position":11,"name":"세기의 명화를 훔치는 도둑들 (더코드 제주 서귀포점)","url":"https://bangtto.com/theme/thecode-seogwipo-3"},{"@type":"ListItem","position":12,"name":"스토커 (제주방탈출 시청점)","url":"https://bangtto.com/theme/jejuescape-cityhall-3"},{"@type":"ListItem","position":13,"name":"신입사원출근기 (제주방탈출 제원점)","url":"https://bangtto.com/theme/jejuescape-jewon-1"},{"@type":"ListItem","position":14,"name":"웨딩크루즈살인사건-2탄 (제주방탈출 제원점)","url":"https://bangtto.com/theme/jejuescape-jewon-3"},{"@type":"ListItem","position":15,"name":"위자보드 : 위험한 장난 (더코드 제주 서귀포점)","url":"https://bangtto.com/theme/thecode-seogwipo-2"},{"@type":"ListItem","position":16,"name":"위험한 레시피 (제주방탈출 시청점)","url":"https://bangtto.com/theme/jejuescape-cityhall-2"},{"@type":"ListItem","position":17,"name":"이도와이너리 (더메이즈 제주점)","url":"https://bangtto.com/theme/themaze-jeju-10"},{"@type":"ListItem","position":18,"name":"재즈바 W : 위험한 거래 (더코드 제주 서귀포점)","url":"https://bangtto.com/theme/thecode-seogwipo-1"},{"@type":"ListItem","position":19,"name":"저주받은집 (제주방탈출 제원점)","url":"https://bangtto.com/theme/jejuescape-jewon-5"},{"@type":"ListItem","position":20,"name":"제주신화 (비밀코드 1호점)","url":"https://bangtto.com/theme/secretcode-seogwipo-myth"},{"@type":"ListItem","position":21,"name":"학교괴담(3세대) (제주방탈출 시청점)","url":"https://bangtto.com/theme/jejuescape-cityhall-4"}]}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"방또","item":"https://bangtto.com/"},{"@type":"ListItem","position":2,"name":"지역별 방탈출","item":"https://bangtto.com/region"},{"@type":"ListItem","position":3,"name":"제주 방탈출","item":"https://bangtto.com/region/jeju"}]}]</script>
   </head>
 
   <body>
@@ -245,11 +349,10 @@
         #boot-loading, #boot-splash { display: none !important; }
         body { overflow: auto; }
         #root { height: auto; min-height: 100%; }
-        #root > main { visibility: visible !important; animation: none !important; }
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><main style="padding:24px 20px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#1E2A44;line-height:1.6;overflow:auto"><p><a href="/">방또</a> · 방탈출 예약 오픈·빈자리 알림·검색·후기</p><h1>제주 방탈출</h1><p>매장 5곳 · 테마 21개</p><p>제주 방탈출은 제주시 중앙로·신광로·신성로13길 쪽과 서귀포시 이중섭로·태평로 쪽으로 나뉘어요. 더메이즈 제주점은 ‘이도와이너리’, ‘백록병원’, ‘만덕전’처럼 제주 지명과 인물을 떠올리게 하는 제목을 쓰고, 비밀코드 1호점은 ‘제주신화’ 테마를 둬요. 서귀포에는 더코드 제주 서귀포점과 비밀코드 1호점이 있어서, 서귀포 쪽에 머무는 여행이라면 제주시까지 가지 않고도 고를 수 있어요.</p><p>2026년 12월 방또 집계로 보면 제주방탈출 시청점과 제원점은 자정에 29일 뒤 날짜를 열었고, 더코드와 더메이즈는 1년 뒤까지 열려 있었으며 비밀코드는 상시 예약이었어요. 여행 일정이 정해져 있다면 제주방탈출 두 지점은 한 달 가까이 앞서 열리니, 항공권을 잡을 때 함께 예약해 두면 편해요.</p><p>최종 업데이트 2026-12-22 · 방또</p><table><caption>제주 방탈출 숫자 요약</caption><tbody><tr><th scope="row">매장</th><td>5곳</td></tr><tr><th scope="row">테마</th><td>21개</td></tr><tr><th scope="row">테마가 많은 브랜드</th><td>제주방탈출 10개 · 더코드 5개 · 더메이즈 4개</td></tr><tr><th scope="row">난이도 3 미만</th><td>0개</td></tr><tr><th scope="row">난이도 3 이상 4 미만</th><td>7개</td></tr><tr><th scope="row">난이도 4 이상</th><td>13개</td></tr><tr><th scope="row">난이도 미확인</th><td>1개</td></tr><tr><th scope="row">공포도 0</th><td>7개</td></tr><tr><th scope="row">2인 요금 중앙값</th><td>1인당 22,000원 · 21개 기준</td></tr><tr><th scope="row">2인 요금 분포</th><td>1인당 21,000원~22,000원 (10~90백분위)</td></tr><tr><th scope="row">오픈 시각 상위 1개</th><td>자정(00:00) 2곳</td></tr></tbody></table><h2>제주 최근 빈자리 기록</h2><p>최근 4주 동안 제주 테마 11개에서 마감됐다가 다시 열린 회차 45개를 방또가 기록했어요.</p><p>이틀 전부터 당일까지 다시 열린 회차는 39개(87%)예요. 이 중 34개는 플레이 당일에 나왔어요.</p><table><caption>플레이 며칠 전에 열렸는지</caption><thead><tr><th>당일</th><th>1~2일 전</th><th>3일 이상 전</th></tr></thead><tbody><tr><td>34</td><td>5</td><td>6</td></tr></tbody></table><table><caption>플레이 요일별 회차</caption><thead><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead><tbody><tr><td>6</td><td>6</td><td>12</td><td>3</td><td>4</td><td>4</td><td>10</td></tr></tbody></table><table><caption>플레이 시간대별 회차</caption><thead><tr><th>오전</th><th>오후</th><th>저녁</th><th>밤</th></tr></thead><tbody><tr><td>1</td><td>28</td><td>12</td><td>4</td></tr></tbody></table><h3>빈자리가 자주 난 테마</h3><ol><li><a href="/theme/jejuescape-cityhall-2">위험한 레시피</a> (제주방탈출 시청점) · 다시 열린 회차 8개</li><li><a href="/theme/jejuescape-cityhall-4">학교괴담(3세대)</a> (제주방탈출 시청점) · 다시 열린 회차 7개</li><li><a href="/theme/jejuescape-cityhall-3">스토커</a> (제주방탈출 시청점) · 다시 열린 회차 6개</li><li><a href="/theme/secretcode-seogwipo-myth">제주신화</a> (비밀코드 1호점) · 다시 열린 회차 5개</li><li><a href="/theme/jejuescape-cityhall-1">고흐의 방</a> (제주방탈출 시청점) · 다시 열린 회차 4개</li></ol><p><a href="/guide/data-report">빈자리 기록 집계 기준 보기</a></p><p><a href="/guide/local-cities">지방 도시 방탈출, 서울과 다른 점 비교</a></p><nav aria-label="조건별 방탈출"><a href="/recommend/jeju/two-players">2인 가능 방탈출</a> · <a href="/recommend/jeju/no-fear">공포도 0 방탈출</a></nav><ul><li><a href="/theme/thecode-seogwipo-5">강력1반 : 사라진 아이들</a> · 더코드 제주 서귀포점 · 추리</li><li><a href="/theme/jejuescape-cityhall-1">고흐의 방</a> · 제주방탈출 시청점 · 드라마·감성</li><li><a href="/theme/secretcode-seogwipo-findme">나를 찾아줘</a> · 비밀코드 1호점</li><li><a href="/theme/thecode-seogwipo-4">다시 시작된 살인사건</a> · 더코드 제주 서귀포점 · 공포</li><li><a href="/theme/jejuescape-cityhall-5">마법사의 세계</a> · 제주방탈출 시청점 · 판타지</li><li><a href="/theme/themaze-jeju-9">만덕전</a> · 더메이즈 제주점 · 드라마·감성</li><li><a href="/theme/themaze-jeju-11">백록병원</a> · 더메이즈 제주점 · 공포</li><li><a href="/theme/jejuescape-jewon-2">빛과그림자</a> · 제주방탈출 제원점 · 추리</li><li><a href="/theme/themaze-jeju-7">사라진 요원 M107</a> · 더메이즈 제주점 · 잠입·탈옥</li><li><a href="/theme/jejuescape-jewon-4">산속의여인(3세대)</a> · 제주방탈출 제원점 · 스릴러</li><li><a href="/theme/thecode-seogwipo-3">세기의 명화를 훔치는 도둑들</a> · 더코드 제주 서귀포점 · 잠입·탈옥</li><li><a href="/theme/jejuescape-cityhall-3">스토커</a> · 제주방탈출 시청점 · 스릴러</li><li><a href="/theme/jejuescape-jewon-1">신입사원출근기</a> · 제주방탈출 제원점 · 코믹</li><li><a href="/theme/jejuescape-jewon-3">웨딩크루즈살인사건-2탄</a> · 제주방탈출 제원점 · 추리</li><li><a href="/theme/thecode-seogwipo-2">위자보드 : 위험한 장난</a> · 더코드 제주 서귀포점 · 공포</li><li><a href="/theme/jejuescape-cityhall-2">위험한 레시피</a> · 제주방탈출 시청점 · 스릴러</li><li><a href="/theme/themaze-jeju-10">이도와이너리</a> · 더메이즈 제주점 · 드라마·감성</li><li><a href="/theme/thecode-seogwipo-1">재즈바 W : 위험한 거래</a> · 더코드 제주 서귀포점 · 잠입·탈옥</li><li><a href="/theme/jejuescape-jewon-5">저주받은집</a> · 제주방탈출 제원점 · 공포</li><li><a href="/theme/secretcode-seogwipo-myth">제주신화</a> · 비밀코드 1호점</li><li><a href="/theme/jejuescape-cityhall-4">학교괴담(3세대)</a> · 제주방탈출 시청점 · 공포</li></ul><h2>다른 지역 방탈출</h2><p><a href="/region/hongdae">홍대</a> · <a href="/region/gangnam">강남</a> · <a href="/region/suwon">수원</a> · <a href="/region/daegu">대구</a> · <a href="/region/gwangju">광주</a> · <a href="/region/daejeon">대전</a> · <a href="/region/geondae">건대</a> · <a href="/region/busan-seomyeon">부산 서면</a> · <a href="/region/bupyeong">부평</a> · <a href="/region/jeonju">전주</a> · <a href="/region/cheonan">천안</a> · <a href="/region/sinchon">신촌</a> · <a href="/region/bucheon">부천</a> · <a href="/region/goyang">고양</a> · <a href="/region/daehakro">대학로</a> · <a href="/region/jamsil">잠실</a> · <a href="/region/ansan">안산</a> · <a href="/region/bundang">분당</a> · <a href="/region/incheon-guwol">인천 구월</a> · <a href="/region/pyeongtaek">평택</a> · <a href="/region/anyang">안양</a> · <a href="/region/cheongju">청주</a> · <a href="/region/dongtan">동탄</a> · <a href="/region/ulsan">울산</a> · <a href="/region/uijeongbu">의정부</a> · <a href="/region/yongin">용인</a> · <a href="/region/nowon">노원</a> · <a href="/region/pohang">포항</a> · <a href="/region/sinrim">신림</a> · <a href="/region/changwon">창원</a></p><h2>장르별 방탈출</h2><p><a href="/genre/horror">공포</a> · <a href="/genre/thriller">스릴러</a> · <a href="/genre/mystery">추리</a> · <a href="/genre/fantasy">판타지</a> · <a href="/genre/drama">드라마·감성</a> · <a href="/genre/comic">코믹</a> · <a href="/genre/infiltration">잠입·탈옥</a> · <a href="/genre/adventure">모험·액션</a> · <a href="/genre/sf">SF</a> · <a href="/genre/mission">게임·미션</a></p></main><footer style="padding:0 20px 24px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#5B6478;font-size:13px;line-height:1.6"><p>방또 · 방탈출 예약 오픈·빈자리 알림과 테마 정보 · 문의 contact@bangtto.com</p><p><a href="/guide">방탈출 가이드</a> · <a href="/about">방또 소개</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/region">지역별 방탈출</a> › <span aria-current="page">제주 방탈출</span></nav><h1>제주 방탈출</h1><p>매장 5곳 · 테마 21개</p><p>제주 방탈출은 제주시 중앙로·신광로·신성로13길 쪽과 서귀포시 이중섭로·태평로 쪽으로 나뉘어요. 더메이즈 제주점은 ‘이도와이너리’, ‘백록병원’, ‘만덕전’처럼 제주 지명과 인물을 떠올리게 하는 제목을 쓰고, 비밀코드 1호점은 ‘제주신화’ 테마를 둬요. 서귀포에는 더코드 제주 서귀포점과 비밀코드 1호점이 있어서, 서귀포 쪽에 머무는 여행이라면 제주시까지 가지 않고도 고를 수 있어요.</p><p>2026년 12월 방또 집계로 보면 제주방탈출 시청점과 제원점은 자정에 29일 뒤 날짜를 열었고, 더코드와 더메이즈는 1년 뒤까지 열려 있었으며 비밀코드는 상시 예약이었어요. 여행 일정이 정해져 있다면 제주방탈출 두 지점은 한 달 가까이 앞서 열리니, 항공권을 잡을 때 함께 예약해 두면 편해요.</p><p>최종 업데이트 2026-12-22 · 방또</p><table><caption>제주 방탈출 숫자 요약</caption><tbody><tr><th scope="row">매장</th><td>5곳</td></tr><tr><th scope="row">테마</th><td>21개</td></tr><tr><th scope="row">테마가 많은 브랜드</th><td>제주방탈출 10개 · 더코드 5개 · 더메이즈 4개</td></tr><tr><th scope="row">난이도 3 이상 4 미만</th><td>7개</td></tr><tr><th scope="row">난이도 4 이상</th><td>13개</td></tr><tr><th scope="row">난이도 미확인</th><td>1개</td></tr><tr><th scope="row">공포도 0</th><td>7개</td></tr><tr><th scope="row">2인 요금 중앙값</th><td>1인당 22,000원 · 21개 기준</td></tr><tr><th scope="row">2인 요금 분포</th><td>1인당 21,000원~22,000원 (10~90백분위)</td></tr><tr><th scope="row">오픈 시각 상위 1개</th><td>자정(00:00) 2곳</td></tr></tbody></table><p><a href="/guide/local-cities">지방 도시 방탈출, 서울과 다른 점 비교</a></p><h2>예약이 차는 때</h2><p><strong>최근 4주에 찬 회차의 절반은 플레이 1일 전보다 일찍 찼어요.</strong></p><p>토·일(20시간 전)과 평일(1.3일 전)의 차는 때는 비슷해요.</p><p>전국 기준(1.6일 전)보다 늦게 차서, 며칠 앞두고도 자리를 찾기 쉬운 편이에요.</p><table><caption>회차가 플레이 며칠 전에 찼는지</caption><thead><tr><th scope="col">당일</th><th scope="col">1~2일 전</th><th scope="col">3~6일 전</th><th scope="col">1주 전</th><th scope="col">2주 이상 전</th></tr></thead><tbody><tr><th scope="row">29%</th><td>38%</td><td>21%</td><td>10%</td><td>1%</td></tr></tbody></table><table><caption>시간대별로 보통 차는 때</caption><thead><tr><th scope="col">오전</th><th scope="col">오후</th><th scope="col">저녁</th></tr></thead><tbody><tr><th scope="row">1.8일 전</th><td>23시간 전</td><td>1일 전</td></tr></tbody></table><p>11월 24일~12월 21일에 플레이한 회차 중 마감 136개 기준 · <a href="/guide/how-we-collect">집계 기준</a></p><h2>앞으로 2주 예약 현황</h2><p>가장 많이 찬 날은 12월 25일(금)로 97회차 중 13회차가 마감이에요. 남은 회차는 모두 1,228개이고, 주말·공휴일 중에는 1월 2일(토)에 92개로 가장 많아요.</p><table><caption>날짜별 회차와 마감 (12월 22일 13:04 기준)</caption><thead><tr><th scope="col">플레이 날짜</th><th scope="col">전체</th><th scope="col">마감</th><th scope="col">남은 회차</th></tr></thead><tbody><tr><th scope="row">12월 22일(화)</th><td>78</td><td>4 (5%)</td><td>74</td></tr><tr><th scope="row">12월 23일(수)</th><td>92</td><td>0 (0%)</td><td>92</td></tr><tr><th scope="row">12월 24일(목)</th><td>92</td><td>1 (1%)</td><td>91</td></tr><tr><th scope="row">12월 25일(금) 성탄절</th><td>97</td><td>13 (13%)</td><td>84</td></tr><tr><th scope="row">12월 26일(토)</th><td>92</td><td>12 (13%)</td><td>80</td></tr><tr><th scope="row">12월 27일(일)</th><td>92</td><td>1 (1%)</td><td>91</td></tr><tr><th scope="row">12월 28일(월)</th><td>92</td><td>3 (3%)</td><td>89</td></tr><tr><th scope="row">12월 29일(화)</th><td>80</td><td>4 (5%)</td><td>76</td></tr><tr><th scope="row">12월 30일(수)</th><td>92</td><td>0 (0%)</td><td>92</td></tr><tr><th scope="row">12월 31일(목)</th><td>92</td><td>0 (0%)</td><td>92</td></tr><tr><th scope="row">1월 1일(금) 새해 첫날</th><td>92</td><td>1 (1%)</td><td>91</td></tr><tr><th scope="row">1월 2일(토)</th><td>92</td><td>0 (0%)</td><td>92</td></tr><tr><th scope="row">1월 3일(일)</th><td>92</td><td>0 (0%)</td><td>92</td></tr><tr><th scope="row">1월 4일(월)</th><td>92</td><td>0 (0%)</td><td>92</td></tr></tbody></table><h2>이번 주말(12월 26일·12월 27일) 자리가 많이 남은 테마</h2><ol><li><a href="/theme/secretcode-seogwipo-findme">나를 찾아줘</a> (비밀코드 1호점) · 12회차 중 10회차 남음</li></ol><h2>제주 방탈출 매장 5곳 비교</h2><table><caption>매장별 테마 수와 예약 속도</caption><thead><tr><th scope="col">매장</th><th scope="col">테마</th><th scope="col">예약 오픈</th><th scope="col">보통 차는 때</th><th scope="col">앞으로 7일 마감</th></tr></thead><tbody><tr><th scope="row"><a href="/store/secretcode-seogwipo">비밀코드 1호점</a></th><td>2</td><td>예약 상시 오픈</td><td>1.7일 전</td><td>16%</td></tr><tr><th scope="row"><a href="/store/jejuescape-jewon">제주방탈출 제원점</a></th><td>5</td><td>매일 00:00에 29일 뒤 날짜 오픈</td><td>1일 전</td><td>3%</td></tr><tr><th scope="row"><a href="/store/jejuescape-cityhall">제주방탈출 시청점</a></th><td>5</td><td>매일 00:00에 29일 뒤 날짜 오픈</td><td>16시간 전</td><td>5%</td></tr><tr><th scope="row"><a href="/store/thecode-seogwipo">더코드 제주 서귀포점</a></th><td>5</td><td>1년 뒤까지 예약 가능</td><td>-</td><td>-</td></tr><tr><th scope="row"><a href="/store/themaze-jeju">더메이즈 제주점</a></th><td>4</td><td>1년 뒤까지 예약 가능</td><td>-</td><td>-</td></tr></tbody></table><h2>이번 주(12/21~12/27) 제주 예약 오픈 시간표</h2><p>매장 2곳 · 오픈 규칙 2개 · 토요일 예약일 계산 가능 2개. 정해진 오픈 시각이 없는 매장은 빠져 있어요.</p><table><caption>제주 매장별 예약 오픈</caption><thead><tr><th scope="col">매장</th><th scope="col">예약이 열리는 때</th><th scope="col">이번 주에 열리는 날짜</th><th scope="col">토요일 예약일</th></tr></thead><tbody><tr><th scope="row"><a href="/store/jejuescape-cityhall">제주방탈출 시청점</a></th><td>매일 00:00 · 29일 뒤 날짜</td><td>1/19(화)~1/25(월)</td><td>1/23(토) 플레이 → 12/25(금) 00:00 예약</td></tr><tr><th scope="row"><a href="/store/jejuescape-jewon">제주방탈출 제원점</a></th><td>매일 00:00 · 29일 뒤 날짜</td><td>1/19(화)~1/25(월)</td><td>1/23(토) 플레이 → 12/25(금) 00:00 예약</td></tr></tbody></table><p><a href="/guide/open-time">예약 오픈 시간에 맞춰 예약하는 요령</a></p><h2>제주 최근 빈자리 기록</h2><p>최근 4주 동안 제주 테마 11개에서 마감됐다가 다시 열린 회차 46개를 방또가 기록했어요.</p><p>이틀 전부터 당일까지 다시 열린 회차는 39개(85%)예요. 이 중 34개는 플레이 당일에 나왔어요.</p><table><caption>플레이 며칠 전에 열렸는지</caption><thead><tr><th>당일</th><th>1~2일 전</th><th>3일 이상 전</th></tr></thead><tbody><tr><td>34</td><td>5</td><td>7</td></tr></tbody></table><table><caption>플레이 요일별 회차</caption><thead><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead><tbody><tr><td>6</td><td>6</td><td>12</td><td>3</td><td>4</td><td>5</td><td>10</td></tr></tbody></table><table><caption>플레이 시간대별 회차</caption><thead><tr><th>오전</th><th>오후</th><th>저녁</th><th>밤</th></tr></thead><tbody><tr><td>1</td><td>29</td><td>12</td><td>4</td></tr></tbody></table><h3>빈자리가 자주 난 테마</h3><ol><li><a href="/theme/jejuescape-cityhall-2">위험한 레시피</a> (제주방탈출 시청점) · 다시 열린 회차 8개</li><li><a href="/theme/jejuescape-cityhall-4">학교괴담(3세대)</a> (제주방탈출 시청점) · 다시 열린 회차 7개</li><li><a href="/theme/jejuescape-cityhall-3">스토커</a> (제주방탈출 시청점) · 다시 열린 회차 6개</li><li><a href="/theme/secretcode-seogwipo-myth">제주신화</a> (비밀코드 1호점) · 다시 열린 회차 5개</li><li><a href="/theme/jejuescape-cityhall-1">고흐의 방</a> (제주방탈출 시청점) · 다시 열린 회차 4개</li></ol><p><a href="/guide/how-we-collect">빈자리 기록 집계 기준 보기</a></p><h2>제주 2인 가능 방탈출 21개</h2><p>예약 인원에 2명이 들어가거나 2인 요금이 공개된 테마예요. 요금이 낮은 순으로 보여요.</p><ol><li><a href="/theme/thecode-seogwipo-5">강력1반 : 사라진 아이들</a> (더코드 제주 서귀포점) · 2인 42,000원 · 60분 · 난이도 4</li><li><a href="/theme/thecode-seogwipo-4">다시 시작된 살인사건</a> (더코드 제주 서귀포점) · 2인 42,000원 · 60분 · 난이도 4</li><li><a href="/theme/thecode-seogwipo-3">세기의 명화를 훔치는 도둑들</a> (더코드 제주 서귀포점) · 2인 42,000원 · 60분 · 난이도 3</li><li><a href="/theme/thecode-seogwipo-2">위자보드 : 위험한 장난</a> (더코드 제주 서귀포점) · 2인 42,000원 · 60분 · 난이도 5</li><li><a href="/theme/thecode-seogwipo-1">재즈바 W : 위험한 거래</a> (더코드 제주 서귀포점) · 2인 42,000원 · 60분 · 난이도 4</li><li><a href="/theme/jejuescape-cityhall-1">고흐의 방</a> (제주방탈출 시청점) · 2인 44,000원 · 60분 · 난이도 3</li><li><a href="/theme/secretcode-seogwipo-findme">나를 찾아줘</a> (비밀코드 1호점) · 2인 44,000원 · 60분 · 난이도 5</li><li><a href="/theme/jejuescape-cityhall-5">마법사의 세계</a> (제주방탈출 시청점) · 2인 44,000원 · 60분 · 난이도 4</li></ol><h2>제주 공포도 0 방탈출 7개</h2><p>매장이 공포도를 0으로 공개한 테마예요. 공포도를 밝히지 않은 테마는 뺐어요.</p><ol><li><a href="/theme/jejuescape-cityhall-1">고흐의 방</a> (제주방탈출 시청점) · 60분 · 난이도 3</li><li><a href="/theme/secretcode-seogwipo-findme">나를 찾아줘</a> (비밀코드 1호점) · 60분 · 난이도 5</li><li><a href="/theme/jejuescape-cityhall-5">마법사의 세계</a> (제주방탈출 시청점) · 60분 · 난이도 4</li><li><a href="/theme/jejuescape-jewon-2">빛과그림자</a> (제주방탈출 제원점) · 60분 · 난이도 4</li><li><a href="/theme/jejuescape-cityhall-3">스토커</a> (제주방탈출 시청점) · 60분 · 난이도 4</li><li><a href="/theme/jejuescape-jewon-1">신입사원출근기</a> (제주방탈출 제원점) · 60분 · 난이도 3</li><li><a href="/theme/jejuescape-jewon-3">웨딩크루즈살인사건-2탄</a> (제주방탈출 제원점) · 60분 · 난이도 3</li></ol><h2>제주 방탈출 테마 21개</h2><ul><li><a href="/theme/thecode-seogwipo-5">강력1반 : 사라진 아이들</a> · 더코드 제주 서귀포점 · 추리</li><li><a href="/theme/jejuescape-cityhall-1">고흐의 방</a> · 제주방탈출 시청점 · 드라마·감성</li><li><a href="/theme/secretcode-seogwipo-findme">나를 찾아줘</a> · 비밀코드 1호점</li><li><a href="/theme/thecode-seogwipo-4">다시 시작된 살인사건</a> · 더코드 제주 서귀포점 · 공포</li><li><a href="/theme/jejuescape-cityhall-5">마법사의 세계</a> · 제주방탈출 시청점 · 판타지</li><li><a href="/theme/themaze-jeju-9">만덕전</a> · 더메이즈 제주점 · 드라마·감성</li><li><a href="/theme/themaze-jeju-11">백록병원</a> · 더메이즈 제주점 · 공포</li><li><a href="/theme/jejuescape-jewon-2">빛과그림자</a> · 제주방탈출 제원점 · 추리</li><li><a href="/theme/themaze-jeju-7">사라진 요원 M107</a> · 더메이즈 제주점 · 잠입·탈옥</li><li><a href="/theme/jejuescape-jewon-4">산속의여인(3세대)</a> · 제주방탈출 제원점 · 스릴러</li><li><a href="/theme/thecode-seogwipo-3">세기의 명화를 훔치는 도둑들</a> · 더코드 제주 서귀포점 · 잠입·탈옥</li><li><a href="/theme/jejuescape-cityhall-3">스토커</a> · 제주방탈출 시청점 · 스릴러</li><li><a href="/theme/jejuescape-jewon-1">신입사원출근기</a> · 제주방탈출 제원점 · 코믹</li><li><a href="/theme/jejuescape-jewon-3">웨딩크루즈살인사건-2탄</a> · 제주방탈출 제원점 · 추리</li><li><a href="/theme/thecode-seogwipo-2">위자보드 : 위험한 장난</a> · 더코드 제주 서귀포점 · 공포</li><li><a href="/theme/jejuescape-cityhall-2">위험한 레시피</a> · 제주방탈출 시청점 · 스릴러</li><li><a href="/theme/themaze-jeju-10">이도와이너리</a> · 더메이즈 제주점 · 드라마·감성</li><li><a href="/theme/thecode-seogwipo-1">재즈바 W : 위험한 거래</a> · 더코드 제주 서귀포점 · 잠입·탈옥</li><li><a href="/theme/jejuescape-jewon-5">저주받은집</a> · 제주방탈출 제원점 · 공포</li><li><a href="/theme/secretcode-seogwipo-myth">제주신화</a> · 비밀코드 1호점</li><li><a href="/theme/jejuescape-cityhall-4">학교괴담(3세대)</a> · 제주방탈출 시청점 · 공포</li></ul><h2>다른 지역 방탈출</h2><p><a href="/region">전체 지역 비교</a></p><h2>장르별 방탈출</h2><p><a href="/genre/horror">공포</a> · <a href="/genre/thriller">스릴러</a> · <a href="/genre/mystery">추리</a> · <a href="/genre/fantasy">판타지</a> · <a href="/genre/drama">드라마·감성</a> · <a href="/genre/comic">코믹</a> · <a href="/genre/infiltration">잠입·탈옥</a> · <a href="/genre/adventure">모험·액션</a> · <a href="/genre/sf">SF</a> · <a href="/genre/mission">게임·미션</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
 function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
 function check(){if((root.innerText||'').trim().length<40)show()}
 window.__bangttoSeoFallback=show;
@@ -259,6 +362,6 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading mod
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-b30b1fb190c9238945446b273d857952.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-04df7ac9059a0a4b04735a88d9dc9357.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-b4250d8cddfa537b7b382ddd87216484.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

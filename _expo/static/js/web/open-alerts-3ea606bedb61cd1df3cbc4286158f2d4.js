@@ -1,0 +1,2 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return u}});var t=r(d[0]),n=r(d[1]);function u(){return(0,n.jsx)(t.Redirect,{href:{pathname:'/favorites',params:{view:'alerts'}}})}},780,[807,6]);
+//# debugId=13a48d79-9406-47f4-b3b0-1c65bcb1b825

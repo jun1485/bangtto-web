@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-b30b1fb190c9238945446b273d857952.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-04df7ac9059a0a4b04735a88d9dc9357.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-b4250d8cddfa537b7b382ddd87216484.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -128,24 +128,128 @@
         /* 연속 탭으로 인한 화면 확대 방지 */
         touch-action: manipulation;
       }
+      /* 사이트 화면의 한글은 낱말 단위로 줄바꿈 */
+      html:not(.phone) #root {
+        word-break: keep-all;
+      }
+      /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
+      .seo {
+        flex: 1;
+        overflow: auto;
+        background: #ffffff;
+        color: #16202b;
+        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      .seo a {
+        color: #0b6bc2;
+      }
+      .seo-head {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-height: 56px;
+        padding: 0 20px;
+        border-bottom: 1px solid #e2ecf5;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .seo-head a {
+        color: #16202b;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .seo-head .seo-logo {
+        color: #008bfc;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .seo-head nav {
+        display: flex;
+        gap: 18px;
+      }
+      .seo main,
+      .seo footer {
+        box-sizing: border-box;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .seo footer {
+        margin-top: 24px;
+        border-top: 1px solid #e2ecf5;
+        color: #637384;
+        font-size: 13px;
+      }
+      .seo-crumbs {
+        color: #637384;
+        font-size: 13px;
+      }
+      .seo h1 {
+        margin: 12px 0;
+        font-size: 24px;
+        line-height: 1.35;
+      }
+      .seo h2 {
+        margin: 32px 0 8px;
+        font-size: 19px;
+        line-height: 1.4;
+      }
+      .seo h3 {
+        margin: 20px 0 8px;
+        font-size: 16px;
+      }
+      .seo table {
+        display: block;
+        margin: 12px 0;
+        overflow-x: auto;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .seo caption {
+        padding: 4px 0;
+        color: #637384;
+        font-size: 13px;
+        text-align: left;
+      }
+      .seo th,
+      .seo td {
+        min-width: 56px;
+        padding: 8px 12px 8px 0;
+        border-bottom: 1px solid #e2ecf5;
+        text-align: left;
+        vertical-align: top;
+      }
+      .seo dt {
+        margin-top: 8px;
+        font-weight: 600;
+      }
+      .seo dd {
+        margin: 0;
+      }
       .seo-poster {
         max-width: 100%;
         height: auto;
       }
-      /* PC 처럼 넓은 화면은 휴대폰 폭으로 가운데에 담음 */
       @media (min-width: 600px) {
-        html,
-        body {
-          background: #eef2f6;
-        }
         #root {
-          max-width: 560px;
           width: 100%;
           margin: 0 auto;
           /* 화면 전환 애니메이션이 바깥 여백에 비치지 않게 가림 */
           position: relative;
           overflow: hidden;
           background: #ffffff;
+        }
+        /* 로그인·기록처럼 앱으로 쓰는 화면은 휴대폰 폭으로 가운데에 담음 */
+        html.phone,
+        html.phone body {
+          background: #eef2f6;
+        }
+        html.phone #root {
+          max-width: 560px;
           box-shadow: 0 0 24px rgba(22, 131, 218, 0.08);
         }
       }
@@ -244,11 +348,10 @@
         #boot-loading, #boot-splash { display: none !important; }
         body { overflow: auto; }
         #root { height: auto; min-height: 100%; }
-        #root > main { visibility: visible !important; animation: none !important; }
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><main style="padding:24px 20px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#1E2A44;line-height:1.6;overflow:auto"><p><a href="/">방또</a> · 방탈출 예약 오픈·빈자리 알림·검색·후기</p><h1>부산 덕천 방탈출</h1><p>매장 1곳 · 테마 5개</p><p>최종 업데이트 2026-12-20 · 방또</p><table><caption>부산 덕천 방탈출 숫자 요약</caption><tbody><tr><th scope="row">매장</th><td>1곳</td></tr><tr><th scope="row">테마</th><td>5개</td></tr><tr><th scope="row">테마가 많은 브랜드</th><td>키이스케이프 5개</td></tr><tr><th scope="row">난이도 3 미만</th><td>0개</td></tr><tr><th scope="row">난이도 3 이상 4 미만</th><td>3개</td></tr><tr><th scope="row">난이도 4 이상</th><td>2개</td></tr><tr><th scope="row">공포도 0</th><td>1개</td></tr><tr><th scope="row">2인 요금 중앙값</th><td>1인당 22,000원 · 5개 기준</td></tr><tr><th scope="row">2인 요금 분포</th><td>1인당 22,000원~22,000원 (10~90백분위)</td></tr><tr><th scope="row">오픈 시각 상위 1개</th><td>18:00 1곳</td></tr></tbody></table><p><a href="/guide/busan-regions">부산 방탈출 지역 비교, 하루 일정 짜는 순서</a></p><nav aria-label="조건별 방탈출"></nav><ul><li><a href="/theme/keyescape-busan-10">난쟁이의 장난</a> · 키이스케이프 부산점 · 아케이드</li><li><a href="/theme/keyescape-busan-11">셜록 죽음의 전화</a> · 키이스케이프 부산점 · 추리</li><li><a href="/theme/keyescape-busan-9">신비의숲 고대마법의 비밀</a> · 키이스케이프 부산점 · 판타지</li><li><a href="/theme/keyescape-busan-16">정신병동</a> · 키이스케이프 부산점 · 공포</li><li><a href="/theme/keyescape-busan-18">파파라치</a> · 키이스케이프 부산점 · 잠입/스릴러</li></ul><h2>다른 지역 방탈출</h2><p><a href="/region/hongdae">홍대</a> · <a href="/region/gangnam">강남</a> · <a href="/region/suwon">수원</a> · <a href="/region/daegu">대구</a> · <a href="/region/gwangju">광주</a> · <a href="/region/daejeon">대전</a> · <a href="/region/geondae">건대</a> · <a href="/region/busan-seomyeon">부산 서면</a> · <a href="/region/bupyeong">부평</a> · <a href="/region/jeonju">전주</a> · <a href="/region/cheonan">천안</a> · <a href="/region/sinchon">신촌</a> · <a href="/region/bucheon">부천</a> · <a href="/region/goyang">고양</a> · <a href="/region/daehakro">대학로</a> · <a href="/region/jamsil">잠실</a> · <a href="/region/ansan">안산</a> · <a href="/region/bundang">분당</a> · <a href="/region/incheon-guwol">인천 구월</a> · <a href="/region/pyeongtaek">평택</a> · <a href="/region/anyang">안양</a> · <a href="/region/cheongju">청주</a> · <a href="/region/dongtan">동탄</a> · <a href="/region/ulsan">울산</a> · <a href="/region/uijeongbu">의정부</a> · <a href="/region/jeju">제주</a> · <a href="/region/yongin">용인</a> · <a href="/region/nowon">노원</a> · <a href="/region/pohang">포항</a> · <a href="/region/sinrim">신림</a> · <a href="/region/changwon">창원</a></p><h2>장르별 방탈출</h2><p><a href="/genre/horror">공포</a> · <a href="/genre/thriller">스릴러</a> · <a href="/genre/mystery">추리</a> · <a href="/genre/fantasy">판타지</a> · <a href="/genre/drama">드라마·감성</a> · <a href="/genre/comic">코믹</a> · <a href="/genre/infiltration">잠입·탈옥</a> · <a href="/genre/adventure">모험·액션</a> · <a href="/genre/sf">SF</a> · <a href="/genre/mission">게임·미션</a></p></main><footer style="padding:0 20px 24px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#5B6478;font-size:13px;line-height:1.6"><p>방또 · 방탈출 예약 오픈·빈자리 알림과 테마 정보 · 문의 contact@bangtto.com</p><p><a href="/guide">방탈출 가이드</a> · <a href="/about">방또 소개</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/region">지역별 방탈출</a> › <span aria-current="page">부산 덕천 방탈출</span></nav><h1>부산 덕천 방탈출</h1><p>매장 1곳 · 테마 5개</p><p>최종 업데이트 2026-12-22 · 방또</p><table><caption>부산 덕천 방탈출 숫자 요약</caption><tbody><tr><th scope="row">매장</th><td>1곳</td></tr><tr><th scope="row">테마</th><td>5개</td></tr><tr><th scope="row">난이도 3 이상 4 미만</th><td>3개</td></tr><tr><th scope="row">난이도 4 이상</th><td>2개</td></tr><tr><th scope="row">공포도 0</th><td>1개</td></tr><tr><th scope="row">2인 요금 중앙값</th><td>1인당 22,000원 · 5개 기준</td></tr><tr><th scope="row">2인 요금 분포</th><td>1인당 22,000원~22,000원 (10~90백분위)</td></tr><tr><th scope="row">오픈 시각 상위 1개</th><td>18:00 1곳</td></tr></tbody></table><p><a href="/guide/busan-regions">부산 방탈출 지역 비교, 하루 일정 짜는 순서</a></p><h2>예약이 차는 때</h2><p><strong>첫날 이후에 찬 회차의 절반은 플레이 1.6일 전보다 일찍 찼어요.</strong></p><p>최근 2주에 예약이 열린 115회차 가운데 3회차(3%)가 하루 안에 찼어요. 전국 전체로는 18%예요. 열리자마자 서두르지 않아도 되는 곳이에요.</p><p>평일 회차(2일 전)가 토·일 회차(1.1일 전)보다 오히려 먼저 차요.</p><p>전국 기준(1.6일 전)과 비슷한 속도로 차요.</p><table><caption>회차가 플레이 며칠 전에 찼는지</caption><thead><tr><th scope="col">당일</th><th scope="col">1~2일 전</th><th scope="col">3~6일 전</th><th scope="col">1주 전</th><th scope="col">2주 이상 전</th></tr></thead><tbody><tr><th scope="row">10%</th><td>67%</td><td>24%</td><td>0%</td><td>0%</td></tr></tbody></table><table><caption>시간대별로 보통 차는 때</caption><thead><tr><th scope="col">오후</th></tr></thead><tbody><tr><th scope="row">1.7일 전</th></tr></tbody></table><p>11월 24일~12월 21일에 플레이한 회차 중 오픈 첫날 이후 마감 21개 기준 · <a href="/guide/how-we-collect">집계 기준</a></p><h2>앞으로 2주 예약 현황</h2><p>가장 많이 찬 날은 12월 22일(화)로 35회차 중 5회차가 마감이에요. 남은 회차는 모두 356개이고, 주말·공휴일 중에는 12월 26일(토)에 45개로 가장 많아요.</p><table><caption>날짜별 회차와 마감 (12월 22일 13:04 기준)</caption><thead><tr><th scope="col">플레이 날짜</th><th scope="col">전체</th><th scope="col">마감</th><th scope="col">남은 회차</th></tr></thead><tbody><tr><th scope="row">12월 22일(화)</th><td>35</td><td>5 (14%)</td><td>30</td></tr><tr><th scope="row">12월 23일(수)</th><td>40</td><td>1 (3%)</td><td>39</td></tr><tr><th scope="row">12월 24일(목)</th><td>40</td><td>2 (5%)</td><td>38</td></tr><tr><th scope="row">12월 25일(금) 성탄절</th><td>40</td><td>1 (3%)</td><td>39</td></tr><tr><th scope="row">12월 26일(토)</th><td>45</td><td>0 (0%)</td><td>45</td></tr><tr><th scope="row">12월 27일(일)</th><td>45</td><td>0 (0%)</td><td>45</td></tr><tr><th scope="row">12월 28일(월)</th><td>40</td><td>0 (0%)</td><td>40</td></tr><tr><th scope="row">12월 29일(화)</th><td>40</td><td>0 (0%)</td><td>40</td></tr><tr><th scope="row">12월 30일(수)</th><td>40</td><td>0 (0%)</td><td>40</td></tr></tbody></table><h2>부산 덕천 방탈출 매장</h2><table><caption>매장별 테마 수와 예약 속도</caption><thead><tr><th scope="col">매장</th><th scope="col">테마</th><th scope="col">예약 오픈</th><th scope="col">보통 차는 때</th><th scope="col">앞으로 7일 마감</th></tr></thead><tbody><tr><th scope="row"><a href="/store/keyescape-busan">키이스케이프 부산점</a></th><td>5</td><td>매일 18:00에 13일 뒤 날짜 오픈</td><td>1.6일 전</td><td>3%</td></tr></tbody></table><h2>이번 주(12/21~12/27) 부산 덕천 예약 오픈 시간표</h2><p>매장 1곳 · 오픈 규칙 1개 · 토요일 예약일 계산 가능 1개. 정해진 오픈 시각이 없는 매장은 빠져 있어요.</p><table><caption>부산 덕천 매장별 예약 오픈</caption><thead><tr><th scope="col">매장</th><th scope="col">예약이 열리는 때</th><th scope="col">이번 주에 열리는 날짜</th><th scope="col">토요일 예약일</th></tr></thead><tbody><tr><th scope="row"><a href="/store/keyescape-busan">키이스케이프 부산점</a></th><td>매일 18:00 · 13일 뒤 날짜</td><td>1/3(일)~1/9(토)</td><td>1/9(토) 플레이 → 12/27(일) 18:00 예약</td></tr></tbody></table><p><a href="/guide/open-time">예약 오픈 시간에 맞춰 예약하는 요령</a></p><h2>부산 덕천 방탈출 테마 5개</h2><ul><li><a href="/theme/keyescape-busan-10">난쟁이의 장난</a> · 키이스케이프 부산점 · 아케이드</li><li><a href="/theme/keyescape-busan-11">셜록 죽음의 전화</a> · 키이스케이프 부산점 · 추리</li><li><a href="/theme/keyescape-busan-9">신비의숲 고대마법의 비밀</a> · 키이스케이프 부산점 · 판타지</li><li><a href="/theme/keyescape-busan-16">정신병동</a> · 키이스케이프 부산점 · 공포</li><li><a href="/theme/keyescape-busan-18">파파라치</a> · 키이스케이프 부산점 · 잠입/스릴러</li></ul><h2>가까운 지역 방탈출</h2><table><caption>직선거리로 잰 가까운 지역</caption><thead><tr><th scope="col">지역</th><th scope="col">거리</th><th scope="col">매장</th><th scope="col">테마</th><th scope="col">2인 1인당 요금</th><th scope="col">오픈 첫날 마감</th><th scope="col">보통 차는 때</th></tr></thead><tbody><tr><th scope="row"><a href="/region/busandae">부산대</a></th><td>7.6km</td><td>2</td><td>10</td><td>19,000원</td><td>-</td><td>19시간 전</td></tr><tr><th scope="row"><a href="/region/busan-seomyeon">부산 서면</a></th><td>8km</td><td>15</td><td>80</td><td>22,500원</td><td>6%</td><td>1일 전</td></tr><tr><th scope="row"><a href="/region/busan-gyeongseongdae">부산 경성대</a></th><td>12km</td><td>3</td><td>11</td><td>22,000원</td><td>-</td><td>1.9일 전</td></tr><tr><th scope="row"><a href="/region/busan-gwanganri">부산 광안리</a></th><td>12km</td><td>1</td><td>5</td><td>25,000원</td><td>-</td><td>1일 전</td></tr><tr><th scope="row"><a href="/region/busan-hadan">부산 하단</a></th><td>12km</td><td>2</td><td>10</td><td>20,500원</td><td>-</td><td>19시간 전</td></tr><tr><th scope="row"><a href="/region/yangsan">양산</a></th><td>12km</td><td>2</td><td>11</td><td>22,000원</td><td>-</td><td>-</td></tr><tr><th scope="row"><a href="/region/busan-nampo">부산 남포</a></th><td>13km</td><td>2</td><td>9</td><td>22,000원</td><td>0%</td><td>14시간 전</td></tr><tr><th scope="row"><a href="/region/busan-haeundae">부산 해운대</a></th><td>15km</td><td>2</td><td>14</td><td>24,000원</td><td>-</td><td>1.3일 전</td></tr></tbody></table><p><a href="/region">전체 지역 비교</a></p><h2>장르별 방탈출</h2><p><a href="/genre/horror">공포</a> · <a href="/genre/thriller">스릴러</a> · <a href="/genre/mystery">추리</a> · <a href="/genre/fantasy">판타지</a> · <a href="/genre/drama">드라마·감성</a> · <a href="/genre/comic">코믹</a> · <a href="/genre/infiltration">잠입·탈옥</a> · <a href="/genre/adventure">모험·액션</a> · <a href="/genre/sf">SF</a> · <a href="/genre/mission">게임·미션</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
 function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
 function check(){if((root.innerText||'').trim().length<40)show()}
 window.__bangttoSeoFallback=show;
@@ -258,6 +361,6 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading mod
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-b30b1fb190c9238945446b273d857952.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-04df7ac9059a0a4b04735a88d9dc9357.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-b4250d8cddfa537b7b382ddd87216484.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
 </body>
 </html>

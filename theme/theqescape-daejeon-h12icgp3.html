@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-b30b1fb190c9238945446b273d857952.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-04df7ac9059a0a4b04735a88d9dc9357.js" fetchpriority="high" crossorigin="anonymous" />
-    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-b4250d8cddfa537b7b382ddd87216484.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" fetchpriority="high" crossorigin="anonymous" />
+    <link rel="preload" as="script" href="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" fetchpriority="high" crossorigin="anonymous" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <!-- 홈 화면 앱에서 아이폰 홈 막대 높이를 안전 영역 값으로 받음 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
@@ -19,13 +19,13 @@
     <meta property="og:site_name" content="방또" />
     <meta data-rh="true" property="og:title" content="스페이스 워페어 예약 정보 - 더큐이스케이프 대전점 방탈출 | 방또" />
     <meta data-rh="true" property="og:description" content="대전 더큐이스케이프 대전점의 SF 테마 스페이스 워페어. 예약 오픈 예약 상시 오픈 · 오픈 시각 없음. 2~6명 · 60분 · 1인 18,000원~. 난이도 3/5. 공포도 1/5." />
-    <meta data-rh="true" property="og:image" content="https://wsrv.nl/?url=https%3A%2F%2Fwww.the-qescapedj.co.kr%2Fupload%2Ftheme%2Ftheme44878_0.jpg&amp;w=1080&amp;we&amp;output=jpg&amp;q=82" />
+    <meta data-rh="true" property="og:image" content="https://wsrv.nl/?url=https%3A%2F%2Fglurczmvlaebtogbuclf.supabase.co%2Ffunctions%2Fv1%2Ftheme-poster%3FforceFunctionRegion%3Dap-northeast-2%26id%3Dtheqescape-daejeon-h12icgp3%26v%3Dhttps%253A%252F%252Fwww.the-qescapedj.co.kr%252Fupload%252Ftheme%252Ftheme44878_0.jpg&amp;w=1080&amp;we&amp;output=jpg&amp;q=82" />
     <meta data-rh="true" property="og:image:alt" content="스페이스 워페어 예약 정보 - 더큐이스케이프 대전점 방탈출 | 방또" />
     <meta property="og:locale" content="ko_KR" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta data-rh="true" name="twitter:title" content="스페이스 워페어 예약 정보 - 더큐이스케이프 대전점 방탈출 | 방또" />
     <meta data-rh="true" name="twitter:description" content="대전 더큐이스케이프 대전점의 SF 테마 스페이스 워페어. 예약 오픈 예약 상시 오픈 · 오픈 시각 없음. 2~6명 · 60분 · 1인 18,000원~. 난이도 3/5. 공포도 1/5." />
-    <meta data-rh="true" name="twitter:image" content="https://wsrv.nl/?url=https%3A%2F%2Fwww.the-qescapedj.co.kr%2Fupload%2Ftheme%2Ftheme44878_0.jpg&amp;w=1080&amp;we&amp;output=jpg&amp;q=82" />
+    <meta data-rh="true" name="twitter:image" content="https://wsrv.nl/?url=https%3A%2F%2Fglurczmvlaebtogbuclf.supabase.co%2Ffunctions%2Fv1%2Ftheme-poster%3FforceFunctionRegion%3Dap-northeast-2%26id%3Dtheqescape-daejeon-h12icgp3%26v%3Dhttps%253A%252F%252Fwww.the-qescapedj.co.kr%252Fupload%252Ftheme%252Ftheme44878_0.jpg&amp;w=1080&amp;we&amp;output=jpg&amp;q=82" />
     <!-- 홈 화면에 추가한 웹 앱 설정, 아이폰 웹 알림은 홈 화면 앱에서만 동작 -->
     <link rel="manifest" href="/manifest.json" />
     <!-- 검색엔진이 최근 바뀐 페이지를 찾는 RSS -->
@@ -126,24 +126,128 @@
         /* 연속 탭으로 인한 화면 확대 방지 */
         touch-action: manipulation;
       }
+      /* 사이트 화면의 한글은 낱말 단위로 줄바꿈 */
+      html:not(.phone) #root {
+        word-break: keep-all;
+      }
+      /* 앱을 받는 동안 먼저 보이는 페이지 본문 */
+      .seo {
+        flex: 1;
+        overflow: auto;
+        background: #ffffff;
+        color: #16202b;
+        font-family: 'Pretendard Variable', Pretendard, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      .seo a {
+        color: #0b6bc2;
+      }
+      .seo-head {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-height: 56px;
+        padding: 0 20px;
+        border-bottom: 1px solid #e2ecf5;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .seo-head a {
+        color: #16202b;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .seo-head .seo-logo {
+        color: #008bfc;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .seo-head nav {
+        display: flex;
+        gap: 18px;
+      }
+      .seo main,
+      .seo footer {
+        box-sizing: border-box;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .seo footer {
+        margin-top: 24px;
+        border-top: 1px solid #e2ecf5;
+        color: #637384;
+        font-size: 13px;
+      }
+      .seo-crumbs {
+        color: #637384;
+        font-size: 13px;
+      }
+      .seo h1 {
+        margin: 12px 0;
+        font-size: 24px;
+        line-height: 1.35;
+      }
+      .seo h2 {
+        margin: 32px 0 8px;
+        font-size: 19px;
+        line-height: 1.4;
+      }
+      .seo h3 {
+        margin: 20px 0 8px;
+        font-size: 16px;
+      }
+      .seo table {
+        display: block;
+        margin: 12px 0;
+        overflow-x: auto;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .seo caption {
+        padding: 4px 0;
+        color: #637384;
+        font-size: 13px;
+        text-align: left;
+      }
+      .seo th,
+      .seo td {
+        min-width: 56px;
+        padding: 8px 12px 8px 0;
+        border-bottom: 1px solid #e2ecf5;
+        text-align: left;
+        vertical-align: top;
+      }
+      .seo dt {
+        margin-top: 8px;
+        font-weight: 600;
+      }
+      .seo dd {
+        margin: 0;
+      }
       .seo-poster {
         max-width: 100%;
         height: auto;
       }
-      /* PC 처럼 넓은 화면은 휴대폰 폭으로 가운데에 담음 */
       @media (min-width: 600px) {
-        html,
-        body {
-          background: #eef2f6;
-        }
         #root {
-          max-width: 560px;
           width: 100%;
           margin: 0 auto;
           /* 화면 전환 애니메이션이 바깥 여백에 비치지 않게 가림 */
           position: relative;
           overflow: hidden;
           background: #ffffff;
+        }
+        /* 로그인·기록처럼 앱으로 쓰는 화면은 휴대폰 폭으로 가운데에 담음 */
+        html.phone,
+        html.phone body {
+          background: #eef2f6;
+        }
+        html.phone #root {
+          max-width: 560px;
           box-shadow: 0 0 24px rgba(22, 131, 218, 0.08);
         }
       }
@@ -242,11 +346,10 @@
         #boot-loading, #boot-splash { display: none !important; }
         body { overflow: auto; }
         #root { height: auto; min-height: 100%; }
-        #root > main { visibility: visible !important; animation: none !important; }
       </style>
     </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"><main style="padding:24px 20px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#1E2A44;line-height:1.6;overflow:auto"><p><a href="/">방또</a> · 방탈출 예약 오픈·빈자리 알림·검색·후기</p><h1>스페이스 워페어</h1><img class="seo-poster" src="https://wsrv.nl/?url=https%3A%2F%2Fwww.the-qescapedj.co.kr%2Fupload%2Ftheme%2Ftheme44878_0.jpg&amp;w=1080&amp;we&amp;output=jpg&amp;q=82" alt="스페이스 워페어 포스터" width="300" height="420" fetchpriority="high" /><p>대전 · <a href="/store/theqescape-daejeon">더큐이스케이프 대전점</a> · SF</p><ul><li>예약 가능 인원 2~6명</li><li>60분</li><li>난이도 3/5</li><li>공포도 1/5</li><li>가격 2인 44,000원 · 3인 60,000원 · 4인 72,000원 · 5인 90,000원 · 6인 108,000원</li></ul><p>주소 대전 서구 둔산로 20 대일빌딩 8층 801호</p><p>최종 업데이트 2026-12-15 · 방또</p><h2>예약 안내</h2><p>예약 상시 오픈 · 오픈 시각 없음</p><p><a href="https://www.the-qescapedj.co.kr/reserve/?theme=H12ICGP3" rel="noopener">매장 공식 예약 페이지</a></p><p><a href="https://www.the-qescapedj.co.kr/theme/view.php?code=H12ICGP3" rel="noopener">더큐이스케이프 대전점 공식 페이지에서 테마 소개 보기</a></p><p>별점과 후기는 방또 이용자가 작성한 내용이며 매장 공식 정보와 구분됩니다. 실제 가격·운영 여부는 매장 공식 페이지를 확인해 주세요.</p><h2>더큐이스케이프 대전점 다른 테마</h2><ul><li><a href="/theme/theqescape-daejeon-s23epw5p">로스트 원더랜드</a> · 더큐이스케이프 대전점 · 공포</li><li><a href="/theme/theqescape-daejeon-1xh5mwdu">셜록홈즈의 성배탐색</a> · 더큐이스케이프 대전점 · 모험·액션</li><li><a href="/theme/theqescape-daejeon-16n36okq">테러 인 더 스카이</a> · 더큐이스케이프 대전점 · 모험·액션</li></ul><p><a href="/region/daejeon">대전 방탈출 더 보기</a> · <a href="/genre/sf">SF 방탈출</a> · <a href="/">다른 방탈출 테마 보기</a></p></main><footer style="padding:0 20px 24px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#5B6478;font-size:13px;line-height:1.6"><p>방또 · 방탈출 예약 오픈·빈자리 알림과 테마 정보 · 문의 contact@bangtto.com</p><p><a href="/guide">방탈출 가이드</a> · <a href="/about">방또 소개</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
+    <div id="root"><div class="seo"><header class="seo-head"><a class="seo-logo" href="/">방또</a><nav aria-label="주요 메뉴"><a href="/themes">테마 찾기</a><a href="/region">지역별</a><a href="/guide">가이드</a><a href="/guide/data-report">예약 데이터</a><a href="/about">방또 소개</a></nav></header><main><nav class="seo-crumbs" aria-label="현재 위치"><a href="/">방또</a> › <a href="/region/daejeon">대전 방탈출</a> › <a href="/store/theqescape-daejeon">더큐이스케이프 대전점</a> › <span aria-current="page">스페이스 워페어</span></nav><h1>스페이스 워페어</h1><img class="seo-poster" src="https://wsrv.nl/?url=https%3A%2F%2Fglurczmvlaebtogbuclf.supabase.co%2Ffunctions%2Fv1%2Ftheme-poster%3FforceFunctionRegion%3Dap-northeast-2%26id%3Dtheqescape-daejeon-h12icgp3%26v%3Dhttps%253A%252F%252Fwww.the-qescapedj.co.kr%252Fupload%252Ftheme%252Ftheme44878_0.jpg&amp;w=1080&amp;we&amp;output=jpg&amp;q=82" alt="스페이스 워페어 포스터" width="300" height="420" fetchpriority="high" /><p>대전 · <a href="/store/theqescape-daejeon">더큐이스케이프 대전점</a> · SF</p><ul><li>예약 가능 인원 2~6명</li><li>60분</li><li>난이도 3/5</li><li>공포도 1/5</li><li>가격 2인 44,000원 · 3인 60,000원 · 4인 72,000원 · 5인 90,000원 · 6인 108,000원</li></ul><p>주소 대전 서구 둔산로 20 대일빌딩 8층 801호</p><p>최종 업데이트 2026-12-22 · 방또</p><h2>예약 안내</h2><p>예약 상시 오픈 · 오픈 시각 없음</p><p><a href="https://www.the-qescapedj.co.kr/reserve/?theme=H12ICGP3" rel="noopener">매장 공식 예약 페이지</a></p><h2>인원별 요금</h2><table><caption>스페이스 워페어 인원별 요금</caption><thead><tr><th scope="col">인원</th><th scope="col">총액</th><th scope="col">1인당</th></tr></thead><tbody><tr><th scope="row">2명</th><td>44,000원</td><td>22,000원</td></tr><tr><th scope="row">3명</th><td>60,000원</td><td>20,000원</td></tr><tr><th scope="row">4명</th><td>72,000원</td><td>18,000원</td></tr><tr><th scope="row">5명</th><td>90,000원</td><td>18,000원</td></tr><tr><th scope="row">6명</th><td>108,000원</td><td>18,000원</td></tr></tbody></table><p><a href="https://www.the-qescapedj.co.kr/theme/view.php?code=H12ICGP3" rel="noopener">더큐이스케이프 대전점 공식 페이지에서 테마 소개 보기</a></p><h2>더큐이스케이프 대전점 다른 테마와 비교</h2><table><caption>테마별 조건</caption><thead><tr><th scope="col">테마</th><th scope="col">조건</th></tr></thead><tbody><tr><th scope="row"><a href="/theme/theqescape-daejeon-s23epw5p">로스트 원더랜드</a></th><td>2~6명 · 60분 · 난이도 3 · 공포도 4 · 2인이면 1인당 22,000원</td></tr><tr><th scope="row"><a href="/theme/theqescape-daejeon-1xh5mwdu">셜록홈즈의 성배탐색</a></th><td>2~6명 · 60분 · 난이도 4 · 공포도 1 · 2인이면 1인당 22,000원</td></tr><tr><th scope="row">스페이스 워페어 (지금 보는 테마)</th><td>2~6명 · 60분 · 난이도 3 · 공포도 1 · 2인이면 1인당 22,000원</td></tr><tr><th scope="row"><a href="/theme/theqescape-daejeon-16n36okq">테러 인 더 스카이</a></th><td>2~6명 · 60분 · 난이도 4 · 공포도 0 · 2인이면 1인당 22,000원</td></tr></tbody></table><h2>가까운 매장의 비슷한 테마</h2><p>장르·난이도·플레이 시간이 비슷한 테마를 가까운 매장마다 하나씩 골랐어요. 거리는 직선거리예요.</p><ul><li><a href="/theme/escapers-daejeon-tbk">더 벙커</a> (이스케이퍼스 대전점(AFSC)) · 150m · SF · 난이도 3 · 60분 · 2인 46,000원</li><li><a href="/theme/esc-daejeon-dunsan-6">헨젤과 그레텔</a> (ESC방탈출카페 대전둔산점) · 150m · 난이도 3 · 공포도 1 · 60분 · 2인 32,000원</li><li><a href="/theme/sherlock-dunsan-514">침프프로젝트</a> (셜록홈즈 대전둔산점) · 200m · 스릴러 · 난이도 3 · 공포도 1 · 60분 · 2인 42,000원</li><li><a href="/theme/masterkey-daejeon-gungdong-2">MSI 미제사건 전담반</a> (마스터키 궁동직영점) · 2.6km · 추리 · 난이도 3 · 60분 · 2인 44,000원</li><li><a href="/theme/roomsa-daejeon-dunsan-225">뜻밖의 여행</a> (룸즈에이 대전둔산점) · 150m · 모험·액션 · 난이도 4 · 60분 · 2인 44,000원</li><li><a href="/theme/cubeescape-daejeon-dunsan-12">신데렐라</a> (큐브이스케이프 대전둔산점) · 150m · 판타지 · 난이도 4 · 60분 · 2인 45,000원</li></ul><p><a href="/region/daejeon">대전 방탈출 더 보기</a> · <a href="/genre/sf">SF 방탈출</a> · <a href="/themes">다른 방탈출 테마 찾기</a></p></main><footer><p>방또는 개발 한 명, 기획 한 명이 만들고 운영하는 작은 서비스예요. 문의 contact@bangtto.com</p><p><a href="/about">방또 소개</a> · <a href="/guide">방탈출 가이드</a> · <a href="/guide/how-we-collect">정보 수집·집계 방법</a> · <a href="/inquiry">문의·정보 수정 요청</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p><p>실제 예약과 결제는 각 매장 예약 페이지에서 진행해요.</p></footer></div><!--/seo--></div><script>(function(){var root=document.getElementById('root');if(!root)return;var html=root.innerHTML,shown=false;var probe=document.createElement('div');probe.innerHTML=html;var rich=(probe.textContent||'').trim().length>200;
 function show(){if(!rich)return false;if(shown)return true;shown=true;var box=document.createElement('div');box.id='seo-fallback';box.style.cssText='position:fixed;inset:0;overflow:auto;background:#fff;z-index:2147483647';box.innerHTML='<p style="margin:0;padding:10px 20px;background:#FFF4E5;color:#1E2A44;font-size:14px;font-family:sans-serif">화면을 다 불러오지 못해 기본 화면으로 보여 드려요. <a href="">다시 불러오기</a></p>'+html;document.body.appendChild(box);return true}
 function check(){if((root.innerText||'').trim().length<40)show()}
 window.__bangttoSeoFallback=show;
@@ -256,6 +359,6 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(/Loading mod
       <div class="ring"></div>
     </div>
     <div id="boot-splash" aria-hidden="true"></div>
-  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-b30b1fb190c9238945446b273d857952.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-04df7ac9059a0a4b04735a88d9dc9357.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-b4250d8cddfa537b7b382ddd87216484.js" crossorigin="anonymous" defer></script>
+  <script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/__common-88cb37ac09fbe43c260995912d55434e.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/catalog-85506da992215324831c986a1e0f96e3.js" crossorigin="anonymous" defer></script><script src="https://jun1485.github.io/bangtto-web/_expo/static/js/web/entry-a2ac0e3c2d4c52b3d879fef3a29edd05.js" crossorigin="anonymous" defer></script>
 </body>
 </html>
