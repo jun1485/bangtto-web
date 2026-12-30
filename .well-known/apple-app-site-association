@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["KA6XW449ZJ.nyang.escaperoom"],
+        "components": [{ "/": "/friend" }, { "/": "/invite" }]
+      }
+    ]
+  }
+}

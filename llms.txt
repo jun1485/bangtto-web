@@ -18,10 +18,10 @@
 - 2인 요금이 한 가지인 테마 1,732개의 1인당 중앙값은 22,000원이에요.
 - 3인 요금이 한 가지인 테마 1,632개의 총액 중앙값은 63,000원, 1인당 21,000원이에요.
 - 4인 요금이 한 가지인 테마 1,607개의 총액 중앙값은 80,000원, 1인당 20,000원이에요.
-- 최근 4주 동안 전국 테마 1,175개에서 마감됐다가 다시 열린 회차 18,013개를 방또가 기록했어요.
-- 이틀 전부터 당일까지 다시 열린 회차는 10,255개(57%)예요. 이 중 5,673개는 플레이 당일에 나왔어요.
-- 최근 4주 방또 기록 기준으로 토요일(3,915개)·금요일(3,234개) 회차에서 빈자리가 가장 자주 다시 열렸어요. 시간대는 오후(12~18시) 회차가 가장 많았어요.
-- 지역으로는 강남에서 가장 많이 다시 열렸어요. 테마 120개에서 3,081개를 관측했어요.
+- 최근 4주 동안 전국 테마 1,175개에서 마감됐다가 다시 열린 회차 18,238개를 방또가 기록했어요.
+- 이틀 전부터 당일까지 다시 열린 회차는 10,420개(57%)예요. 이 중 5,736개는 플레이 당일에 나왔어요.
+- 최근 4주 방또 기록 기준으로 토요일(3,952개)·금요일(3,262개) 회차에서 빈자리가 가장 자주 다시 열렸어요. 시간대는 오후(12~18시) 회차가 가장 많았어요.
+- 지역으로는 강남에서 가장 많이 다시 열렸어요. 테마 120개에서 3,078개를 관측했어요.
 - 요일과 시간대는 플레이 시작 기준이에요. 오전은 12시 전, 오후는 12~18시, 저녁은 18~21시, 밤은 21시 이후예요. 같은 회차는 처음 다시 열린 날에 한 번만 세고, 예약 오픈 시각에 새로 열린 회차는 빼요.
 
 ## 지역별 방탈출
@@ -117,6 +117,7 @@
 - [경성 연쇄실종사건 (비트포비아 던전 홍대던전Ⅲ)](https://bangtto.com/theme/bitphobia-hongdae3-19): 홍대, 방또 후기 4개 평균 ★4.1
 - [러너웨이 (싸인이스케이프 강남시티점)](https://bangtto.com/theme/signescape-gangnam-a): 강남, 방또 후기 4개 평균 ★4.4
 - [스위티 (지구별 방탈출 홍대라스트시티점)](https://bangtto.com/theme/jigu-hongdae-lastcity-13): 홍대, 방또 후기 4개 평균 ★3.9
+- [EP1 : 시간이 멈춘 마을 (포인트나인 강남점)](https://bangtto.com/theme/pointnine-gangnam-8): 강남, 방또 후기 4개 평균 ★4
 - [FILM BY STEVE (키이스케이프 메모리컴퍼니)](https://bangtto.com/theme/keyescape-memorycompany-35): 강남, 방또 후기 4개 평균 ★4.8
 - [NOX (제로월드 홍대점)](https://bangtto.com/theme/zeroworld-hongdae-33): 홍대, 방또 후기 4개 평균 ★4.3
 - [3일 (비트포비아 던전 던전루나)](https://bangtto.com/theme/bitphobia-luna-49): 강남, 방또 후기 3개 평균 ★3.7
@@ -133,15 +134,14 @@
 - [태초의 신부 (판타스트릭 1호점)](https://bangtto.com/theme/fantastrick-1-firstfoundbride): 강남, 방또 후기 3개 평균 ★3.8
 - [호텔 레토 (호텔레토)](https://bangtto.com/theme/hotelletoh-seongsu-1): 성수, 방또 후기 3개 평균 ★4.3
 - [화생설화 : Blooming (비트포비아 던전 던전101)](https://bangtto.com/theme/bitphobia-101-1): 홍대, 방또 후기 3개 평균 ★4.7
+- [AUDREY (히든스위치 홍대점)](https://bangtto.com/theme/hiddenswitch-hongdae-audrey): 홍대, 방또 후기 3개 평균 ★4
 - [DONE (제로월드 강남점)](https://bangtto.com/theme/zeroworld-gangnam-26): 강남, 방또 후기 3개 평균 ★4.3
-- [EP1 : 시간이 멈춘 마을 (포인트나인 강남점)](https://bangtto.com/theme/pointnine-gangnam-8): 강남, 방또 후기 3개 평균 ★3.7
 - [FILM BY BOB (키이스케이프 메모리컴퍼니)](https://bangtto.com/theme/keyescape-memorycompany-36): 강남, 방또 후기 3개 평균 ★4.8
 - [FILM BY EDDY (키이스케이프 메모리컴퍼니)](https://bangtto.com/theme/keyescape-memorycompany-34): 강남, 방또 후기 3개 평균 ★4.8
 - [HASHIMA (어메이즈드 부평2호점)](https://bangtto.com/theme/amazed-bupyeong2-hashima): 부평, 방또 후기 3개 평균 ★4.5
 - [Italian Job (어메이즈드 부평2호점)](https://bangtto.com/theme/amazed-bupyeong2-italianjob): 부평, 방또 후기 3개 평균 ★4.3
 - [LET’S PLAY TOGETHER (비트포비아 던전 던전101)](https://bangtto.com/theme/bitphobia-101-9): 홍대, 방또 후기 3개 평균 ★4
 - [LOST KINGDOM : 잊혀진 전설 (비트포비아 던전 강남던전)](https://bangtto.com/theme/bitphobia-gangnam-12): 강남, 방또 후기 3개 평균 ★4.3
-- [LOST KINGDOM2 : 대탐험의 시작 (비트포비아 던전 강남던전Ⅱ)](https://bangtto.com/theme/bitphobia-gangnam2-4): 강남, 방또 후기 3개 평균 ★4.7
 
 ## 기타
 - [사이트맵](https://bangtto.com/sitemap.xml): 검색에 공개하는 테마·지역·가이드 페이지 주소
